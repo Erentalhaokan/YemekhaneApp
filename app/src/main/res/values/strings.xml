@@ -1,0 +1,65 @@
+<resources>
+    <string name="app_name">Yemekhane</string>
+
+    <string name="title_home">Bugün</string>
+    <string name="title_weekly">Haftalık Menü</string>
+    <string name="title_account">Hesabım</string>
+
+    <string name="home_header">Bugünün Menüsü</string>
+    <string name="no_menu_today">Bugün için menü bulunamadı (hafta sonu olabilir).</string>
+
+    <string name="calorie_format">%1$d kcal</string>
+
+    <string name="announcement_text">📢 Duyuru: Bu hafta yemekhane 11:30 - 14:00 saatleri arasında hizmet vermektedir.</string>
+
+    <string name="balance_header">Bakiyeniz</string>
+    <string name="topup_button">Bakiye Yükle</string>
+    <string name="recent_transactions">Son İşlemler</string>
+    <string name="back">Geri</string>
+    <string name="student_login">Öğrenci Girişi</string>
+    <string name="staff_login">Yetkili Girişi</string>
+    <string name="student_number">Öğrenci numarası</string>
+    <string name="staff_number">Personel numarası</string>
+    <string name="login_password">Şifre</string>
+    <string name="sign_in">Giriş Yap</string>
+    <string name="sign_out">Çıkış Yap</string>
+    <string name="demo_credentials">Deneme hesabı · Numara: %1$s · Şifre: %2$s</string>
+    <string name="login_missing">Bu alanı doldurun.</string>
+    <string name="login_incorrect">Numara veya şifre yanlış.</string>
+    <string name="student_session">Öğrenci deneme oturumu açık.</string>
+    <string name="staff_session">Yetkili deneme oturumu açık.</string>
+    <string name="menu_management">Menü Yönetimi</string>
+    <string name="select_date">Tarih seç</string>
+    <string name="selected_date">Tarih: %1$s</string>
+    <string name="weekday_required">Menü düzenlemek için bir hafta içi günü seçin.</string>
+    <string name="meal_selection">Düzenlenecek yemek</string>
+    <string name="new_meal">Yeni yemek ekle</string>
+    <string name="meal_name">Yemek adı</string>
+    <string name="meal_category">Kategori</string>
+    <string name="meal_calorie">Kalori (kcal)</string>
+    <string name="student_price">Öğrenci ücreti (₺)</string>
+    <string name="staff_price">Personel ücreti (₺)</string>
+    <string name="meal_invalid">Yemek adı ve kategoriyi doldurun. Kalori ve iki ücret için geçerli, sıfır veya pozitif değerler girin.</string>
+    <string name="save">Kaydet</string>
+    <string name="menu_saved">Menü bu cihazda kaydedildi.</string>
+    <string name="menu_loading">Menü yükleniyor…</string>
+    <string name="menu_unavailable">Menü açılamadı.</string>
+    <string name="menu_save_failed">Menü kaydedilemedi. Tekrar deneyin.</string>
+    <string name="today_meal_format">• %1$s (%2$s, %3$d kcal)\nÖğrenci: %4$.2f ₺ / Personel: %5$.2f ₺</string>
+    <string name="today_total_format">Toplam · %1$d kcal\nÖğrenci: %2$.2f ₺ / Personel: %3$.2f ₺</string>
+    <string name="occupancy_title">Yemekhane yoğunluğu</string>
+    <string name="occupancy_loading">Yoğunluk yükleniyor…</string>
+    <string name="occupancy_quiet">Sakin</string>
+    <string name="occupancy_moderate">Orta yoğunluk</string>
+    <string name="occupancy_busy">Yoğun</string>
+    <string name="occupancy_status_format">%1$s · %%%2$d</string>
+    <string name="occupancy_details_format">Tahmini %1$d / %2$d kişi\nSon güncelleme: %3$s</string>
+    <string name="occupancy_stale">Veri eski. Yoğunluk değişmiş olabilir.</string>
+    <string name="occupancy_demo">Deneme sayacı · Bu cihazdaki kayıtlar</string>
+    <string name="occupancy_unavailable">Yoğunluk verisi açılamadı.</string>
+    <string name="record_entry">Giriş kaydet (+1)</string>
+    <string name="record_exit">Çıkış kaydet (−1)</string>
+    <string name="counter_format">Tahmini %1$d / %2$d kişi</string>
+    <string name="counter_empty">Çıkış kaydedilemedi. Sayaç zaten boş.</string>
+    <string name="counter_failed">Sayaç güncellenemedi. Tekrar deneyin.</string>
+</resources>

@@ -1,0 +1,208 @@
+package com.example.yemekhane.ui.account
+
+import android.app.DatePickerDialog
+import android.database.SQLException
+import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.example.yemekhane.R
+import com.example.yemekhane.data.Campus
+import com.example.yemekhane.data.DemoRole
+import com.example.yemekhane.data.DemoSession
+import com.example.yemekhane.data.Meal
+import com.example.yemekhane.data.MenuRepository
+import com.example.yemekhane.data.Occupancy
+import com.example.yemekhane.databinding.FragmentMenuManagementBinding
+import kotlinx.coroutines.launch
+import java.math.BigDecimal
+import java.time.Instant
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+
+class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
+    private var binding: FragmentMenuManagementBinding? = null
+    private lateinit var repository: MenuRepository
+    private var selectedDate = Campus.today()
+    private var meals = emptyList<Meal>()
+    private var selectedMealIndex = 0
+    private var datePicker: DatePickerDialog? = null
+
+    private val dateFormat = DateTimeFormatter.ofPattern("d MMMM uuuu", Campus.locale)
+    private val pricePattern = Regex("""\d{1,6}([.,]\d{1,2})?""")
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        if (DemoSession(requireContext()).role != DemoRole.STAFF) {
+            findNavController().popBackStack()
+            return
+        }
+
+        val form = FragmentMenuManagementBinding.bind(view).also { binding = it }
+        repository = MenuRepository(requireContext())
+        selectedDate = savedInstanceState?.getString("date")?.let(LocalDate::parse) ?: Campus.today()
+        form.backButton.setOnClickListener { findNavController().popBackStack() }
+        form.selectDate.setOnClickListener { pickDate(form) }
+        form.mealSelection.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                if (position == selectedMealIndex) return
+                selectedMealIndex = position
+                showMeal(form, meals.getOrNull(position))
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) = Unit
+        }
+        form.saveButton.setOnClickListener { save(form) }
+        form.recordEntry.setOnClickListener { updateCounter(form, entry = true) }
+        form.recordExit.setOnClickListener { updateCounter(form, entry = false) }
+
+        loadMenu(form, savedInstanceState?.getInt("mealIndex") ?: 0, savedInstanceState?.getStringArrayList("draft"))
+        updateCounter(form)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("date", selectedDate.toString())
+        outState.putInt("mealIndex", selectedMealIndex)
+        binding?.let { form ->
+            outState.putStringArrayList("draft", ArrayList(fields(form).map { it.text.toString() }))
+        }
+    }
+
+    override fun onDestroyView() {
+        datePicker?.dismiss()
+        datePicker = null
+        binding = null
+        super.onDestroyView()
+    }
+
+    private fun pickDate(form: FragmentMenuManagementBinding) {
+        datePicker = DatePickerDialog(
+            requireContext(),
+            { _, year, month, day ->
+                selectedDate = LocalDate.of(year, month + 1, day)
+                loadMenu(form)
+            },
+            selectedDate.year, selectedDate.monthValue - 1, selectedDate.dayOfMonth
+        ).also { dialog ->
+            dialog.setOnDismissListener { datePicker = null }
+            dialog.show()
+        }
+    }
+
+    private fun loadMenu(form: FragmentMenuManagementBinding, index: Int = 0, draft: List<String>? = null) {
+        form.selectDate.text = getString(R.string.selected_date, selectedDate.format(dateFormat))
+        setEditorEnabled(form, false)
+        form.selectDate.isEnabled = false
+        form.menuMessage.setText(R.string.menu_loading)
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val dayMenu = repository.getDayMenu(selectedDate)
+                bindMeals(form, dayMenu?.meals.orEmpty(), index)
+                if (dayMenu == null) {
+                    form.menuMessage.setText(R.string.weekday_required)
+                } else {
+                    draft?.let { values -> fields(form).zip(values).forEach { (input, value) -> input.setText(value) } }
+                    form.menuMessage.text = ""
+                    setEditorEnabled(form, true)
+                }
+            } catch (_: SQLException) {
+                form.menuMessage.setText(R.string.menu_unavailable)
+            } finally {
+                form.selectDate.isEnabled = true
+            }
+        }
+    }
+
+    private fun bindMeals(form: FragmentMenuManagementBinding, updatedMeals: List<Meal>, index: Int) {
+        meals = updatedMeals
+        selectedMealIndex = index.coerceIn(0, meals.size)
+        val adapter = ArrayAdapter(
+            requireContext(), android.R.layout.simple_spinner_item,
+            meals.map { it.name } + getString(R.string.new_meal)
+        )
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        form.mealSelection.adapter = adapter
+        form.mealSelection.setSelection(selectedMealIndex)
+        showMeal(form, meals.getOrNull(selectedMealIndex))
+    }
+
+    private fun showMeal(form: FragmentMenuManagementBinding, meal: Meal?) {
+        form.mealName.setText(meal?.name.orEmpty())
+        form.mealCategory.setText(meal?.category.orEmpty())
+        form.mealCalorie.setText(meal?.calorie?.toString().orEmpty())
+        form.studentPrice.setText(meal?.studentPrice?.let(::priceText).orEmpty())
+        form.staffPrice.setText(meal?.staffPrice?.let(::priceText).orEmpty())
+    }
+
+    private fun priceText(price: Double): String = BigDecimal.valueOf(price).stripTrailingZeros().toPlainString()
+
+    private fun parsePrice(raw: String): Double? = raw.trim()
+        .takeIf(pricePattern::matches)?.replace(',', '.')?.toDoubleOrNull()
+
+    private fun fields(form: FragmentMenuManagementBinding) =
+        listOf(form.mealName, form.mealCategory, form.mealCalorie, form.studentPrice, form.staffPrice)
+
+    private fun setEditorEnabled(form: FragmentMenuManagementBinding, enabled: Boolean) {
+        fields(form).forEach { it.isEnabled = enabled }
+        form.mealSelection.isEnabled = enabled
+        form.saveButton.isEnabled = enabled
+    }
+
+    private fun save(form: FragmentMenuManagementBinding) {
+        val name = form.mealName.text.toString().trim()
+        val category = form.mealCategory.text.toString().trim()
+        val calorie = form.mealCalorie.text.toString().trim().toIntOrNull()
+        val studentPrice = parsePrice(form.studentPrice.text.toString())
+        val staffPrice = parsePrice(form.staffPrice.text.toString())
+        if (name.isEmpty() || category.isEmpty() || calorie == null || calorie !in 0..9999 ||
+            studentPrice == null || staffPrice == null
+        ) {
+            form.menuMessage.setText(R.string.meal_invalid)
+            return
+        }
+
+        val index = selectedMealIndex
+        val date = selectedDate
+        val meal = Meal(name, category, calorie, studentPrice, staffPrice)
+        setEditorEnabled(form, false)
+        form.selectDate.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                if (repository.saveMeal(date, index, meal)) {
+                    bindMeals(form, repository.getDayMenu(date)?.meals.orEmpty(), index)
+                    form.menuMessage.setText(R.string.menu_saved)
+                } else {
+                    form.menuMessage.setText(R.string.menu_save_failed)
+                }
+            } catch (_: SQLException) {
+                form.menuMessage.setText(R.string.menu_save_failed)
+            } finally {
+                setEditorEnabled(form, true)
+                form.selectDate.isEnabled = true
+            }
+        }
+    }
+
+    private fun updateCounter(form: FragmentMenuManagementBinding, entry: Boolean? = null) {
+        form.recordEntry.isEnabled = false
+        form.recordExit.isEnabled = false
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val occupancy = if (entry == null) repository.getOccupancy() else repository.recordOccupancy(entry)
+                form.counterMessage.text = if (occupancy == null) {
+                    getString(R.string.counter_empty)
+                } else {
+                    getString(R.string.counter_format, occupancy.peopleToday(Instant.now()), Occupancy.CAPACITY)
+                }
+            } catch (_: SQLException) {
+                form.counterMessage.setText(R.string.counter_failed)
+            } finally {
+                form.recordEntry.isEnabled = true
+                form.recordExit.isEnabled = true
+            }
+        }
+    }
+}

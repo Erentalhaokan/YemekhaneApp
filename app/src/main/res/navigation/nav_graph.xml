@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.yemekhane.ui.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <fragment
+        android:id="@+id/weeklyMenuFragment"
+        android:name="com.example.yemekhane.ui.weekly.WeeklyMenuFragment"
+        android:label="@string/title_weekly"
+        tools:layout="@layout/fragment_weekly_menu"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <fragment
+        android:id="@+id/accountFragment"
+        android:name="com.example.yemekhane.ui.account.AccountFragment"
+        android:label="@string/title_account"
+        tools:layout="@layout/fragment_account"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <fragment
+        android:id="@+id/studentLoginFragment"
+        android:name="com.example.yemekhane.ui.account.StudentLoginFragment"
+        android:label="@string/student_login">
+        <argument
+            android:name="staff"
+            android:defaultValue="false"
+            app:argType="boolean" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/menuManagementFragment"
+        android:name="com.example.yemekhane.ui.account.MenuManagementFragment"
+        android:label="@string/menu_management" />
+
+</navigation>

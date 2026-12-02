@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Arka plan -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M0,0h108v108h-108z" />
+
+    <!-- "Y" harfinin sol kolu -->
+    <group android:pivotX="54" android:pivotY="54" android:rotation="-40">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48,8 L60,8 L60,56 L48,56 Z" />
+    </group>
+
+    <!-- "Y" harfinin sağ kolu -->
+    <group android:pivotX="54" android:pivotY="54" android:rotation="40">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M48,8 L60,8 L60,56 L48,56 Z" />
+    </group>
+
+    <!-- "Y" harfinin gövdesi -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,54 L60,54 L60,96 L48,96 Z" />
+
+</vector>
