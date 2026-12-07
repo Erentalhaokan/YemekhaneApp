@@ -9,4 +9,14 @@
     <color name="white">#FFFFFF</color>
     <color name="occupancy_background">#F1F5F1</color>
     <color name="occupancy_track">#D7E2D8</color>
+
+    <!-- Ana ekran widget'ı; karanlık mod karşılıkları values-night/colors.xml içinde. -->
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_panel">#EEF5EE</color>
+    <color name="widget_text">#212121</color>
+    <color name="widget_text_secondary">#5F6B60</color>
+    <color name="widget_brand">#2E7D32</color>
+    <color name="widget_quiet">#2E7D32</color>
+    <color name="widget_moderate">#A15C00</color>
+    <color name="widget_busy">#C62828</color>
 </resources>

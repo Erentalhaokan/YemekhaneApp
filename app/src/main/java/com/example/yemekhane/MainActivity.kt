@@ -10,6 +10,7 @@ import androidx.core.view.updatePadding
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.example.yemekhane.databinding.ActivityMainBinding
+import com.example.yemekhane.ui.widget.TodayWidgetProvider
 
 class MainActivity : AppCompatActivity() {
 
@@ -19,6 +20,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Güncelleme ya da zorla durdurma widget görüntüsünü silebilir; uygulama açılınca tazelenir.
+        if (savedInstanceState == null) TodayWidgetProvider.requestUpdate(this)
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
         WindowCompat.getInsetsController(window, binding.root).apply {

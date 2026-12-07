@@ -1,0 +1,191 @@
+package com.example.yemekhane.ui.widget
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.database.SQLException
+import android.view.View
+import android.widget.RemoteViews
+import androidx.navigation.NavDeepLinkBuilder
+import com.example.yemekhane.MainActivity
+import com.example.yemekhane.R
+import com.example.yemekhane.data.Campus
+import com.example.yemekhane.data.DayMenu
+import com.example.yemekhane.data.MenuRepository
+import com.example.yemekhane.data.Occupancy
+import com.example.yemekhane.data.OccupancyLevel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+
+/** Ana ekran widget'ı: bugünün menüsünü ve yoğunluğu doğrudan Room'dan okur. */
+class TodayWidgetProvider : AppWidgetProvider() {
+
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        val pending = goAsync()
+        val appContext = context.applicationContext
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val repository = MenuRepository(appContext)
+                manager.updateAppWidget(ids, buildViews(appContext, repository))
+                val occupancy = try { repository.getOccupancy() } catch (_: SQLException) { null }
+                scheduleRefresh(appContext, nextWidgetRefresh(Instant.now(), occupancy))
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+
+    override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action == ACTION_REFRESH) requestUpdate(context) else super.onReceive(context, intent)
+    }
+
+    override fun onDisabled(context: Context) {
+        context.getSystemService(AlarmManager::class.java)?.cancel(refreshIntent(context))
+    }
+
+    /**
+     * 30 dk'lık sistem yenilemesini beklemeden gece yarısı ve yoğunluk eskidiğinde yeniler.
+     * RTC (uyandırmayan) alarm: cihaz uykudaysa ekran açılınca yenilenir, pil harcamaz.
+     */
+    private fun scheduleRefresh(context: Context, at: Instant) {
+        context.getSystemService(AlarmManager::class.java)?.set(AlarmManager.RTC, at.toEpochMilli(), refreshIntent(context))
+    }
+
+    private fun refreshIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+        context, 0,
+        Intent(context, TodayWidgetProvider::class.java).setAction(ACTION_REFRESH),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    internal suspend fun buildViews(
+        context: Context,
+        repository: MenuRepository = MenuRepository(context),
+        today: LocalDate = Campus.today(),
+        now: Instant = Instant.now()
+    ): RemoteViews {
+        val views = RemoteViews(context.packageName, R.layout.widget_today)
+        val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, Campus.locale)
+
+        views.setOnClickPendingIntent(android.R.id.background, openToday(context))
+        views.setTextViewText(R.id.widget_day, dayName)
+        views.setTextViewText(R.id.widget_date, today.format(DateTimeFormatter.ofPattern("d MMMM", Campus.locale)))
+        // Büyük yazı tipinde (≥1.5×) ücretler ve yoğunluk da 4×2 alana sığsın diye başlık gizlenir
+        // ve yemek listesi tek satıra iner; gün adı ekran okuyucu özetinde kalır.
+        val largeFont = context.resources.configuration.fontScale >= 1.5f
+        views.setViewVisibility(R.id.widget_header, if (largeFont) View.GONE else View.VISIBLE)
+        views.setInt(R.id.widget_meals, "setMaxLines", if (largeFont) 1 else 2)
+
+        val menuSummary = try {
+            renderMenu(context, views, repository.getDayMenu(today))
+        } catch (_: SQLException) {
+            renderMenuMessage(context, views, R.string.menu_unavailable)
+        }
+        val occupancySummary = try {
+            renderOccupancy(context, views, repository.getOccupancy(), now)
+        } catch (_: SQLException) {
+            renderOccupancyError(context, views)
+        }
+
+        views.setContentDescription(
+            android.R.id.background,
+            listOf(context.getString(R.string.widget_label), dayName, menuSummary, occupancySummary).joinToString(". ")
+        )
+        return views
+    }
+
+    private fun renderMenu(context: Context, views: RemoteViews, menu: DayMenu?): String {
+        if (menu == null || menu.meals.isEmpty()) return renderMenuMessage(context, views, R.string.widget_no_service)
+
+        val meals = menu.meals.joinToString(" · ") { it.name }
+        views.setTextViewText(R.id.widget_meals, meals)
+        views.setViewVisibility(R.id.widget_stats, View.VISIBLE)
+        views.setTextViewText(R.id.widget_calorie, menu.totalCalorie.toString())
+        views.setTextViewText(R.id.widget_student_price, price(context, menu.totalStudentPrice))
+        views.setTextViewText(R.id.widget_staff_price, price(context, menu.totalStaffPrice))
+
+        val totals = String.format(
+            Campus.locale, context.getString(R.string.widget_totals_summary),
+            menu.totalCalorie, menu.totalStudentPrice, menu.totalStaffPrice
+        )
+        return "$meals. $totals"
+    }
+
+    private fun renderMenuMessage(context: Context, views: RemoteViews, message: Int): String {
+        views.setTextViewText(R.id.widget_meals, context.getString(message))
+        views.setViewVisibility(R.id.widget_stats, View.GONE)
+        return context.getString(message)
+    }
+
+    private fun renderOccupancy(context: Context, views: RemoteViews, occupancy: Occupancy, now: Instant): String {
+        val (label, shown) = when (occupancy.level) {
+            OccupancyLevel.QUIET -> R.string.occupancy_quiet to LEVEL_ROWS[0]
+            OccupancyLevel.MODERATE -> R.string.occupancy_moderate to LEVEL_ROWS[1]
+            OccupancyLevel.BUSY -> R.string.occupancy_busy to LEVEL_ROWS[2]
+        }
+        val status = context.getString(R.string.occupancy_status_format, context.getString(label), occupancy.percentage)
+        val time = DateTimeFormatter.ofPattern("HH:mm", Campus.locale).withZone(Campus.timeZone).format(occupancy.updatedAt)
+
+        // Renk her düzeyin XML satırında; burada yalnızca doğru satır gösterilir.
+        views.setViewVisibility(R.id.widget_occupancy, View.GONE)
+        LEVEL_ROWS.forEach { views.setViewVisibility(it.row, if (it === shown) View.VISIBLE else View.GONE) }
+        views.setTextViewText(shown.text, status)
+        views.setProgressBar(shown.bar, 100, occupancy.percentage.coerceIn(0, 100).toInt(), false)
+
+        val stale = occupancy.isStale(now)
+        views.setTextViewText(
+            R.id.widget_occupancy_time,
+            if (stale) context.getString(R.string.widget_occupancy_stale, time) else time
+        )
+        return if (stale) "$status. ${context.getString(R.string.occupancy_stale)}" else status
+    }
+
+    private fun renderOccupancyError(context: Context, views: RemoteViews): String {
+        views.setTextViewText(R.id.widget_occupancy, context.getString(R.string.occupancy_unavailable))
+        views.setViewVisibility(R.id.widget_occupancy, View.VISIBLE)
+        LEVEL_ROWS.forEach { views.setViewVisibility(it.row, View.GONE) }
+        views.setTextViewText(R.id.widget_occupancy_time, "")
+        return context.getString(R.string.occupancy_unavailable)
+    }
+
+    private fun price(context: Context, value: Double) =
+        String.format(Campus.locale, context.getString(R.string.widget_price_format), value)
+
+    private fun openToday(context: Context) = NavDeepLinkBuilder(context)
+        .setComponentName(MainActivity::class.java)
+        .setGraph(R.navigation.nav_graph)
+        .setDestination(R.id.homeFragment)
+        .createPendingIntent()
+
+    private class LevelRow(val row: Int, val text: Int, val bar: Int)
+
+    companion object {
+        private const val ACTION_REFRESH = "com.example.yemekhane.widget.REFRESH"
+
+        private val LEVEL_ROWS = listOf(
+            LevelRow(R.id.widget_occupancy_quiet, R.id.widget_occupancy_quiet_text, R.id.widget_occupancy_quiet_bar),
+            LevelRow(R.id.widget_occupancy_moderate, R.id.widget_occupancy_moderate_text, R.id.widget_occupancy_moderate_bar),
+            LevelRow(R.id.widget_occupancy_busy, R.id.widget_occupancy_busy_text, R.id.widget_occupancy_busy_bar)
+        )
+
+        /** Menü veya yoğunluk uygulama içinde değişince widget'ı hemen yeniler. */
+        fun requestUpdate(context: Context) {
+            val manager = AppWidgetManager.getInstance(context) ?: return
+            val ids = manager.getAppWidgetIds(ComponentName(context, TodayWidgetProvider::class.java))
+            if (ids.isEmpty()) return
+            context.sendBroadcast(
+                Intent(context, TodayWidgetProvider::class.java)
+                    .setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+            )
+        }
+    }
+}

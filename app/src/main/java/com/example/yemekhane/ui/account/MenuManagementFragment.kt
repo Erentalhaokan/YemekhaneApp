@@ -17,6 +17,7 @@ import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.Occupancy
 import com.example.yemekhane.databinding.FragmentMenuManagementBinding
+import com.example.yemekhane.ui.widget.TodayWidgetProvider
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.time.Instant
@@ -172,6 +173,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 if (repository.saveMeal(date, index, meal)) {
+                    TodayWidgetProvider.requestUpdate(requireContext())
                     bindMeals(form, repository.getDayMenu(date)?.meals.orEmpty(), index)
                     form.menuMessage.setText(R.string.menu_saved)
                 } else {
@@ -192,6 +194,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val occupancy = if (entry == null) repository.getOccupancy() else repository.recordOccupancy(entry)
+                if (entry != null && occupancy != null) TodayWidgetProvider.requestUpdate(requireContext())
                 form.counterMessage.text = if (occupancy == null) {
                     getString(R.string.counter_empty)
                 } else {

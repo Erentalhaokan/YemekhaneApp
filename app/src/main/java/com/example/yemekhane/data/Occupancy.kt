@@ -19,8 +19,12 @@ internal data class Occupancy(val entries: Long, val exits: Long, val updatedAt:
             else -> OccupancyLevel.BUSY
         }
 
+    /** Verinin 15 dakika sonra eskimiş sayıldığı an. */
+    val staleAt: Instant
+        get() = updatedAt.plusSeconds(15 * 60L)
+
     fun isStale(now: Instant): Boolean =
-        !isSameCampusDay(now) || now.isBefore(updatedAt) || !now.isBefore(updatedAt.plusSeconds(15 * 60L))
+        !isSameCampusDay(now) || now.isBefore(updatedAt) || !now.isBefore(staleAt)
 
     fun peopleToday(now: Instant): Long = if (isSameCampusDay(now)) people else 0L
 

@@ -1,0 +1,198 @@
+package com.example.yemekhane.ui.widget
+
+import android.content.Context
+import android.content.res.Configuration
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.room.Room
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.example.yemekhane.R
+import com.example.yemekhane.data.Meal
+import com.example.yemekhane.data.MenuDatabase
+import com.example.yemekhane.data.MenuRepository
+import com.example.yemekhane.data.OccupancyRow
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.time.Instant
+import java.time.LocalDate
+
+@RunWith(AndroidJUnit4::class)
+class TodayWidgetProviderTest {
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val context = instrumentation.targetContext
+    private val monday = LocalDate.of(2026, 12, 7)
+    private val noon = Instant.parse("2026-12-07T09:00:00Z") // İstanbul 12:00
+
+    private lateinit var database: MenuDatabase
+    private lateinit var repository: MenuRepository
+
+    @Before
+    fun setUp() {
+        database = Room.inMemoryDatabaseBuilder(context, MenuDatabase::class.java).build()
+        repository = MenuRepository(database)
+    }
+
+    @After
+    fun tearDown() = database.close()
+
+    @Test
+    fun showsTodaysMenuTotalsAndOccupancyFromRoom() {
+        setOccupancy(people = 66)
+        val widget = render()
+
+        assertEquals("Pazartesi", widget.text(R.id.widget_day))
+        assertEquals("7 Aralık", widget.text(R.id.widget_date))
+        assertEquals("Mercimek Çorbası · Tavuk Sote · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
+        assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_stats).visibility)
+        assertEquals("740", widget.text(R.id.widget_calorie))
+        assertEquals("21,00 ₺", widget.text(R.id.widget_student_price))
+        assertEquals("39,00 ₺", widget.text(R.id.widget_staff_price))
+        widget.assertShowsOnly(moderate)
+        assertEquals("Orta yoğunluk · %66", widget.text(moderate.text))
+        assertEquals("12:00", widget.text(R.id.widget_occupancy_time))
+        assertTrue(widget.contentDescription.contains("Toplam 740 kcal, öğrenci 21,00 lira, personel 39,00 lira"))
+    }
+
+    @Test
+    fun weekendShowsNoServiceAndHidesPrices() {
+        setOccupancy(people = 0)
+        val widget = render(today = LocalDate.of(2026, 12, 5))
+
+        assertEquals("Cumartesi", widget.text(R.id.widget_day))
+        assertEquals(context.getString(R.string.widget_no_service), widget.text(R.id.widget_meals))
+        assertEquals(View.GONE, widget.findViewById<View>(R.id.widget_stats).visibility)
+    }
+
+    @Test
+    fun savedMealChangesNamesAndTotals() {
+        setOccupancy(people = 0)
+        runBlocking { repository.saveMeal(monday, 1, Meal("Izgara Somon", "Ana Yemek", 400, 20.0, 30.0)) }
+        val widget = render()
+
+        assertEquals("Mercimek Çorbası · Izgara Somon · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
+        assertEquals("830", widget.text(R.id.widget_calorie))
+        assertEquals("29,00 ₺", widget.text(R.id.widget_student_price))
+        assertEquals("47,00 ₺", widget.text(R.id.widget_staff_price))
+    }
+
+    @Test
+    fun occupancyLevelSetsLabelColorAndBar() {
+        setOccupancy(people = 10)
+        render().let { widget ->
+            widget.assertShowsOnly(quiet)
+            assertEquals("Sakin · %10", widget.text(quiet.text))
+            assertEquals(color(R.color.widget_quiet), widget.findViewById<TextView>(quiet.text).currentTextColor)
+            assertEquals(10, widget.findViewById<ProgressBar>(quiet.bar).progress)
+        }
+
+        setOccupancy(people = 80)
+        render().let { widget ->
+            widget.assertShowsOnly(busy)
+            assertEquals("Yoğun · %80", widget.text(busy.text))
+            assertEquals(color(R.color.widget_busy), widget.findViewById<TextView>(busy.text).currentTextColor)
+            assertEquals(80, widget.findViewById<ProgressBar>(busy.bar).progress)
+        }
+    }
+
+    @Test
+    fun darkModeUsesTheNightPaletteOnEveryAndroidVersion() {
+        setOccupancy(people = 80)
+        val night = context.createConfigurationContext(
+            Configuration(context.resources.configuration).apply {
+                uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or Configuration.UI_MODE_NIGHT_YES
+            }
+        )
+        // Uygulama açık temada güncellerken başlatıcı karanlık temada çizer: renk çizim anında çözülmeli.
+        val widget = render(applyContext = night)
+
+        val nightBusy = ContextCompat.getColor(night, R.color.widget_busy)
+        assertTrue(nightBusy != color(R.color.widget_busy))
+        assertEquals(nightBusy, widget.findViewById<TextView>(busy.text).currentTextColor)
+    }
+
+    @Test
+    fun overCapacityKeepsTheBarFull() {
+        setOccupancy(people = 110)
+        val widget = render()
+
+        assertEquals("Yoğun · %110", widget.text(busy.text))
+        assertEquals(100, widget.findViewById<ProgressBar>(busy.bar).progress)
+    }
+
+    @Test
+    fun occupancyOlderThanFifteenMinutesIsMarkedStale() {
+        setOccupancy(people = 66)
+        val widget = render(now = noon.plusSeconds(20 * 60L))
+
+        assertEquals("Eski · 12:00", widget.text(R.id.widget_occupancy_time))
+        assertTrue(widget.contentDescription.contains(context.getString(R.string.occupancy_stale)))
+    }
+
+    @Test
+    fun largeFontDropsTheHeaderAndKeepsMealsToOneLineSoEverythingFits() {
+        setOccupancy(people = 66)
+        render().let { widget ->
+            assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_header).visibility)
+            assertEquals(2, widget.findViewById<TextView>(R.id.widget_meals).maxLines)
+        }
+
+        val largeFont = context.createConfigurationContext(
+            Configuration(context.resources.configuration).apply { fontScale = 2f }
+        )
+        render(context = largeFont).let { widget ->
+            assertEquals(View.GONE, widget.findViewById<View>(R.id.widget_header).visibility)
+            assertEquals(1, widget.findViewById<TextView>(R.id.widget_meals).maxLines)
+            assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_stats).visibility)
+            assertTrue(widget.contentDescription.contains("Pazartesi"))
+        }
+    }
+
+    @Test
+    fun tappingTheWidgetOpensTheApp() {
+        setOccupancy(people = 66)
+        assertTrue(render().hasOnClickListeners())
+    }
+
+    private fun setOccupancy(people: Long) = runBlocking {
+        repository.getOccupancy() // örnek veriyi oluşturur
+        database.menuDao().putOccupancy(OccupancyRow(entries = people, exits = 0, updatedAtMillis = noon.toEpochMilli()))
+    }
+
+    private fun render(
+        today: LocalDate = monday,
+        now: Instant = noon,
+        context: Context = this.context,
+        applyContext: Context = context
+    ): View {
+        val views = runBlocking { TodayWidgetProvider().buildViews(context, repository, today, now) }
+        lateinit var root: View
+        instrumentation.runOnMainSync { root = views.apply(applyContext, FrameLayout(applyContext)) }
+        return root
+    }
+
+    private fun View.text(id: Int) = findViewById<TextView>(id).text.toString()
+
+    private class Level(val row: Int, val text: Int, val bar: Int)
+
+    private val quiet = Level(R.id.widget_occupancy_quiet, R.id.widget_occupancy_quiet_text, R.id.widget_occupancy_quiet_bar)
+    private val moderate = Level(R.id.widget_occupancy_moderate, R.id.widget_occupancy_moderate_text, R.id.widget_occupancy_moderate_bar)
+    private val busy = Level(R.id.widget_occupancy_busy, R.id.widget_occupancy_busy_text, R.id.widget_occupancy_busy_bar)
+
+    private fun View.assertShowsOnly(level: Level) {
+        assertEquals(View.GONE, findViewById<View>(R.id.widget_occupancy).visibility)
+        listOf(quiet, moderate, busy).forEach {
+            assertEquals(if (it === level) View.VISIBLE else View.GONE, findViewById<View>(it.row).visibility)
+        }
+    }
+
+    private fun color(id: Int) = ContextCompat.getColor(context, id)
+}

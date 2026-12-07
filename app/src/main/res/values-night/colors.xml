@@ -1,0 +1,10 @@
+<resources>
+    <color name="widget_surface">#1E2420</color>
+    <color name="widget_panel">#2A332C</color>
+    <color name="widget_text">#ECEFEC</color>
+    <color name="widget_text_secondary">#B4C0B5</color>
+    <color name="widget_brand">#81C784</color>
+    <color name="widget_quiet">#81C784</color>
+    <color name="widget_moderate">#FFB74D</color>
+    <color name="widget_busy">#EF9A9A</color>
+</resources>

@@ -62,4 +62,16 @@
     <string name="counter_format">Tahmini %1$d / %2$d kişi</string>
     <string name="counter_empty">Çıkış kaydedilemedi. Sayaç zaten boş.</string>
     <string name="counter_failed">Sayaç güncellenemedi. Tekrar deneyin.</string>
+
+    <string name="widget_label">Bugünün Menüsü</string>
+    <string name="widget_description">Bugünün menüsü, kalorisi, ücreti ve yemekhane yoğunluğu</string>
+    <string name="widget_badge">BUGÜN</string>
+    <string name="widget_empty_value">—</string>
+    <string name="widget_calorie_label">kcal</string>
+    <string name="widget_student_label">Öğrenci</string>
+    <string name="widget_staff_label">Personel</string>
+    <string name="widget_price_format">%1$.2f ₺</string>
+    <string name="widget_no_service">Bugün yemekhane hizmet vermiyor.</string>
+    <string name="widget_occupancy_stale">Eski · %1$s</string>
+    <string name="widget_totals_summary">Toplam %1$d kcal, öğrenci %2$.2f lira, personel %3$.2f lira</string>
 </resources>
