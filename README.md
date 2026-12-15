@@ -1,27 +1,44 @@
-# YemekhaneApp · Hafta 3 (v0.3-beta)
+# YemekhaneApp · v0.4-beta (versionCode 3)
 
-YemekhaneApp, kampüs yemekhanesinin menüsünü, kalori bilgilerini ve öğrenci/personel ücretlerini çevrimdışı gösterir.
+Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, canlı (örnek) doluluğunu çevrimdışı gösterir. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
 
-## Çalıştırma
+## Özellikler
 
-Android Studio'da proje klasörünü açın. JDK 17 veya uyumlu Studio JDK'sını, Android SDK 36.1'i ve Build Tools 36.0.0'ı kullanın. Gradle ilk senkronizasyonda bağımlılıkları indirir. Bir cihaz veya emülatör seçip **Run** ile açın.
+- **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, doluluk halkası, bu haftanın tarih aralığı. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
+- **Favoriler:** Kalp ile ekle/çıkar, Favoriler sekmesinde liste (bu hafta hangi günlerde menüde olduğu), geri alma, sekmede rozet. Cihazda saklanır.
+- **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.
+- **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (eşik altına inişte bir kez), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için sakin ve favori bildirimleri, verinin değiştirildiği cihazda (Menü Yönetimi) üretilir.
+- **Widget "Bugünün Menüsü":** Menü, toplamlar ve doluluk; açık/koyu tema.
+- **Tema:** "Sofra" paleti (terrakota, zeytin, krem), Material 3, açık/koyu, uyarlanabilir simge.
 
-Windows'ta birim testleri ve demo APK için `gradlew.bat testDebugUnitTest assembleDebug`; bağlı Android cihazda Room testi için `gradlew.bat connectedDebugAndroidTest` çalıştırılabilir.
+## Çalıştırma ve test
 
-## Uygulama akışı
+```
+gradlew.bat assembleDebug installDebug
+gradlew.bat testDebugUnitTest
+gradlew.bat connectedDebugAndroidTest   # açık emülatör/cihaz gerekir
+gradlew.bat lintDebug
+```
 
-- **Bugün:** Servis duyurusu, günün menüsü, iki ayrı ücret ve kalori toplamı. Hafta sonu menü boş durumu gösterilir. Yoğunluk kartı tahmini kişi sayısını ve son güncelleme saatini gösterir.
-- **Haftalık Menü:** İçinde bulunulan haftanın Pazartesi–Cuma menüleri. Tarihe özel bir düzenleme varsa ilgili güne yansır.
-- **Hesabım:** Örnek bakiye ve işlemler. Bakiye Yükle düğmesi mevcut bilgilendirme mesajını açar.
-- **Öğrenci Girişi:** Deneme numarası `2026001`, şifre `1234`.
-- **Menü Yönetimi:** Hesabım → Yetkili Girişi, deneme numarası `1001`, şifre `4321). Hafta içi bir tarih seçin, bir yemeği düzenleyin veya yeni yemek ekleyin. Giriş ve çıkış sayaçları aynı ekrandadır.
+Demo girişleri: öğrenci `2026001` / `1234`, yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen ve sayaç düzenleme).
 
-## Veri ve çevrimdışı prototip
+Veri Room (sürüm 2, `1→2` geçişi `meals.allergens` ekler) ve SharedPreferences ile cihazda tutulur; ağ gerekmez. Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
 
-Fragment'lar menü ve sayaç için MenuRepository üzerinden Room/SQLite kullanır. İlk açılışta beta menüsü ve örnek 66/100 doluluk verisi yüklenir. Menü düzenlemeleri seçilen tarihe özeldir ve sayımlarla birlikte cihazda saklanır. Uygulamanın normal çalışması için ağ bağlantısı gerekmez.
+## İmzalı release (AAB / APK)
 
-Yoğunluk, giriş eksi çıkış sayısının 100 kişilik örnek kapasiteye oranıdır. %0–49 sakin, %50–79 orta, %80 ve üzeri yoğun gösterilir. Veri 15 dakika sonra veya İstanbul saatine göre gün değiştiğinde eski olarak işaretlenir. Giriş ekranları cihaz içi rol prototipidir. Kurumsal kimlik doğrulama ve canlı sayaç bağlantısı bu sürümde örneklenir.
+İmza anahtarı depoda **yoktur**. `build.gradle`, `YEMEKHANE_KEYSTORE_PROPERTIES` ortam değişkeninin gösterdiği ya da `~/.yemekhane-signing/keystore.properties` dosyasını okur (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Dosya yoksa release imzasız üretilir.
 
-## Release
+```
+gradlew.bat assembleRelease bundleRelease
+```
 
-`gradlew.bat bundleRelease` bir release AAB üretir. Play Console iç testine göndermek için Android Studio'da **Build → Generate Signed App Bundle / APK** ile ilgili Play kaydının yükleme anahtarını kullanın. Anahtarı ve parolalarını proje dışında saklayın.
+Çıktılar: `app/build/outputs/apk/release/app-release.apk`, `app/build/outputs/bundle/release/app-release.aab`. R8 küçültme açıktır. Anahtar klasörünü yedekleyin; kaybolursa Play App Signing olmadan güncelleme yayımlanamaz.
+
+### Play iç test (manuel)
+
+1. Play Console → uygulamayı oluştur → **Test ve yayın → Test → Dahili test → Yeni sürüm oluştur**.
+2. Play Uygulama İmzalama'yı kabul et, `app-release.aab` dosyasını yükle.
+3. Test kullanıcıları listesi oluştur (e-postalar), kaydet; sürümü incele ve yayına al; opt-in bağlantısını testçilere gönder.
+4. H4/R4 kanıtı için **Dahili test** sayfasının "Etkin" durumunu gösteren ekran görüntüsünü al.
+
+**Uyarı:** Paket adı `com.example.yemekhane`; Play Console `com.example` önekli paket adlarını reddeder. Yüklemeden önce `applicationId` (ve `namespace`) gerçek bir alan adına değişmelidir; yayımlandıktan sonra değiştirilemez.

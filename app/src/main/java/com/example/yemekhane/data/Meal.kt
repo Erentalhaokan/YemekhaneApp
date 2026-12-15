@@ -10,7 +10,9 @@ data class Meal(
     val category: String,
     val calorie: Int,
     val studentPrice: Double,
-    val staffPrice: Double
+    val staffPrice: Double,
+    /** null: alerjen bilgisi doğrulanmadı; boş küme: doğrulandı, alerjen içermiyor. */
+    val allergens: Set<Allergen>? = null
 )
 
 /**

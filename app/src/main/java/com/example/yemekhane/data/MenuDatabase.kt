@@ -9,6 +9,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Entity(tableName = "meals", primaryKeys = ["menuKey", "position"])
 internal data class MenuMeal(
@@ -18,9 +20,10 @@ internal data class MenuMeal(
     val category: String,
     val calorie: Int,
     val studentPrice: Double,
-    val staffPrice: Double
+    val staffPrice: Double,
+    val allergens: String? = null
 ) {
-    fun toMeal() = Meal(name, category, calorie, studentPrice, staffPrice)
+    fun toMeal() = Meal(name, category, calorie, studentPrice, staffPrice, allergens.decodeAllergens())
 }
 
 @Entity(tableName = "occupancy")
@@ -49,7 +52,7 @@ internal interface MenuDao {
     suspend fun putOccupancy(occupancy: OccupancyRow)
 }
 
-@Database(entities = [MenuMeal::class, OccupancyRow::class], version = 1)
+@Database(entities = [MenuMeal::class, OccupancyRow::class], version = 2)
 internal abstract class MenuDatabase : RoomDatabase() {
     abstract fun menuDao(): MenuDao
 
@@ -62,7 +65,14 @@ internal abstract class MenuDatabase : RoomDatabase() {
                 context.applicationContext,
                 MenuDatabase::class.java,
                 "yemekhane.db"
-            ).build().also { instance = it }
+            ).addMigrations(MIGRATION_1_2).build().also { instance = it }
         }
+    }
+}
+
+/** Sürüm 2: yemeklere alerjen bilgisi; mevcut satırlar "bilgi yok" (NULL) olarak kalır. */
+internal val MIGRATION_1_2 = object : Migration(1, 2) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE meals ADD COLUMN allergens TEXT")
     }
 }

@@ -10,12 +10,19 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.yemekhane.R
+import androidx.core.view.isVisible
+import com.example.yemekhane.data.Allergen
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DemoRole
 import com.example.yemekhane.data.DemoSession
 import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.Occupancy
+import com.example.yemekhane.data.UserPreferences
+import com.example.yemekhane.notify.MenuReminder
+import com.example.yemekhane.notify.Notifier
+import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipDrawable
 import com.example.yemekhane.databinding.FragmentMenuManagementBinding
 import com.example.yemekhane.ui.widget.TodayWidgetProvider
 import kotlinx.coroutines.launch
@@ -55,6 +62,8 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
 
             override fun onNothingSelected(parent: AdapterView<*>) = Unit
         }
+        buildAllergenChips(form)
+        form.allergenVerified.setOnCheckedChangeListener { _, checked -> setChipsEnabled(form, checked) }
         form.saveButton.setOnClickListener { save(form) }
         form.recordEntry.setOnClickListener { updateCounter(form, entry = true) }
         form.recordExit.setOnClickListener { updateCounter(form, entry = false) }
@@ -68,7 +77,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         outState.putString("date", selectedDate.toString())
         outState.putInt("mealIndex", selectedMealIndex)
         binding?.let { form ->
-            outState.putStringArrayList("draft", ArrayList(fields(form).map { it.text.toString() }))
+            outState.putStringArrayList("draft", ArrayList(fields(form).map { it.text.toString() } + allergenDraft(form)))
         }
     }
 
@@ -105,7 +114,10 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
                 if (dayMenu == null) {
                     form.menuMessage.setText(R.string.weekday_required)
                 } else {
-                    draft?.let { values -> fields(form).zip(values).forEach { (input, value) -> input.setText(value) } }
+                    draft?.let { values ->
+                        fields(form).zip(values).forEach { (input, value) -> input.setText(value) }
+                        values.getOrNull(5)?.let { showAllergens(form, it.takeIf { raw -> raw != "-" }?.split(",")?.filter { id -> id.isNotEmpty() }?.mapNotNull { id -> Allergen.entries.firstOrNull { a -> a.id == id } }?.toSet()) }
+                    }
                     form.menuMessage.text = ""
                     setEditorEnabled(form, true)
                 }
@@ -136,7 +148,39 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         form.mealCalorie.setText(meal?.calorie?.toString().orEmpty())
         form.studentPrice.setText(meal?.studentPrice?.let(::priceText).orEmpty())
         form.staffPrice.setText(meal?.staffPrice?.let(::priceText).orEmpty())
+        showAllergens(form, meal?.allergens)
     }
+
+    private fun buildAllergenChips(form: FragmentMenuManagementBinding) {
+        val context = requireContext()
+        Allergen.entries.forEach { allergen ->
+            form.allergenEditChips.addView(Chip(context).apply {
+                setChipDrawable(ChipDrawable.createFromAttributes(context, null, 0, com.google.android.material.R.style.Widget_Material3_Chip_Filter))
+                text = getString(allergen.label)
+                tag = allergen
+                isCheckable = true
+            })
+        }
+    }
+
+    private fun chips(form: FragmentMenuManagementBinding) =
+        (0 until form.allergenEditChips.childCount).map { form.allergenEditChips.getChildAt(it) as Chip }
+
+    private fun setChipsEnabled(form: FragmentMenuManagementBinding, enabled: Boolean) =
+        chips(form).forEach { it.isEnabled = enabled }
+
+    /** null = bilgi yok (anahtar kapalı); aksi halde personelin doğruladığı küme. */
+    private fun showAllergens(form: FragmentMenuManagementBinding, allergens: Set<Allergen>?) {
+        form.allergenVerified.isChecked = allergens != null
+        chips(form).forEach { it.isChecked = allergens?.contains(it.tag as Allergen) == true }
+        setChipsEnabled(form, allergens != null)
+    }
+
+    private fun selectedAllergens(form: FragmentMenuManagementBinding): Set<Allergen>? =
+        if (!form.allergenVerified.isChecked) null else chips(form).filter { it.isChecked }.map { it.tag as Allergen }.toSet()
+
+    private fun allergenDraft(form: FragmentMenuManagementBinding): String =
+        selectedAllergens(form)?.joinToString(",") { it.id } ?: "-"
 
     private fun priceText(price: Double): String = BigDecimal.valueOf(price).stripTrailingZeros().toPlainString()
 
@@ -150,6 +194,8 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         fields(form).forEach { it.isEnabled = enabled }
         form.mealSelection.isEnabled = enabled
         form.saveButton.isEnabled = enabled
+        form.allergenVerified.isEnabled = enabled
+        setChipsEnabled(form, enabled && form.allergenVerified.isChecked)
     }
 
     private fun save(form: FragmentMenuManagementBinding) {
@@ -167,13 +213,15 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
 
         val index = selectedMealIndex
         val date = selectedDate
-        val meal = Meal(name, category, calorie, studentPrice, staffPrice)
+        val meal = Meal(name, category, calorie, studentPrice, staffPrice, selectedAllergens(form))
         setEditorEnabled(form, false)
         form.selectDate.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             try {
+                val before = repository.getDayMenu(date)?.meals.orEmpty()
                 if (repository.saveMeal(date, index, meal)) {
                     TodayWidgetProvider.requestUpdate(requireContext())
+                    notifyIfFavoriteAdded(before.getOrNull(index)?.name, meal.name, date)
                     bindMeals(form, repository.getDayMenu(date)?.meals.orEmpty(), index)
                     form.menuMessage.setText(R.string.menu_saved)
                 } else {
@@ -188,13 +236,26 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         }
     }
 
+    /** Yeni yemek favorilerdeyse ve menü bugün ya da ileri bir güne aitse bildirim gönderir. */
+    private fun notifyIfFavoriteAdded(oldName: String?, newName: String, date: LocalDate) {
+        val context = requireContext()
+        val prefs = UserPreferences(context)
+        if (!prefs.favoriteNotification || !prefs.isFavorite(newName)) return
+        if (newName.equals(oldName, ignoreCase = true) || date.isBefore(Campus.today())) return
+        Notifier.postFavorite(context, newName, date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Campus.locale)))
+    }
+
     private fun updateCounter(form: FragmentMenuManagementBinding, entry: Boolean? = null) {
         form.recordEntry.isEnabled = false
         form.recordExit.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
             try {
+                val beforePercent = if (entry == null) 0L else repository.getOccupancy().peopleToday(Instant.now()) * 100 / Occupancy.CAPACITY
                 val occupancy = if (entry == null) repository.getOccupancy() else repository.recordOccupancy(entry)
-                if (entry != null && occupancy != null) TodayWidgetProvider.requestUpdate(requireContext())
+                if (entry != null && occupancy != null) {
+                    TodayWidgetProvider.requestUpdate(requireContext())
+                    MenuReminder.onOccupancyChanged(requireContext(), beforePercent, occupancy.percentage)
+                }
                 form.counterMessage.text = if (occupancy == null) {
                     getString(R.string.counter_empty)
                 } else {

@@ -77,7 +77,10 @@ internal class MenuRepository(private val database: MenuDatabase) {
 
     private suspend fun putMenu(key: String, meals: List<Meal>) {
         dao.putMeals(meals.mapIndexed { index, meal ->
-            MenuMeal(key, index, meal.name, meal.category, meal.calorie, meal.studentPrice, meal.staffPrice)
+            MenuMeal(
+                key, index, meal.name, meal.category, meal.calorie, meal.studentPrice, meal.staffPrice,
+                meal.allergens.encodeAllergens()
+            )
         })
     }
 

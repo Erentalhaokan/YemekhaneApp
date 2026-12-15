@@ -1,0 +1,95 @@
+package com.example.yemekhane.data
+
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.SharedPreferences
+import androidx.room.Room
+import androidx.room.testing.MigrationTestHelper
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.time.LocalDate
+
+@RunWith(AndroidJUnit4::class)
+class MigrationAndPrefsTest {
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val context = instrumentation.targetContext
+
+    @get:Rule
+    val helper = MigrationTestHelper(instrumentation, MenuDatabase::class.java)
+
+    @Test
+    fun migrationKeepsExistingMealsAndAddsUnknownAllergens() {
+        val name = "migration-${System.nanoTime()}.db"
+        helper.createDatabase(name, 1).apply {
+            execSQL("INSERT INTO meals (menuKey, position, name, category, calorie, studentPrice, staffPrice) VALUES ('weekday:1', 0, 'Mercimek', 'Çorba', 150, 3.0, 5.0)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(name, 2, true, MIGRATION_1_2)
+        db.query("SELECT name, allergens FROM meals").use {
+            assertTrue(it.moveToFirst())
+            assertEquals("Mercimek", it.getString(0))
+            assertTrue(it.isNull(1))
+        }
+        db.close()
+    }
+
+    @Test
+    fun verifiedAllergensSurviveASaveAndStayUnknownWhenNotEntered() = runBlocking {
+        val database = Room.databaseBuilder(context, MenuDatabase::class.java, "allergen-${System.nanoTime()}.db").build()
+        try {
+            val repository = MenuRepository(database)
+            val date = LocalDate.of(2026, 12, 2)
+            assertTrue(repository.saveMeal(date, 0, Meal("A", "Ana", 1, 1.0, 2.0, setOf(Allergen.MILK, Allergen.EGG))))
+            assertTrue(repository.saveMeal(date, 1, Meal("B", "Ana", 1, 1.0, 2.0, emptySet())))
+            assertTrue(repository.saveMeal(date, 2, Meal("C", "Ana", 1, 1.0, 2.0, null)))
+            val meals = requireNotNull(repository.getDayMenu(date)).meals
+            assertEquals(setOf(Allergen.MILK, Allergen.EGG), meals[0].allergens)
+            assertEquals(emptySet<Allergen>(), meals[1].allergens)
+            assertNull(meals[2].allergens)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun favoritesAndSettingsPersistAcrossInstances() {
+        val preferencesFile = "test_user_prefs_" + System.nanoTime()
+        val isolatedContext = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                check(name == UserPreferences.FILE)
+                return super.getSharedPreferences(preferencesFile, mode)
+            }
+        }
+        try {
+            val first = UserPreferences(isolatedContext)
+            assertTrue(first.toggleFavorite("Pilav"))
+            assertTrue(first.toggleFavorite("Ayran"))
+            assertFalse(first.toggleFavorite("pilav"))
+            first.allergens = setOf(Allergen.GLUTEN, Allergen.PEANUT)
+            first.menuNotification = true
+            first.menuMinutes = 8 * 60 + 15
+            first.quietThreshold = 30
+
+            val second = UserPreferences(isolatedContext)
+            assertEquals(setOf("Ayran"), second.favorites)
+            assertTrue(second.isFavorite("AYRAN"))
+            assertEquals(setOf(Allergen.GLUTEN, Allergen.PEANUT), second.allergens)
+            assertTrue(second.menuNotification)
+            assertFalse(second.quietNotification)
+            assertEquals(495, second.menuMinutes)
+            assertEquals(30, second.quietThreshold)
+        } finally {
+            context.deleteSharedPreferences(preferencesFile)
+        }
+    }
+}
