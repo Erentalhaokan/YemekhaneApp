@@ -10,7 +10,7 @@
 
     <string name="calorie_format">%1$d kcal</string>
 
-    <string name="announcement_text">📢 Duyuru: Bu hafta yemekhane 11:30 - 14:00 saatleri arasında hizmet vermektedir.</string>
+    <string name="announcement_text">Bu hafta yemekhane 11:30 - 14:00 saatleri arasında hizmet vermektedir.</string>
 
     <string name="balance_header">Bakiyeniz</string>
     <string name="topup_button">Bakiye Yükle</string>
@@ -45,7 +45,6 @@
     <string name="menu_loading">Menü yükleniyor…</string>
     <string name="menu_unavailable">Menü açılamadı.</string>
     <string name="menu_save_failed">Menü kaydedilemedi. Tekrar deneyin.</string>
-    <string name="today_meal_format">• %1$s (%2$s, %3$d kcal)\nÖğrenci: %4$.2f ₺ / Personel: %5$.2f ₺</string>
     <string name="today_total_format">Toplam · %1$d kcal\nÖğrenci: %2$.2f ₺ / Personel: %3$.2f ₺</string>
     <string name="occupancy_title">Yemekhane yoğunluğu</string>
     <string name="occupancy_loading">Yoğunluk yükleniyor…</string>
@@ -53,7 +52,6 @@
     <string name="occupancy_moderate">Orta yoğunluk</string>
     <string name="occupancy_busy">Yoğun</string>
     <string name="occupancy_status_format">%1$s · %%%2$d</string>
-    <string name="occupancy_details_format">Tahmini %1$d / %2$d kişi\nSon güncelleme: %3$s</string>
     <string name="occupancy_stale">Veri eski. Yoğunluk değişmiş olabilir.</string>
     <string name="occupancy_demo">Deneme sayacı · Bu cihazdaki kayıtlar</string>
     <string name="occupancy_unavailable">Yoğunluk verisi açılamadı.</string>
@@ -74,4 +72,86 @@
     <string name="widget_no_service">Bugün yemekhane hizmet vermiyor.</string>
     <string name="widget_occupancy_stale">Eski · %1$s</string>
     <string name="widget_totals_summary">Toplam %1$d kcal, öğrenci %2$.2f lira, personel %3$.2f lira</string>
+
+    <!-- Yeni tasarım, favoriler, alerjenler, bildirimler -->
+    <string name="title_favorites">Favoriler</string>
+    <string name="title_settings">Ayarlar</string>
+    <string name="settings_cd">Ayarları aç</string>
+    <string name="menu_today_title">Bugünün menüsü</string>
+    <string name="stat_calorie">Kalori</string>
+    <string name="stat_student">Öğrenci</string>
+    <string name="stat_staff">Personel</string>
+    <string name="meal_price_format">Öğrenci %1$.2f ₺ · Personel %2$.2f ₺</string>
+    <string name="favorite_add">Favorilere ekle: %1$s</string>
+    <string name="favorite_remove">Favorilerden çıkar: %1$s</string>
+    <string name="today_chip">Bugün</string>
+    <string name="home_allergen_warning">Seçtiğin alerjenleri içeren yemek var: %1$s</string>
+
+    <string name="allergen_gluten">Gluten</string>
+    <string name="allergen_milk">Süt</string>
+    <string name="allergen_egg">Yumurta</string>
+    <string name="allergen_soy">Soya</string>
+    <string name="allergen_peanut">Yer fıstığı</string>
+    <string name="allergen_tree_nuts">Kabuklu yemişler</string>
+    <string name="allergen_fish">Balık</string>
+    <string name="allergen_crustaceans">Kabuklu deniz ürünleri</string>
+    <string name="allergen_molluscs">Yumuşakçalar</string>
+    <string name="allergen_celery">Kereviz</string>
+    <string name="allergen_mustard">Hardal</string>
+    <string name="allergen_sesame">Susam</string>
+    <string name="allergen_sulphites">Sülfit</string>
+    <string name="allergen_lupin">Acı bakla</string>
+    <string name="allergen_unknown">Alerjen bilgisi mevcut değil</string>
+    <string name="allergen_unknown_selected">Alerjen bilgisi mevcut değil · Seçtiğin alerjenler kontrol edilemedi</string>
+    <string name="allergen_contains">%1$s içerir</string>
+    <string name="allergen_none">Alerjen içermediği bildirildi</string>
+    <string name="allergen_disclaimer">Alerjen bilgileri yemekhane personeli tarafından girilir ve tıbbi güvenlik garantisi vermez. Ciddi bir alerjiniz varsa yemeği yemeden önce yemekhane görevlisine danışın.</string>
+    <string name="allergen_verified">Alerjen bilgisi doğrulandı</string>
+    <string name="allergen_verified_desc">Kapalıyken yemekte “Alerjen bilgisi mevcut değil” görünür.</string>
+
+    <string name="weekly_favorites_badge">Bu hafta menüde %1$d favori yemeğin var</string>
+    <string name="weekly_favorites_none">Bu haftaki menüde favori yemeğin yok</string>
+    <string name="favorites_title">Favori yemekler</string>
+    <string name="favorites_empty_title">Henüz favori yemek yok</string>
+    <string name="favorites_empty_text">Menüdeki yemeklerin yanındaki kalbe dokunarak favorilerine ekleyebilirsin.</string>
+    <string name="favorites_on_menu">Bu hafta menüde: %1$s</string>
+    <string name="favorites_not_on_menu">Bu hafta menüde yok</string>
+
+    <string name="state_retry">Tekrar dene</string>
+    <string name="state_error_title">Bir sorun oluştu</string>
+
+    <string name="settings_notifications">Bildirimler</string>
+    <string name="notify_menu_label">Günün menüsü</string>
+    <string name="notify_menu_desc">Hafta içi her gün seçtiğin saatte bugünün menüsünü gönderir.</string>
+    <string name="notify_time_label">Bildirim saati: %1$s</string>
+    <string name="notify_time_pick">Saati değiştir</string>
+    <string name="notify_quiet_label">Yemekhane sakinleşince</string>
+    <string name="notify_quiet_desc">Yoğunluk seçtiğin eşiğin altına düşünce haber verir.</string>
+    <string name="notify_threshold">Eşik: %%%1$d</string>
+    <string name="notify_favorite_label">Favori yemek menüye eklenince</string>
+    <string name="notify_favorite_desc">Favorin bugün ya da sonraki günlerin menüsüne girerse haber verir.</string>
+    <string name="notify_scope_note">Yoğunluk ve menü değişikliği bildirimleri bu cihazdaki kayıtlara göre çalışır; sunucu bağlantısı yoktur.</string>
+    <string name="notify_permission_denied">Bildirim izni verilmedi. Bildirim almak için sistem ayarlarından izin ver.</string>
+    <string name="notify_open_settings">Ayarları aç</string>
+    <string name="settings_allergens">Alerjen tercihlerim</string>
+    <string name="settings_allergens_desc">Seçtiğin alerjenleri içeren yemeklerde uyarı gösterilir.</string>
+    <string name="settings_about">Hakkında</string>
+    <string name="settings_about_text">Yemekhane %1$s · Çevrimdışı çalışır; menü, tercihler ve sayaç bu cihazda saklanır.</string>
+
+    <string name="channel_menu">Günün menüsü</string>
+    <string name="channel_quiet">Sakin yemekhane</string>
+    <string name="channel_favorite">Favori yemekler</string>
+    <string name="notify_menu_title">Bugünün menüsü hazır</string>
+    <string name="notify_allergen_warning">Alerjen uyarısı: %1$s</string>
+    <string name="notify_quiet_title">Yemekhane şu an sakin</string>
+    <string name="notify_quiet_text">Doluluk %%%1$d. Yemek için uygun bir zaman olabilir.</string>
+    <string name="notify_favorite_title">Favori yemeğin menüde</string>
+    <string name="notify_favorite_text">%1$s, %2$s menüsüne eklendi.</string>
+
+    <string name="occupancy_people_format">%1$d / %2$d kişi</string>
+    <string name="favorites_summary">%1$d favori · %2$d tanesi bu hafta menüde</string>
+    <string name="percent_format">%%%1$d</string>
+    <string name="favorite_removed">%1$s favorilerden çıkarıldı</string>
+    <string name="undo">Geri al</string>
+    <string name="occupancy_updated">Son güncelleme: %1$s</string>
 </resources>

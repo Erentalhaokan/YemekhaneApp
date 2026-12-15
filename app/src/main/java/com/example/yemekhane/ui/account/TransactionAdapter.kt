@@ -1,6 +1,6 @@
 package com.example.yemekhane.ui.account
 
-import android.graphics.Color
+import com.example.yemekhane.R
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -30,7 +30,8 @@ class TransactionAdapter(
         val sign = if (tx.amount >= 0) "+" else ""
         holder.binding.txAmount.text = String.format(Locale("tr"), "%s%.2f ₺", sign, tx.amount)
         holder.binding.txAmount.setTextColor(
-            if (tx.amount >= 0) Color.parseColor("#2E7D32") else Color.parseColor("#C62828")
+            if (tx.amount >= 0) androidx.core.content.ContextCompat.getColor(holder.itemView.context, R.color.occupancy_quiet)
+            else androidx.core.content.ContextCompat.getColor(holder.itemView.context, R.color.occupancy_busy)
         )
     }
 

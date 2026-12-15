@@ -1,10 +1,33 @@
 <resources>
-    <color name="widget_surface">#1E2420</color>
-    <color name="widget_panel">#2A332C</color>
-    <color name="widget_text">#ECEFEC</color>
-    <color name="widget_text_secondary">#B4C0B5</color>
-    <color name="widget_brand">#81C784</color>
-    <color name="widget_quiet">#81C784</color>
-    <color name="widget_moderate">#FFB74D</color>
-    <color name="widget_busy">#EF9A9A</color>
+    <color name="primary">#FFB59E</color>
+    <color name="on_primary">#561A06</color>
+    <color name="primary_container">#7A2D12</color>
+    <color name="on_primary_container">#FFDCCF</color>
+    <color name="secondary">#C1D08F</color>
+    <color name="on_secondary">#2C3708</color>
+    <color name="secondary_container">#3F4A1B</color>
+    <color name="on_secondary_container">#DDE8B6</color>
+    <color name="background">#16120E</color>
+    <color name="surface">#211C17</color>
+    <color name="surface_variant">#2D2620</color>
+    <color name="outline">#4F4337</color>
+    <color name="text_primary">#F2E8DC</color>
+    <color name="text_secondary">#C2B5A5</color>
+    <color name="error">#FFB4AB</color>
+
+    <color name="occupancy_quiet">#86D6A0</color>
+    <color name="occupancy_moderate">#FFB95C</color>
+    <color name="occupancy_busy">#FFB4AB</color>
+    <color name="occupancy_track">#3A3128</color>
+    <color name="warning_container">#93000A</color>
+    <color name="on_warning_container">#FFDAD6</color>
+
+    <color name="widget_surface">#211C17</color>
+    <color name="widget_panel">#2D2620</color>
+    <color name="widget_text">#F2E8DC</color>
+    <color name="widget_text_secondary">#C2B5A5</color>
+    <color name="widget_brand">#FFB59E</color>
+    <color name="widget_quiet">#86D6A0</color>
+    <color name="widget_moderate">#FFB95C</color>
+    <color name="widget_busy">#FFB4AB</color>
 </resources>
