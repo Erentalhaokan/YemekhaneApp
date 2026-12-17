@@ -19,7 +19,7 @@ android {
     buildToolsVersion '36.0.0'
 
     defaultConfig {
-        applicationId "com.example.yemekhane"
+        applicationId "com.erentalhaokan.yemekhane"
         minSdk 24
         targetSdk 36
         versionCode 3
