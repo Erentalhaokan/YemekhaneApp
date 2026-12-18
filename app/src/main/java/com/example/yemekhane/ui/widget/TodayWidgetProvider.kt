@@ -56,10 +56,12 @@ class TodayWidgetProvider : AppWidgetProvider() {
 
     /**
      * 30 dk'lık sistem yenilemesini beklemeden her dilim sınırında (11:00 … 14:00) ve gece yarısı yeniler.
-     * RTC (uyandırmayan) alarm: cihaz uykudaysa ekran açılınca yenilenir, pil harcamaz.
+     * RTC (uyandırmayan) alarm: cihaz uykudaysa ekran açılınca yenilenir, pil harcamaz. Pencere küçük tutulur,
+     * çünkü düz `set` alarmı bir saate kadar kaydırabilir; Android 12+ pencereyi en az 10 dakikaya uzatır.
      */
     private fun scheduleRefresh(context: Context, at: Instant) {
-        context.getSystemService(AlarmManager::class.java)?.set(AlarmManager.RTC, at.toEpochMilli(), refreshIntent(context))
+        context.getSystemService(AlarmManager::class.java)
+            ?.setWindow(AlarmManager.RTC, at.toEpochMilli(), REFRESH_WINDOW_MILLIS, refreshIntent(context))
     }
 
     private fun refreshIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
@@ -167,6 +169,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
 
     companion object {
         private const val ACTION_REFRESH = "com.example.yemekhane.widget.REFRESH"
+        private const val REFRESH_WINDOW_MILLIS = 60_000L
 
         private val LEVEL_ROWS = listOf(
             LevelRow(R.id.widget_occupancy_quiet, R.id.widget_occupancy_quiet_text, R.id.widget_occupancy_quiet_bar),
