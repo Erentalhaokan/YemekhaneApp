@@ -113,7 +113,7 @@ Uygulama kaldırılıp yeniden kuruldu (temiz kurulum). Testler adb ile sürüld
 
 | No | Senaryo | Cihaz | Bulgu | Öncelik | Düzeltme (commit) |
 |---|---|---|---|---|---|
-| B1 | S3, S8, Ayarlar | Emülatör (cihaz dili İngilizce) | Büyük harfe çevrilen başlıklarda Türkçe "i" yanlış: "BAKIYENIZ", "KALORI", "ÖĞRENCI", "1 FAVORI · 1 TANESI…", "ALERJEN TERCIHLERIM". Büyük harf dönüşümü cihaz diline göre yapılıyor (`textAllCaps`). Uygulama dili Türkçe yapılınca doğru görünüyor ("BAKİYENİZ", "KALORİ", "ÖĞRENCİ"); yani yalnızca telefon dili Türkçe olmayan kullanıcılarda ve mağaza ekran görüntüsü 4–5'te görülüyor | Düşük | [doldur] |
+| B1 | S3, S8, Ayarlar | Emülatör (cihaz dili İngilizce) | Büyük harfe çevrilen başlıklarda Türkçe "i" yanlış: "BAKIYENIZ", "KALORI", "ÖĞRENCI", "1 FAVORI · 1 TANESI…", "ALERJEN TERCIHLERIM". Büyük harf dönüşümü cihaz diline göre yapılıyor (`textAllCaps`). Uygulama dili Türkçe yapılınca doğru görünüyor ("BAKİYENİZ", "KALORİ", "ÖĞRENCİ"); yani yalnızca telefon dili Türkçe olmayan kullanıcılarda görülüyor. Hatalı mağaza ekran görüntüleri (3–5) Türkçe dille yeniden çekildi; uygulamadaki kalıcı düzeltme (büyük harfe çevirmede her zaman tr-TR kullanmak) sonraki sürüme bırakıldı | Düşük | Görüntüler: bu commit; kod: [doldur] |
 | B2 | S13 | Emülatör | En büyük yazı tipinde fiyat satırı tutar ile "₺" arasından bölünüyor ("3,00 / ₺"); okunabilir, görünüm sorunu | Düşük | [doldur] |
 
 ## Otomatik testlerle ilişki

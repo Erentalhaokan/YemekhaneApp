@@ -5,3 +5,8 @@
 /local.properties
 *.jks
 *.keystore
+*.aab
+*.apk
+/.vscode/
+/.settings/
+/.superpowers/

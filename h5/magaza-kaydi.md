@@ -108,7 +108,7 @@ Ekran görüntüleri ve sırası:
 
 Önerilen ek görüntü: ana ekran widget'ı (yoğunluk çubuğu görünür hâlde) ve koyu tema.
 
-Not: 4 ve 5 numaralı görüntülerde bölüm başlıkları "BILDIRIMLER", "ALERJEN TERCIHLERIM" gibi yanlış büyük harfle görünüyor (bkz. [test-senaryolari.md](test-senaryolari.md) bulgu B1). Uygulama büyük harfe çevirirken cihaz dilini kullanıyor; görüntüler Türkçe olmayan bir cihaz dilinde alınmış. Mağazaya yüklemeden önce bu iki görüntü, cihaz dili Türkçe yapılarak yeniden alınmalı.
+Not: 3, 4 ve 5 numaralı görüntüler ilk çekimde Türkçe olmayan cihaz dili yüzünden "2 FAVORI", "BILDIRIMLER", "ALERJEN TERCIHLERIM" gibi yanlış büyük harf içeriyordu (bkz. [test-senaryolari.md](test-senaryolari.md) bulgu B1). 18.12.2026'da uygulama dili Türkçe yapılarak yeniden çekildi; artık "2 FAVORİ", "BİLDİRİMLER", "ALERJEN TERCİHLERİM" görünüyor.
 
 ## Uygulama içeriği formları
 
