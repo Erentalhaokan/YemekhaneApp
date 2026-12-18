@@ -2,6 +2,11 @@
 
 ## Yayınlanmamış
 
+### Eklendi
+- Bugün ekranında "Menüyü paylaş" düğmesi: günün yemekleri, kalorileri, toplam ücretler ve en sakin dilim WhatsApp, Telegram gibi uygulamalara düz metin olarak gönderilir (internet izni gerekmez).
+- "Ne zaman gideyim?" önerisi: favori yemeğin bugün menüdeyse yoğunluk kartında henüz bitmemiş dilimler arasından en sakini önerilir. Kartın "En sakin" satırı da servis sürerken artık geçmiş dilimleri saymaz.
+- GitHub Actions: her gönderimde birim testleri ve lint çalışır; README'de durum rozeti.
+
 ### Değişti
 - Yoğunluk artık giriş/çıkış sayacından değil, yemekhanenin 11:00–14:00 arasındaki 20 dakikalık 9 diliminin tahmini doluluk yüzdesinden gelir (varsayılan: 25, 40, 65, 90, 95, 80, 60, 40, 20). Bugün kartı o anki dilimi, en sakin dilimi ve günün çubuk grafiğini gösterir; açılıştan önce, kapanıştan sonra ve hafta sonu bunu yazar. Değerler ekranda "tahmini" olarak belirtilir.
 - Menü Yönetimi'nde sayaç yerine 9 dilimin tahminleri (0–100) düzenlenir ve varsayılana döndürülebilir; değişiklik yalnızca o cihazda geçerlidir.

@@ -42,6 +42,7 @@ BUGÜNÜN MENÜSÜ
 • Günün yemekleri (çorba, ana yemek, yan yemek, tatlı ya da içecek) ve her yemeğin kalorisi
 • Öğrenci ve personel ücretleri ile günün toplamı
 • Yemekhane çalışma saatleri ve duyurular
+• Günün menüsünü tek dokunuşla arkadaşlarınla paylaş
 
 HAFTALIK MENÜ
 • Pazartesiden cumaya tüm hafta tek ekranda
@@ -50,6 +51,7 @@ HAFTALIK MENÜ
 YOĞUNLUK TAHMİNİ
 • Yemekhanenin 11:00–14:00 arasındaki 20 dakikalık dilimleri için tahmini doluluk yüzdesi
 • O anki dilim Sakin, Orta veya Yoğun olarak gösterilir; günün en sakin dilimi ve tüm gün çubuk grafikte
+• Favori yemeğin bugün menüdeyse en sakin kalan dilimi önerir
 • Değerler ölçüm değil tahmindir ve ekranda "tahmini" olarak yazar
 
 FAVORİLER

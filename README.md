@@ -1,10 +1,12 @@
 # YemekhaneApp · v0.4-beta (versionCode 3)
 
-Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, canlı (örnek) doluluğunu çevrimdışı gösterir. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
+[![Android CI](https://github.com/Erentalhaokan/YemekhaneApp/actions/workflows/android.yml/badge.svg)](https://github.com/Erentalhaokan/YemekhaneApp/actions/workflows/android.yml)
+
+Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, 11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini yoğunluğunu çevrimdışı gösterir. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
 
 ## Özellikler
 
-- **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, yoğunluk kartı (11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluk yüzdesi, en sakin dilim ve çubuk grafik), bu haftanın tarih aralığı. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
+- **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, yoğunluk kartı (11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluk yüzdesi, en sakin dilim ve çubuk grafik), bu haftanın tarih aralığı. Favori yemeğin bugün menüdeyse kartta en sakin kalan dilim önerilir; günün menüsü tek dokunuşla WhatsApp/Telegram'a metin olarak paylaşılır. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
 - **Favoriler:** Kalp ile ekle/çıkar, Favoriler sekmesinde liste (bu hafta hangi günlerde menüde olduğu), geri alma, sekmede rozet. Cihazda saklanır.
 - **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.
 - **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (tahmini doluluğun eşiğin altına indiği dilimin başında), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için favori bildirimi verinin değiştirildiği cihazda (Menü Yönetimi), sakin bildirimi o cihazdaki tahminlerden üretilir.
@@ -19,6 +21,8 @@ gradlew.bat testDebugUnitTest
 gradlew.bat connectedDebugAndroidTest   # açık emülatör/cihaz gerekir
 gradlew.bat lintDebug
 ```
+
+GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) her gönderimde birim testlerini ve lint'i Linux üzerinde çalıştırır; sonuç üstteki rozette görünür. Cihaz testleri emülatör gerektirdiği için yerelde çalıştırılır.
 
 Demo girişleri: öğrenci `2026001` / `1234`, yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen ve yoğunluk tahmini düzenleme).
 

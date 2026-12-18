@@ -1,0 +1,37 @@
+name: Android CI
+
+# Her gönderimde ve çekme isteğinde birim testleri ile lint çalışır.
+# Cihaz testleri (connectedDebugAndroidTest) emülatör gerektirdiği için yerelde çalıştırılır.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Birim testleri ve lint
+        run: ./gradlew testDebugUnitTest lintDebug
+
+      - name: Raporları sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-ve-lint-raporlari
+          path: |
+            app/build/reports/
+            app/build/test-results/

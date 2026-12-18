@@ -80,6 +80,19 @@
             </LinearLayout>
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/occupancy_tip"
+            style="@style/TextAppearance.Material3.BodyMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/text_primary"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_heart"
+            app:drawableTint="@color/primary" />
+
         <com.example.yemekhane.ui.home.SlotChartView
             android:id="@+id/occupancy_chart"
             android:layout_width="match_parent"

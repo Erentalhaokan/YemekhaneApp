@@ -56,6 +56,19 @@ internal fun serviceStatus(now: Instant): ServiceStatus {
 /** En düşük tahmini dilim; eşitlikte daha erken olanı. */
 internal fun quietestSlot(percents: List<Int>): Slot = Slot(percents.indexOf(percents.min()))
 
+/**
+ * "Ne zaman gideyim?": henüz bitmemiş dilimler (o anki dahil) arasında en düşük tahmini olanı; eşitlikte erken olanı.
+ * Kapanıştan sonra ve hafta sonu null.
+ */
+internal fun quietestSlotFrom(now: Instant, percents: List<Int>): Slot? {
+    val first = when (val status = serviceStatus(now)) {
+        ServiceStatus.BeforeOpen -> 0
+        is ServiceStatus.Open -> status.slot.index
+        else -> return null
+    }
+    return ServiceHours.slots.drop(first).minByOrNull { percents[it.index] }
+}
+
 /** Kayıtlı metni 9 tane 0–100 yüzdeye çevirir; eksik ya da bozuksa varsayılan tahminler. */
 internal fun parseSlotPercents(raw: String?): List<Int> {
     val values = raw?.split(',')?.map { it.trim().toIntOrNull() }

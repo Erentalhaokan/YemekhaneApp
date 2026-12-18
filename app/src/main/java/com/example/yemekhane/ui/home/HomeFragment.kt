@@ -24,6 +24,7 @@ import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.levelOf
 import com.example.yemekhane.data.matchedAllergens
 import com.example.yemekhane.data.quietestSlot
+import com.example.yemekhane.data.quietestSlotFrom
 import com.example.yemekhane.data.serviceStatus
 import com.example.yemekhane.databinding.FragmentHomeBinding
 import com.example.yemekhane.ui.common.MealRows
@@ -42,6 +43,7 @@ class HomeFragment : Fragment() {
     private val binding get() = _binding!!
     private lateinit var repository: MenuRepository
     private lateinit var prefs: UserPreferences
+    private var shownMenu: Pair<LocalDate, DayMenu>? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -58,6 +60,9 @@ class HomeFragment : Fragment() {
         repository = MenuRepository(requireContext())
         prefs = UserPreferences(requireContext())
         binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
+        binding.shareMenu.setOnClickListener {
+            shownMenu?.let { (date, menu) -> MenuShare.share(requireContext(), date, menu, prefs.slotPercents) }
+        }
 
         val owner = viewLifecycleOwner
         owner.lifecycleScope.launch {
@@ -89,6 +94,8 @@ class HomeFragment : Fragment() {
         binding.mealsContainer.removeAllViews()
         binding.allergenWarningCard.isVisible = false
         binding.totalsRow.isVisible = menu != null
+        shownMenu = menu?.takeIf { it.meals.isNotEmpty() }?.let { date to it }
+        binding.shareMenu.isVisible = shownMenu != null
         binding.dayTitle.text = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Campus.locale)
 
         if (menu == null) {
@@ -102,7 +109,7 @@ class HomeFragment : Fragment() {
         }
         binding.homeState.hide()
 
-        MealRows.fill(binding.mealsContainer, menu.meals, prefs) { }
+        MealRows.fill(binding.mealsContainer, menu.meals, prefs) { renderOccupancy(Instant.now()) }
         binding.totalCalorie.text = getString(R.string.calorie_format, menu.totalCalorie)
         binding.totalStudent.text = String.format(Campus.locale, getString(R.string.widget_price_format), menu.totalStudentPrice)
         binding.totalStaff.text = String.format(Campus.locale, getString(R.string.widget_price_format), menu.totalStaffPrice)
@@ -129,8 +136,17 @@ class HomeFragment : Fragment() {
         val card = binding.occupancyCard
         val percents = prefs.slotPercents
         val status = serviceStatus(now)
-        val quietest = quietestSlot(percents)
+        // Servis sürerken öneri kalan dilimlerden yapılır; bittiyse ya da hafta sonuysa günün genel tablosu.
+        val remaining = quietestSlotFrom(now, percents)
+        val quietest = remaining ?: quietestSlot(percents)
         val quietestText = getString(R.string.occupancy_quietest_format, quietest.label, percents[quietest.index])
+        // "Ne zaman gideyim?": favori yemek bugün menüdeyse en sakin kalan dilim önerilir.
+        val tip = remaining?.let { slot ->
+            shownMenu?.second?.meals?.firstOrNull { prefs.isFavorite(it.name) }
+                ?.let { getString(R.string.occupancy_favorite_tip, it.name, slot.label) }
+        }
+        card.occupancyTip.isVisible = tip != null
+        card.occupancyTip.text = tip
         val chartSummary = ServiceHours.slots.joinToString { getString(R.string.occupancy_slot_value_format, it.label, percents[it.index]) }
 
         val headline: String
@@ -148,8 +164,9 @@ class HomeFragment : Fragment() {
             details = getString(R.string.occupancy_slot_format, status.slot.label) + "\n" + quietestText
             card.occupancyPercent.text = getString(R.string.percent_format, percent)
             card.occupancyProgress.setProgressCompat(percent, true)
-            card.root.contentDescription = getString(R.string.occupancy_status_format, headline, percent) +
-                ". " + details + ". " + chartSummary
+            card.root.contentDescription = listOfNotNull(
+                getString(R.string.occupancy_status_format, headline, percent), details, tip, chartSummary
+            ).joinToString(". ") { it.trimEnd('.') }
         } else {
             color = ContextCompat.getColor(requireContext(), R.color.text_primary)
             headline = getString(
@@ -162,7 +179,7 @@ class HomeFragment : Fragment() {
             details = quietestText
             card.occupancyPercent.text = getString(R.string.occupancy_no_percent)
             card.occupancyProgress.setProgressCompat(0, false)
-            card.root.contentDescription = "$headline. $details. $chartSummary"
+            card.root.contentDescription = listOfNotNull(headline, details, tip, chartSummary).joinToString(". ") { it.trimEnd('.') }
         }
         card.occupancyStatus.text = headline
         card.occupancyStatus.setTextColor(color)

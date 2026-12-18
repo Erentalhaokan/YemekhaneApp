@@ -79,4 +79,22 @@ class OccupancyScheduleTest {
         assertEquals(at("2026-12-08T08:00:00Z"), nextQuietSlotStart(at("2026-12-07T08:00:00Z"), allQuiet, 40))
         assertNull(nextQuietSlotStart(at("2026-12-07T06:00:00Z"), List(9) { 90 }, 40))
     }
+
+    @Test
+    fun quietestRemainingSlotLooksOnlyAtSlotsNotYetOver() {
+        val defaults = ServiceHours.DEFAULT_PERCENTS // 25,40,65,90,95,80,60,40,20
+        assertEquals(Slot(8), quietestSlotFrom(at("2026-12-07T07:00:00Z"), defaults)) // 10:00
+        assertEquals(Slot(8), quietestSlotFrom(at("2026-12-07T10:05:00Z"), defaults)) // 13:05
+        assertEquals(Slot(8), quietestSlotFrom(at("2026-12-07T10:45:00Z"), defaults)) // 13:45, o anki dilim
+        // Erken dilim sakin ama geçti: 11:25'te kalanlar arasından seçilir, eşitlikte erken olan.
+        val custom = listOf(5, 30, 70, 90, 90, 80, 30, 50, 60)
+        assertEquals(Slot(1), quietestSlotFrom(at("2026-12-07T08:25:00Z"), custom))
+        assertEquals(Slot(6), quietestSlotFrom(at("2026-12-07T08:45:00Z"), custom)) // 11:45
+    }
+
+    @Test
+    fun noRemainingSlotAfterClosingOrAtTheWeekend() {
+        assertNull(quietestSlotFrom(at("2026-12-07T11:00:00Z"), ServiceHours.DEFAULT_PERCENTS)) // 14:00
+        assertNull(quietestSlotFrom(at("2026-12-12T07:00:00Z"), ServiceHours.DEFAULT_PERCENTS)) // Cumartesi
+    }
 }

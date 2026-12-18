@@ -55,6 +55,13 @@
     <string name="occupancy_demo">Tahmini değerler · Hafta içi 11:00–14:00, 20 dakikalık dilimler</string>
     <string name="occupancy_slot_format">%1$s · tahmini</string>
     <string name="occupancy_quietest_format">En sakin: %1$s (%%%2$d)</string>
+    <string name="occupancy_favorite_tip">Favorin %1$s bugün menüde. Kalabalık olmadan yemek için %2$s arasına git.</string>
+    <string name="share_cd">Günün menüsünü paylaş</string>
+    <string name="share_chooser">Menüyü paylaş</string>
+    <string name="share_title_format">Yemekhane · %1$s</string>
+    <string name="share_meal_format">• %1$s · %2$d kcal</string>
+    <string name="share_totals_format">Toplam %1$d kcal · Öğrenci %2$s · Personel %3$s</string>
+    <string name="share_quietest_format">En sakin saat: %1$s (tahmini %%%2$d)</string>
     <string name="occupancy_slot_value_format">%1$s %%%2$d</string>
     <string name="occupancy_before_open">11:00\'de açılıyor</string>
     <string name="occupancy_after_close">Bugünkü servis bitti</string>

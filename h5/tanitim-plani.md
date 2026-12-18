@@ -23,7 +23,7 @@ Destekleyen mesajlar: "Kalorisi ve fiyatı hazır", "Alerjenini seç, uyarı al"
 |---|---|---|
 | Yemekhane girişi ve masalar | Play bağlantısına giden QR kodlu A4 afiş ve masa kartı ("Bugünün menüsü QR'da") | Baskı |
 | Öğrenci toplulukları | Bilgisayar/yazılım topluluğu ve sağlıklı yaşam topluluğu duyuru kanallarında tanıtım mesajı | 0 ₺ |
-| Bölüm ve sınıf WhatsApp/Telegram grupları | Kısa mesaj + 15 saniyelik ekran kaydı (Bugün ekranı → widget) | 0 ₺ |
+| Bölüm ve sınıf WhatsApp/Telegram grupları | Kısa mesaj + 15 saniyelik ekran kaydı (Bugün ekranı → widget). Uygulamadaki **Paylaş** düğmesi günün menüsünü metin olarak gruba gönderir; her paylaşım uygulamayı tanıtır | 0 ₺ |
 | Sosyal medya (Instagram hikâye/gönderi) | Haftalık menüyü uygulama ekran görüntüsüyle paylaşmak; her gönderide indirme bağlantısı | 0 ₺ |
 | Ders ve proje sunumu | Sınıf içi demo; kapalı test bağlantısının paylaşılması | 0 ₺ |
 | Yemekhane yönetimi | Haftalık menüyü düzenli paylaşmaları için iş birliği; sunucu tarafı eklendiğinde menüyü uygulamadan girmeleri | 0 ₺ |
