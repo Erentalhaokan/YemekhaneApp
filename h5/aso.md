@@ -14,7 +14,7 @@ Google Play'de ayrı bir anahtar kelime alanı yoktur. Arama sonuçları başlı
 | haftalık menü | Haftayı planlamak | Uzun açıklama başlığı | 2 |
 | kalori | Beslenme takibi | Kısa açıklama, uzun açıklama | 2 |
 | alerjen / gluten / süt | Alerji ve diyet | Kısa açıklama, uzun açıklama (14 grup sayılır) | 2 |
-| yemekhane doluluk / kalabalık | Sıra beklememek | Uzun açıklama ("Doluluk göstergesi"; bu sürümde deneme sayacı olduğu belirtilir, gerçek veri sunucu eklenince öne çıkarılır) | 3 |
+| yemekhane doluluk / kalabalık | Sıra beklememek | Uzun açıklama ("Yoğunluk tahmini"; 11:00–14:00 arası 20 dakikalık dilimlerin tahmini olduğu belirtilir, gerçek ölçüm eklenince öne çıkarılır) | 3 |
 | üniversite | Kendi üniversitesinin yemekhanesi | Uzun açıklama (ilk cümle) | 2 |
 | öğrenci / personel ücreti | Fiyat öğrenmek | Uzun açıklama | 3 |
 | widget | Ana ekranda menü | Uzun açıklama | 3 |
@@ -23,7 +23,7 @@ Google Play'de ayrı bir anahtar kelime alanı yoktur. Arama sonuçları başlı
 ## Metin kararları
 
 - **Başlık "Yemekhane: Kampüs Menüsü" (24/30):** En güçlü iki arama ifadesi başlıkta. Marka adı ("Yemekhane") ile ne işe yaradığı ("Kampüs Menüsü") birlikte.
-- **Kısa açıklama:** Dört temel özellik tek cümlede: günlük menü, kalori, ücret, alerjen uyarıları. Doluluk bilinçli olarak yazılmadı: bu sürümde gösterge cihazdaki deneme sayacına dayanıyor ve kısa açıklamada gerçek zamanlı bilgi gibi görünürdü. Mağaza sayfasında ekran görüntülerinin üstünde görünen tek metin budur.
+- **Kısa açıklama:** Dört temel özellik tek cümlede: günlük menü, kalori, ücret, alerjen uyarıları. Doluluk bilinçli olarak yazılmadı: bu sürümde gösterge ölçüme değil 20 dakikalık dilimlerin tahminine dayanıyor ve kısa açıklamada gerçek zamanlı bilgi gibi görünürdü. Mağaza sayfasında ekran görüntülerinin üstünde görünen tek metin budur.
 - **Uzun açıklama:** İlk iki cümle kullanıcının sorununu anlatır (ne var, kaç kalori, ne kadar) ve en güçlü arama ifadelerini ("üniversite", "kampüs", "yemekhane", "yemek listesi", "haftalık menü") içerir, çünkü "daha fazla" bağlantısına basılmadan yalnızca bu kısım görünür. Her özellik büyük harfli kısa bir başlıkla ayrıldı.
 - **Dürüstlük:** Beta sürümünde verilerin örnek olduğu ve bildirimlerin hangi koşulda çalıştığı açıkça yazıldı. Yanıltıcı iddia, Play politikasına aykırıdır ve kötü yorum riskini artırır.
 

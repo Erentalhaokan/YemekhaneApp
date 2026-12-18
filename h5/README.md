@@ -20,7 +20,8 @@ Bu klasör, 5. hafta (H5) değerlendirmesinde istenen test, mağaza ve pazarlama
 | İmzalı AAB (R8) | ✅ 0.4-beta, versionCode 3 | README "İmzalı release" bölümü |
 | Gizlilik politikası | ✅ Yayında | https://erentalhaokan.github.io/YemekhaneApp/ (`docs/index.html`) |
 | Play'e yükleme | [doldur] Dahili / kapalı test durumu | Play Console ekran görüntüsü |
-| Emülatörde test | ✅ 13 senaryo çalıştırıldı: 11 geçti, 2 kısmen (S7, S13); 2 bulgu (B1, B2) | [test-senaryolari.md](test-senaryolari.md) |
+| Emülatörde test | ✅ 13 senaryo çalıştırıldı: 11 geçti, 2 kısmen (S7, S13); 2 bulgu (B1, B2), ikisi de düzeltildi. Yoğunluk dilimleri için S1, S8, S9 19.12'de yeniden denendi | [test-senaryolari.md](test-senaryolari.md) |
+| Ek istek: yoğunluk 11:00–14:00 arası 20 dakikalık dilimlere göre % | ✅ Bugün kartı, grafik, widget, bildirim ve personel düzenlemesi | [CHANGELOG](../CHANGELOG.md), [test-senaryolari.md](test-senaryolari.md) S1, S8, S9, S11 |
 | Gerçek cihazda test | ⏳ Senaryolar hazır, gerçek cihaz sütunu bekleniyor | [test-senaryolari.md](test-senaryolari.md) |
 | Mağaza metni | ✅ Hazır | [magaza-kaydi.md](magaza-kaydi.md) |
 | ASO | ✅ Hazır | [aso.md](aso.md) |
@@ -37,5 +38,6 @@ Belgelerde `[doldur]` ve `[teyit et]` ile işaretli alanlar, yalnızca gerçek v
 3. [magaza-kaydi.md](magaza-kaydi.md) içindeki metinleri ve form cevaplarını Play Console'a girmek; 512×512 simge ve 1024×500 öne çıkan grafiği hazırlamak.
 4. [ai-gunlugu.md](ai-gunlugu.md) içindeki 03.12–17.12 satırlarını doldurmak.
 5. Play Console'daki kapalı test durumunun ekran görüntüsünü almak (yukarıdaki "Play'e yükleme" satırı).
+6. B1, B2 düzeltmelerini ve yoğunluk dilimlerini Play'e göndermek için `versionCode` 4 ile yeni imzalı AAB üretmek (imza anahtarı bu bilgisayarda yok). S11'deki widget dilim görünümünü elle yeniden denemek.
 
 Not: H5 kılavuzunun başlık ve biçim şartları bu belgeler yazılırken elde değildi; kılavuzdaki maddelerle (T1–T5, R5) birebir eşleşmesi için başlıklar gerekirse uyarlanır.

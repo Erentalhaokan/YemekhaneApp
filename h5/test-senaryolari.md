@@ -6,7 +6,7 @@ Bu belge, uygulamanın elle tekrarlanabilir 13 test senaryosunu ve sonuçların�
 
 | Cihaz | Model | Android sürümü (API) | Tarih | Test eden |
 |---|---|---|---|---|
-| Emülatör | Pixel_7 (AVD, Google APIs x86_64) | Android 17 (API 37) | 18.12.2026 (S1–S6 için emülatör saati Perşembe 17.12.2026 10:20'ye çekildi, saat dilimi İstanbul) | Claude Code ile adb otomasyonu; ekran metinleri ve görüntüler kontrol edildi |
+| Emülatör | Pixel_7 (AVD, Google APIs x86_64) | Android 17 (API 37) | 18.12.2026 (S1–S6 için emülatör saati Perşembe 17.12.2026 10:20'ye çekildi, saat dilimi İstanbul); 19.12.2026 yoğunluk dilimleri için S1, S8, S9 yeniden (saat Pazartesi 14.12.2026'ya çekildi) | Claude Code ile adb otomasyonu; ekran metinleri ve görüntüler kontrol edildi |
 | Gerçek cihaz 1 | [doldur] | [doldur] | [doldur] | [doldur] |
 | Gerçek cihaz 2 (isteğe bağlı) | [doldur] | [doldur] | [doldur] | [doldur] |
 
@@ -16,17 +16,17 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 
 | No | Senaryo | Öncelik | Emülatör | Gerçek cihaz |
 |---|---|---|---|---|
-| S1 | Çevrimdışı ilk açılış ve Bugün ekranı | Yüksek | ✅ Geçti | [doldur] |
+| S1 | Çevrimdışı ilk açılış ve Bugün ekranı | Yüksek | ✅ Geçti (yoğunluk kartı 19.12'de dilim sürümüyle yeniden kontrol edildi) | [doldur] |
 | S2 | Haftalık menü ve bugünün vurgulanması | Orta | ✅ Geçti | [doldur] |
 | S3 | Favori ekleme/çıkarma, geri alma, sekme rozeti | Orta | ✅ Geçti | [doldur] |
 | S4 | Alerjen tercihi ve uyarılar | Yüksek | ✅ Geçti | [doldur] |
 | S5 | Bildirim izni (Android 13+) verme ve reddetme | Yüksek | ✅ Geçti | [doldur] |
 | S6 | Günün menüsü bildirimi ayarlı saatte gelir | Yüksek | ✅ Geçti (1 dk 46 sn gecikme) | [doldur] |
 | S7 | Yeniden başlatma sonrası bildirim alarmı sürer | Yüksek | ◐ Kısmen: alarm açılışta yeniden kuruldu, bildirimin gelişi beklenmedi | [doldur] |
-| S8 | Yetkili girişi ile menü ve alerjen düzenleme | Yüksek | ✅ Geçti | [doldur] |
-| S9 | Yoğunluk eşik altına inince "sakin" bildirimi | Orta | ✅ Geçti | [doldur] |
+| S8 | Yetkili girişi ile menü, alerjen ve yoğunluk tahmini düzenleme | Yüksek | ✅ Geçti | [doldur] |
+| S9 | Tahmini doluluğu eşiğin altına inen dilimin başında "sakinleşiyor" bildirimi | Orta | ✅ Geçti (19.12, saat ileri alınarak) | [doldur] |
 | S10 | Favori yemek menüye eklenince bildirim | Orta | ✅ Geçti | [doldur] |
-| S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | ✅ Geçti ("Eski" etiketi gözlenmedi) | [doldur] |
+| S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | ✅ Geçti (18.12, sayaç sürümü). Dilim görünümü cihaz testleriyle doğrulandı; elle yeniden denenmeli | [doldur] |
 | S12 | Karanlık tema (uygulama + widget) | Düşük | ✅ Geçti | [doldur] |
 | S13 | Büyük yazı tipi ve TalkBack | Düşük | ◐ Kısmen: büyük yazı geçti (B2), TalkBack sesli denenmedi | [doldur] |
 
@@ -50,12 +50,22 @@ Uygulama kaldırılıp yeniden kuruldu (temiz kurulum). Testler adb ile sürüld
 | S12 | Karanlık modda uygulama ve widget koyu renklere geçti, "Sakin" yeşili korundu |
 | S13 | Yazı ölçeği 2,0'da widget'ta başlık gizlendi, yemekler tek satıra indi, tüm değerler sığdı; uygulamada metinler üst üste binmedi (B2). TalkBack sesli denenmedi; ekran okuyucu etiketleri arayüz ağacından kontrol edildi: kalp "Favorilere ekle: …", yoğunluk kartı "Orta yoğunluk · %66", widget günün tam özetini veriyor |
 
+## Emülatör gözlemleri (19.12.2026, 20 dakikalık dilim sürümü)
+
+Hocanın isteğiyle yoğunluk, giriş/çıkış sayacı yerine 11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini yüzdesiyle gösteriliyor. Değişen senaryolar emülatör saati Pazartesi 14.12.2026'ya çekilerek yeniden denendi.
+
+| No | Gözlenen |
+|---|---|
+| S1 | 12:05'te yoğunluk kartı "Yoğun", halkada %90, "12:00–12:20 · tahmini", "En sakin: 13:40–14:00 (%20)"; 9 çubuklu grafikte 12:00 çubuğu koyu kırmızı ve üstünde %90. 10:30'da halka boş, "11:00'de açılıyor". Kartın ekran okuyucu metni 9 dilimin tamamını sayıyor |
+| S8 | Yoğunluk tahminleri bölümünde 9 dilim varsayılan değerlerle (25, 40, 65, 90, 95, 80, 60, 40, 20) geldi. 13:40–14:00'e 150 yazılınca alanda "0–100" hatası ve "Her dilim için 0 ile 100 arasında bir sayı girin." çıktı, kayıt yapılmadı. 30 yazılınca "Tahminler bu cihazda kaydedildi."; Bugün kartında en sakin dilim "11:00–11:20 (%25)" oldu |
+| S9 | Eşik %40, saat 10:55: alarm 11:00'e 10 dakikalık pencereyle kuruldu. Saat 11:09:50'ye alınınca "Yemekhane sakinleşiyor · 11:00–11:20 arası tahmini doluluk %25. Yemek için uygun bir zaman." geldi; sonraki alarm 13:40'a kuruldu |
+
 ## Senaryo ayrıntıları
 
 ### S1 · Çevrimdışı ilk açılış ve Bugün ekranı
 - **Ön koşul:** Uygulama yeni kurulmuş; telefon uçak modunda.
 - **Adımlar:** Uygulamayı aç. Hafta içi bir gün olduğundan emin ol.
-- **Beklenen:** Bugün ekranında tarih ve gün, kategori adlarıyla 4 yemek (kategoriler güne göre değişir: ör. pazartesi içecek, salı-çarşamba iki yan yemek, perşembe-cuma tatlı), her yemekte kalori ve öğrenci/personel ücreti, altta toplam kalori ve toplam ücretler, yoğunluk kartı görünür. İnternet olmadığı hâlde hiçbir hata mesajı çıkmaz. Hafta sonu açılırsa "Bugün için menü bulunamadı (hafta sonu olabilir)." mesajı görünür.
+- **Beklenen:** Bugün ekranında tarih ve gün, kategori adlarıyla 4 yemek (kategoriler güne göre değişir: ör. pazartesi içecek, salı-çarşamba iki yan yemek, perşembe-cuma tatlı), her yemekte kalori ve öğrenci/personel ücreti, altta toplam kalori ve toplam ücretler görünür. Yoğunluk kartı o anki 20 dakikalık dilimin tahmini yüzdesini ve düzeyini (Sakin / Orta yoğunluk / Yoğun), günün en sakin dilimini ve 9 çubuklu grafiği gösterir; 11:00'den önce "11:00'de açılıyor", 14:00'ten sonra "Bugünkü servis bitti", hafta sonu "Bugün hizmet yok" yazar. İnternet olmadığı hâlde hiçbir hata mesajı çıkmaz. Hafta sonu açılırsa "Bugün için menü bulunamadı (hafta sonu olabilir)." mesajı görünür.
 
 ### S2 · Haftalık menü
 - **Adımlar:** Alt menüden **Haftalık Menü**'ye geç.
@@ -84,13 +94,13 @@ Uygulama kaldırılıp yeniden kuruldu (temiz kurulum). Testler adb ile sürüld
 - **Beklenen:** Uygulama açılmadan da bildirim gelir (alarm, açılışta çalışma izniyle yeniden kurulur).
 
 ### S8 · Yetkili girişi ile menü ve alerjen düzenleme
-- **Adımlar:** **Hesabım → Yetkili Girişi** → numara `1001`, şifre `4321` → **Menü Yönetimi**. Bugünün bir yemeğinin adını ve kalorisini değiştir, **Alerjen bilgisi doğrulandı**'yı açıp "Süt"ü işaretle, **Kaydet**. Hafta sonu bir gün seçmeyi dene.
-- **Beklenen:** "Menü bu cihazda kaydedildi." mesajı çıkar. Bugün ekranında yeni ad, kalori, toplamlar ve "Süt" etiketi görünür (Ayarlar'da Süt seçiliyse etiket "Süt içerir" olur, bkz. S4); ana ekrandaki widget da hemen güncellenir. Hafta sonu seçilince alanlar kilitlenir ve "Menü düzenlemek için bir hafta içi günü seçin." yazar. Yanlış şifrede "Numara veya şifre yanlış." görünür. Değişiklik yalnızca bu cihazda görünür (uygulama ağa bağlanmaz).
+- **Adımlar:** **Hesabım → Yetkili Girişi** → numara `1001`, şifre `4321` → **Menü Yönetimi**. Bugünün bir yemeğinin adını ve kalorisini değiştir, **Alerjen bilgisi doğrulandı**'yı açıp "Süt"ü işaretle, **Kaydet**. Hafta sonu bir gün seçmeyi dene. Aşağıdaki **Yoğunluk tahminleri** bölümünde bir dilime 150 yazıp **Tahminleri kaydet**'e dokun; sonra 0–100 arası bir değer yazıp yeniden kaydet.
+- **Beklenen:** "Menü bu cihazda kaydedildi." mesajı çıkar. Bugün ekranında yeni ad, kalori, toplamlar ve "Süt" etiketi görünür (Ayarlar'da Süt seçiliyse etiket "Süt içerir" olur, bkz. S4); ana ekrandaki widget da hemen güncellenir. Hafta sonu seçilince alanlar kilitlenir ve "Menü düzenlemek için bir hafta içi günü seçin." yazar. Yanlış şifrede "Numara veya şifre yanlış." görünür. 150 kaydedilmez, alanda "0–100" hatası çıkar; geçerli değerde "Tahminler bu cihazda kaydedildi." yazar, Bugün kartı ve widget yeni tahmini gösterir. Değişiklikler yalnızca bu cihazda görünür (uygulama ağa bağlanmaz).
 
 ### S9 · "Yemekhane sakinleşince" bildirimi
-- **Ön koşul:** Ayarlar'da bu bildirim açık, eşik örneğin %50; bildirim izni verilmiş.
-- **Adımlar:** Menü Yönetimi'nde sayacı kontrol et ("Tahmini N / 100 kişi"). Sayaç her yeni günde sıfırdan başlar; doluluk eşiğin altındaysa önce **Giriş kaydet (+1)** ile eşiğin üstüne çıkar. Sonra **Çıkış kaydet (−1)** ile doluluğu eşiğin altına indir ve birkaç kez daha çıkış kaydet. Son olarak sayaç sıfırdayken bir kez daha çıkış kaydet.
-- **Beklenen:** Eşiğin altına **ilk inişte** tek bir "Yemekhane şu an sakin" bildirimi gelir; eşiğin altında kalındıkça tekrar gelmez. Sayaç sıfırın altına inmez ("Çıkış kaydedilemedi. Sayaç zaten boş.").
+- **Ön koşul:** Ayarlar'da bu bildirim açık, eşik %40; bildirim izni verilmiş; tahminler varsayılan (25, 40, 65, 90, 95, 80, 60, 40, 20).
+- **Adımlar:** Hafta içi 11:00'den önce uygulamayı aç ve kapat. 11:00'i bekle (emülatörde saat ileri alınabilir). Sonra eşiği değiştir ya da Menü Yönetimi'nde tahminleri kaydet.
+- **Beklenen:** Tahmini doluluğun eşiğin altına indiği dilimin başında (en fazla ~10 dakika gecikmeyle) tek bir "Yemekhane sakinleşiyor" bildirimi gelir: "11:00–11:20 arası tahmini doluluk %25. …". Eşiğin altında kalan art arda dilimler için yeni bildirim gelmez; bir sonraki bildirim, doluluk yeniden eşiğin altına inen dilime (varsayılanlarla 13:40) kurulur. Eşik ya da tahmin değişince alarm yeni değerlere göre yeniden kurulur. Hafta sonu bildirim gelmez.
 
 ### S10 · Favori yemek menüye eklenince bildirim
 - **Ön koşul:** Bu bildirim açık, bildirim izni verilmiş; favorilerde en az bir yemek var.
@@ -99,7 +109,7 @@ Uygulama kaldırılıp yeniden kuruldu (temiz kurulum). Testler adb ile sürüld
 
 ### S11 · Ana ekran widget'ı
 - **Adımlar:** Ana ekrana uzun bas → **Widget'lar → Yemekhane → Bugünün Menüsü**'nü ekle (4×2). Boyutunu değiştir. Widget'a dokun.
-- **Beklenen:** Gün, yemekler, toplam kalori, ücretler ve renkli yoğunluk çubuğu görünür. Veri 15 dakikadan eskiyse "Eski · SS:DD" yazar. Dokununca uygulama Bugün ekranında açılır.
+- **Beklenen:** Gün, yemekler, toplam kalori, ücretler, o anki dilimin renkli yoğunluk çubuğu ve dilim saati (ör. "12:00–12:20") görünür. Hizmet saatleri dışında "11:00'de açılıyor" ya da "Bugünkü servis bitti" yazar. Widget her dilim sınırında (11:00, 11:20 … 14:00) kendini yeniler. Dokununca uygulama Bugün ekranında açılır.
 
 ### S12 · Karanlık tema
 - **Adımlar:** Sistemde karanlık temayı aç; uygulamayı ve widget'ı kontrol et, sonra açık temaya dön.
@@ -122,8 +132,8 @@ Elle yapılan senaryoların bir kısmı otomatik testlerle de güvence altındad
 
 | Komut | Sayı | Kapsam |
 |---|---|---|
-| `gradlew.bat testDebugUnitTest` | 13 birim testi | Yoğunluk eşikleri ve eskime (S1, S11), widget yenileme zamanı, bildirim saati ve hafta sonu atlama (S6), "sakin" bildiriminin yalnızca eşik geçişinde gelmesi (S9), alerjen eşleştirme (S4), favori günleri (S3) |
-| `gradlew.bat connectedDebugAndroidTest` | 15 cihaz testi | Başlıkların her cihaz dilinde Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2), Room verisi ve 1→2 geçişi, alerjenlerin kaydedilmesi (S8), tercihlerin kalıcılığı (S3, S4); widget'ın içeriği, hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
+| `gradlew.bat testDebugUnitTest` | 16 birim testi | 9 dilim ve etiketleri, İstanbul saatine göre dilim sınırları, hafta sonu, düzey eşikleri ve en sakin dilim (S1, S11); bozuk ya da eksik tahminlerin varsayılana dönmesi (S8); widget'ın dilim sınırlarında ve gece yarısı yenilenmesi; "sakinleşiyor" bildiriminin yalnızca doluluğun eşiğin altına indiği dilimin başında gelmesi (S9); bildirim saati ve hafta sonu atlama (S6); alerjen eşleştirme (S4); favori günleri (S3) |
+| `gradlew.bat connectedDebugAndroidTest` | 16 cihaz testi | Başlıkların her cihaz dilinde Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2), Room verisi ile 1→2 ve 2→3 geçişleri (sayaç tablosunun kaldırılması), alerjenlerin kaydedilmesi (S8), tercihlerin ve tahminlerin kalıcılığı (S3, S4, S8); widget'ın o anki dilimi ve düzeyini göstermesi, hizmet saati dışı ve hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
 | `gradlew.bat lintDebug` | — | 0 hata |
 
 Bildirim izni, AlarmManager zamanlaması ve üretici pil tasarrufu gibi davranışlar emülatörde gerçeği tam yansıtmaz; bu yüzden S5–S7 ve S9–S10 gerçek cihazda mutlaka çalıştırılmalıdır.

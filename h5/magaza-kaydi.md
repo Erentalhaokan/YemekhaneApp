@@ -47,9 +47,10 @@ HAFTALIK MENÜ
 • Pazartesiden cumaya tüm hafta tek ekranda
 • Bugün vurgulanır, favori yemeklerinin hangi gün çıktığını görürsün
 
-DOLULUK GÖSTERGESİ
-• Doluluk oranı Sakin, Orta veya Yoğun olarak gösterilir
-• Bu sürümde gösterge, cihazdaki deneme sayacına dayanır; veri eskiyse uygulama bunu açıkça belirtir
+YOĞUNLUK TAHMİNİ
+• Yemekhanenin 11:00–14:00 arasındaki 20 dakikalık dilimleri için tahmini doluluk yüzdesi
+• O anki dilim Sakin, Orta veya Yoğun olarak gösterilir; günün en sakin dilimi ve tüm gün çubuk grafikte
+• Değerler ölçüm değil tahmindir ve ekranda "tahmini" olarak yazar
 
 FAVORİLER
 • Sevdiğin yemekleri kalple işaretle, Favoriler sekmesinde topla
@@ -62,18 +63,18 @@ ALERJEN UYARILARI
 
 BİLDİRİMLER
 • Hafta içi seçtiğin saatte günün menüsü
-• Yemekhane sakinleşince haber
+• Tahmini doluluk seçtiğin eşiğin altına inince, o dilimin başında haber
 • Hangi bildirimleri alacağına sen karar verirsin
 
 ANA EKRAN WIDGET'I
-• Uygulamayı açmadan bugünün menüsünü, toplam ücreti ve doluluğu gör
+• Uygulamayı açmadan bugünün menüsünü, toplam ücreti ve o anki dilimin tahmini doluluğunu gör
 • Açık ve koyu temaya uyum
 
 GİZLİLİĞE SAYGILI
 • İnternet bağlantısı gerektirmez, internet izni istemez
 • Hesap açma, reklam ve veri toplama yoktur; tercihlerin geliştiriciye gönderilmez
 
-Bu beta sürümünde menü, fiyat ve doluluk bilgileri örnek verilerdir. Uygulamada bir yetkili ekranı bulunur; ancak sunucu bağlantısı olmadığından burada yapılan menü ve doluluk değişiklikleri yalnızca o cihazda görünür, sakin yemekhane ve favori yemek bildirimleri de yalnızca o cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
+Bu beta sürümünde menü ve fiyatlar örnek verilerdir, yoğunluk yüzdeleri tahminidir. Uygulamada bir yetkili ekranı bulunur; ancak sunucu bağlantısı olmadığından burada yapılan menü ve yoğunluk tahmini değişiklikleri yalnızca o cihazda görünür, sakin yemekhane ve favori yemek bildirimleri de yalnızca o cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
 
 Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 ```
@@ -123,7 +124,7 @@ URL: https://erentalhaokan.github.io/YemekhaneApp/
 | Talimat adı | Yetkili (personel) ekranı |
 | Kullanıcı adı | `1001` |
 | Şifre | `4321` |
-| Açıklama | Hesabım → Yetkili Girişi. Menü Yönetimi ekranında menü, alerjen ve doluluk sayacı düzenlenir. Öğrenci girişi: `2026001` / `1234`. Bunlar uygulamaya gömülü deneme hesaplarıdır; gerçek kullanıcı verisi yoktur. |
+| Açıklama | Hesabım → Yetkili Girişi. Menü Yönetimi ekranında menü, alerjen ve 20 dakikalık dilimlerin yoğunluk tahminleri düzenlenir. Öğrenci girişi: `2026001` / `1234`. Bunlar uygulamaya gömülü deneme hesaplarıdır; gerçek kullanıcı verisi yoktur. |
 
 ### Reklamlar
 Uygulama reklam içermiyor: **Hayır**.

@@ -9,13 +9,13 @@
 | Akademik ve idari personel | Personel ücreti, öğle arası planı | Personel ücreti, haftalık menü |
 | Yemekhane yönetimi | Menü ve doluluğu duyurmak | Bu sürümde karşılığı yok: yetkili ekranı yalnızca kendi cihazına kaydeder. Personelin girdiği bilginin öğrencilere ulaşması için sunucu ve eşitleme gerekir (yol haritası) |
 
-> **Önemli sınır:** Uygulama ağa bağlanmaz. Menü ve doluluk bu sürümde örnek veridir ve her telefonda ayrı tutulur. Tanıtım mesajları bu yüzden gerçek zamanlı doluluk ya da "güncel menü" vaat etmez; bu vaatler sunucu tarafı eklendikten sonraki sürüme bırakılır.
+> **Önemli sınır:** Uygulama ağa bağlanmaz. Menü bu sürümde örnek veridir, yoğunluk ise 20 dakikalık dilimlerin tahminidir; ikisi de her telefonda ayrı tutulur. Tanıtım mesajları bu yüzden gerçek zamanlı doluluk ya da "güncel menü" vaat etmez; bu vaatler sunucu tarafı eklendikten sonraki sürüme bırakılır.
 
 ## Ana mesaj
 
 > **"Bugün yemekhanede ne var? Telefonuna bak."**
 
-Destekleyen mesajlar: "Kalorisi ve fiyatı hazır", "Alerjenini seç, uyarı al", "İnternetsiz çalışır, veri toplamaz".
+Destekleyen mesajlar: "Kalorisi ve fiyatı hazır", "Alerjenini seç, uyarı al", "Sıraya girmeden en sakin 20 dakikayı gör (tahmini)", "İnternetsiz çalışır, veri toplamaz".
 
 ## Kanallar
 
@@ -65,7 +65,7 @@ Aşağıdaki sayılar ilk yayın için **öneri** niteliğindedir; gerçek değe
 
 | Risk | Etkisi | Önlem |
 |---|---|---|
-| Menü ve doluluk verisi örnek; uygulama ağa bağlanmadığı için personelin girdiği bilgi öğrencilere ulaşmıyor | Kullanıcı gerçek menüyü göremez, kötü yorum | Mağaza metninde açıkça belirtildi; üretim yayınından önce menüyü dağıtacak bir sunucu/eşitleme katmanı (ör. Firebase) eklenmesi yol haritasında ilk madde |
+| Menü verisi örnek, yoğunluk tahmini; uygulama ağa bağlanmadığı için personelin girdiği bilgi öğrencilere ulaşmıyor | Kullanıcı gerçek menüyü göremez, kötü yorum | Mağaza metninde açıkça belirtildi; üretim yayınından önce menüyü dağıtacak bir sunucu/eşitleme katmanı (ör. Firebase) eklenmesi yol haritasında ilk madde |
 | Kapalı testte yeterli testçi bulunamaması | Üretime çıkış gecikir | Testçileri birkaç farklı gruptan toplamak, hatırlatma mesajı |
 | Bildirimlerin bazı telefonlarda gecikmesi (pil tasarrufu) | "Bildirim gelmiyor" yorumları | Gerçek cihaz testleri (S6, S7), SSS notu |
 | Yalnızca Android | iPhone kullanıcıları kapsam dışı | Widget ekran görüntüsüyle haftalık menü paylaşımı herkese ulaşır |

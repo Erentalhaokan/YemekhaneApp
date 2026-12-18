@@ -4,11 +4,11 @@ Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgi
 
 ## Özellikler
 
-- **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, doluluk halkası, bu haftanın tarih aralığı. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
+- **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, yoğunluk kartı (11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluk yüzdesi, en sakin dilim ve çubuk grafik), bu haftanın tarih aralığı. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
 - **Favoriler:** Kalp ile ekle/çıkar, Favoriler sekmesinde liste (bu hafta hangi günlerde menüde olduğu), geri alma, sekmede rozet. Cihazda saklanır.
 - **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.
-- **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (eşik altına inişte bir kez), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için sakin ve favori bildirimleri, verinin değiştirildiği cihazda (Menü Yönetimi) üretilir.
-- **Widget "Bugünün Menüsü":** Menü, toplamlar ve doluluk; açık/koyu tema.
+- **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (tahmini doluluğun eşiğin altına indiği dilimin başında), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için favori bildirimi verinin değiştirildiği cihazda (Menü Yönetimi), sakin bildirimi o cihazdaki tahminlerden üretilir.
+- **Widget "Bugünün Menüsü":** Menü, toplamlar ve o anki dilimin tahmini yoğunluğu; her dilim sınırında yenilenir; açık/koyu tema.
 - **Tema:** "Sofra" paleti (terrakota, zeytin, krem), Material 3, açık/koyu, uyarlanabilir simge.
 
 ## Çalıştırma ve test
@@ -20,9 +20,9 @@ gradlew.bat connectedDebugAndroidTest   # açık emülatör/cihaz gerekir
 gradlew.bat lintDebug
 ```
 
-Demo girişleri: öğrenci `2026001` / `1234`, yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen ve sayaç düzenleme).
+Demo girişleri: öğrenci `2026001` / `1234`, yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen ve yoğunluk tahmini düzenleme).
 
-Veri Room (sürüm 2, `1→2` geçişi `meals.allergens` ekler) ve SharedPreferences ile cihazda tutulur; ağ gerekmez. Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
+Veri Room (sürüm 3; `1→2` geçişi `meals.allergens` ekler, `2→3` eski sayaç tablosunu siler) ve SharedPreferences (tercihler, yoğunluk tahminleri) ile cihazda tutulur; ağ gerekmez. Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
 
 ## İmzalı release (AAB / APK)
 
