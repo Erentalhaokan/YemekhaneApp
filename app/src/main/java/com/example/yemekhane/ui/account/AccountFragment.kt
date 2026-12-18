@@ -82,7 +82,7 @@ class AccountFragment : Fragment() {
 
     private fun refreshBalance() {
         binding.balanceAmount.text = String.format(
-            Locale("tr"), "%.2f ₺", AccountRepository.currentBalance
+            Locale("tr"), "%.2f\u00A0₺", AccountRepository.currentBalance
         )
     }
 

@@ -33,7 +33,7 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <TextView
+                <com.example.yemekhane.ui.common.OverlineTextView
                     style="@style/Text.Overline"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

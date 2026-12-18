@@ -13,7 +13,7 @@
         android:paddingEnd="20dp"
         android:paddingBottom="8dp">
 
-        <TextView
+        <com.example.yemekhane.ui.common.OverlineTextView
             android:id="@+id/weekly_range"
             style="@style/Text.Overline"
             android:layout_width="wrap_content"

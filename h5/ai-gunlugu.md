@@ -27,6 +27,7 @@ Bu günlük, projede yapay zekâ araçlarının hangi işte, nasıl kullanıldı
 
 | 2026-12-18 | H5 belgelerinin bağımsız incelemesi | Ayrı bir AI gözden geçiricisi belgelerdeki her iddiayı uygulamanın koduyla karşılaştırdı. Önemli bulgu: mağaza metni ve tanıtım planı, personelin girdiği menü ve doluluğun diğer kullanıcılara ulaştığını ima ediyordu; uygulama ağa bağlanmadığı için bu değişiklikler yalnızca o cihazda kalıyor. Metinler buna göre düzeltildi; test senaryolarındaki yanlış beklentiler (S1, S6, S9, S10) giderildi | Düzeltmeler komutla yeniden kontrol edildi | Bu commit |
 | 2026-12-18 | 13 senaryonun emülatörde çalıştırılması | Temiz kurulumla 13 senaryoyu adb ile sürdü, ekran metinlerini ve görüntülerini kontrol etti, sonuçları ve 2 bulguyu (B1 Türkçe büyük harf, B2 büyük yazıda fiyat satırı) [test-senaryolari.md](test-senaryolari.md) dosyasına yazdı. S7'de bildirimin gelişi ve S13'te TalkBack'in sesli denenmesi yapılamadı; "kısmen" olarak işaretlendi | Gerçek cihaz sütunu geliştiriciye bırakıldı | Bu commit |
+| 2026-12-18 | B1 ve B2 düzeltmeleri | Önce başarısız olan bir cihaz testi yazdı (`TurkishTextTest`: İngilizce cihazda "BİLDİRİMLER" ve fiyatta bölünmeyen boşluk), sonra 12 başlığı Türkçe büyük harf kuralı kullanan `OverlineTextView`'a geçirdi ve fiyat biçimlerinde "₺"den önce U+00A0 kullandı | Geliştirici düzeltmeyi istedi; 13 birim + 15 cihaz testi geçti, lint 0 hata; emülatörde "BAKİYENİZ" ve büyük yazıda bölünmeyen fiyat gözlendi | Bu commit |
 
 ## Doğrulama ilkeleri
 

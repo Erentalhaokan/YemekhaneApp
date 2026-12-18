@@ -45,7 +45,7 @@
     <string name="menu_loading">Menü yükleniyor…</string>
     <string name="menu_unavailable">Menü açılamadı.</string>
     <string name="menu_save_failed">Menü kaydedilemedi. Tekrar deneyin.</string>
-    <string name="today_total_format">Toplam · %1$d kcal\nÖğrenci: %2$.2f ₺ / Personel: %3$.2f ₺</string>
+    <string name="today_total_format">Toplam · %1$d kcal\nÖğrenci: %2$.2f\u00A0₺ / Personel: %3$.2f\u00A0₺</string>
     <string name="occupancy_title">Yemekhane yoğunluğu</string>
     <string name="occupancy_loading">Yoğunluk yükleniyor…</string>
     <string name="occupancy_quiet">Sakin</string>
@@ -68,7 +68,7 @@
     <string name="widget_calorie_label">kcal</string>
     <string name="widget_student_label">Öğrenci</string>
     <string name="widget_staff_label">Personel</string>
-    <string name="widget_price_format">%1$.2f ₺</string>
+    <string name="widget_price_format">%1$.2f\u00A0₺</string>
     <string name="widget_no_service">Bugün yemekhane hizmet vermiyor.</string>
     <string name="widget_occupancy_stale">Eski · %1$s</string>
     <string name="widget_totals_summary">Toplam %1$d kcal, öğrenci %2$.2f lira, personel %3$.2f lira</string>
@@ -81,7 +81,7 @@
     <string name="stat_calorie">Kalori</string>
     <string name="stat_student">Öğrenci</string>
     <string name="stat_staff">Personel</string>
-    <string name="meal_price_format">Öğrenci %1$.2f ₺ · Personel %2$.2f ₺</string>
+    <string name="meal_price_format">Öğrenci %1$.2f\u00A0₺ · Personel %2$.2f\u00A0₺</string>
     <string name="favorite_add">Favorilere ekle: %1$s</string>
     <string name="favorite_remove">Favorilerden çıkar: %1$s</string>
     <string name="today_chip">Bugün</string>

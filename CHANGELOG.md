@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## Yayınlanmamış
+
+### Düzeltildi
+- Bölüm başlıkları, telefon dili Türkçe değilken "BAKIYENIZ" gibi noktasız büyük harfle görünüyordu; artık her zaman Türkçe kuralıyla büyük harfe çevriliyor ("BAKİYENİZ").
+- Büyük yazı tipinde fiyatlar tutar ile "₺" arasından bölünmüyor.
+
 ## 0.4-beta (versionCode 3)
 
 ### Eklendi

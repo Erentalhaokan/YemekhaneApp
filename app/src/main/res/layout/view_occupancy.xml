@@ -48,7 +48,7 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
+            <com.example.yemekhane.ui.common.OverlineTextView
                 style="@style/Text.Overline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -28,7 +28,7 @@ class TransactionAdapter(
         holder.binding.txDate.text = tx.date
 
         val sign = if (tx.amount >= 0) "+" else ""
-        holder.binding.txAmount.text = String.format(Locale("tr"), "%s%.2f ₺", sign, tx.amount)
+        holder.binding.txAmount.text = String.format(Locale("tr"), "%s%.2f\u00A0₺", sign, tx.amount)
         holder.binding.txAmount.setTextColor(
             if (tx.amount >= 0) androidx.core.content.ContextCompat.getColor(holder.itemView.context, R.color.occupancy_quiet)
             else androidx.core.content.ContextCompat.getColor(holder.itemView.context, R.color.occupancy_busy)

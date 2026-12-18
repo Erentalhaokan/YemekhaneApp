@@ -54,8 +54,8 @@ class TodayWidgetProviderTest {
         assertEquals("Mercimek Çorbası · Tavuk Sote · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
         assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_stats).visibility)
         assertEquals("740", widget.text(R.id.widget_calorie))
-        assertEquals("21,00 ₺", widget.text(R.id.widget_student_price))
-        assertEquals("39,00 ₺", widget.text(R.id.widget_staff_price))
+        assertEquals("21,00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("39,00\u00A0₺", widget.text(R.id.widget_staff_price))
         widget.assertShowsOnly(moderate)
         assertEquals("Orta yoğunluk · %66", widget.text(moderate.text))
         assertEquals("12:00", widget.text(R.id.widget_occupancy_time))
@@ -80,8 +80,8 @@ class TodayWidgetProviderTest {
 
         assertEquals("Mercimek Çorbası · Izgara Somon · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
         assertEquals("830", widget.text(R.id.widget_calorie))
-        assertEquals("29,00 ₺", widget.text(R.id.widget_student_price))
-        assertEquals("47,00 ₺", widget.text(R.id.widget_staff_price))
+        assertEquals("29,00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("47,00\u00A0₺", widget.text(R.id.widget_staff_price))
     }
 
     @Test

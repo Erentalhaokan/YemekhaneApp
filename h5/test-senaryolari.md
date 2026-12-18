@@ -113,8 +113,8 @@ Uygulama kaldırılıp yeniden kuruldu (temiz kurulum). Testler adb ile sürüld
 
 | No | Senaryo | Cihaz | Bulgu | Öncelik | Düzeltme (commit) |
 |---|---|---|---|---|---|
-| B1 | S3, S8, Ayarlar | Emülatör (cihaz dili İngilizce) | Büyük harfe çevrilen başlıklarda Türkçe "i" yanlış: "BAKIYENIZ", "KALORI", "ÖĞRENCI", "1 FAVORI · 1 TANESI…", "ALERJEN TERCIHLERIM". Büyük harf dönüşümü cihaz diline göre yapılıyor (`textAllCaps`). Uygulama dili Türkçe yapılınca doğru görünüyor ("BAKİYENİZ", "KALORİ", "ÖĞRENCİ"); yani yalnızca telefon dili Türkçe olmayan kullanıcılarda görülüyor. Hatalı mağaza ekran görüntüleri (3–5) Türkçe dille yeniden çekildi; uygulamadaki kalıcı düzeltme (büyük harfe çevirmede her zaman tr-TR kullanmak) sonraki sürüme bırakıldı | Düşük | Görüntüler: bu commit; kod: [doldur] |
-| B2 | S13 | Emülatör | En büyük yazı tipinde fiyat satırı tutar ile "₺" arasından bölünüyor ("3,00 / ₺"); okunabilir, görünüm sorunu | Düşük | [doldur] |
+| B1 | S3, S8, Ayarlar | Emülatör (cihaz dili İngilizce) | Büyük harfe çevrilen başlıklarda Türkçe "i" yanlış: "BAKIYENIZ", "KALORI", "ÖĞRENCI", "1 FAVORI · 1 TANESI…", "ALERJEN TERCIHLERIM". Büyük harf dönüşümü cihaz diline göre yapılıyor (`textAllCaps`). Uygulama dili Türkçe yapılınca doğru görünüyor ("BAKİYENİZ", "KALORİ", "ÖĞRENCİ"); yani yalnızca telefon dili Türkçe olmayan kullanıcılarda görülüyor. Hatalı mağaza ekran görüntüleri (3–5) Türkçe dille yeniden çekildi; uygulamada düzeltildi: başlıklar artık cihaz dilinden bağımsız olarak tr-TR kuralıyla büyük harfe çevriliyor (`OverlineTextView`); İngilizce dilli emülatörde "BAKİYENİZ" görüldü, `TurkishTextTest` ile güvence altında | Düşük | ✅ Düzeltildi (ekran görüntüleri ve kod) |
+| B2 | S13 | Emülatör | En büyük yazı tipinde fiyat satırı tutar ile "₺" arasından bölünüyor ("3,00 / ₺"); okunabilir, görünüm sorunu | Düşük | ✅ Düzeltildi: tutar ile "₺" arasında bölünmeyen boşluk (U+00A0); büyük yazıda tekrar denendi |
 
 ## Otomatik testlerle ilişki
 
@@ -123,7 +123,7 @@ Elle yapılan senaryoların bir kısmı otomatik testlerle de güvence altındad
 | Komut | Sayı | Kapsam |
 |---|---|---|
 | `gradlew.bat testDebugUnitTest` | 13 birim testi | Yoğunluk eşikleri ve eskime (S1, S11), widget yenileme zamanı, bildirim saati ve hafta sonu atlama (S6), "sakin" bildiriminin yalnızca eşik geçişinde gelmesi (S9), alerjen eşleştirme (S4), favori günleri (S3) |
-| `gradlew.bat connectedDebugAndroidTest` | 13 cihaz testi | Room verisi ve 1→2 geçişi, alerjenlerin kaydedilmesi (S8), tercihlerin kalıcılığı (S3, S4); widget'ın içeriği, hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
+| `gradlew.bat connectedDebugAndroidTest` | 15 cihaz testi | Başlıkların her cihaz dilinde Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2), Room verisi ve 1→2 geçişi, alerjenlerin kaydedilmesi (S8), tercihlerin kalıcılığı (S3, S4); widget'ın içeriği, hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
 | `gradlew.bat lintDebug` | — | 0 hata |
 
 Bildirim izni, AlarmManager zamanlaması ve üretici pil tasarrufu gibi davranışlar emülatörde gerçeği tam yansıtmaz; bu yüzden S5–S7 ve S9–S10 gerçek cihazda mutlaka çalıştırılmalıdır.
