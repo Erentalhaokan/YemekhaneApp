@@ -57,6 +57,7 @@ YOĞUNLUK TAHMİNİ
 FAVORİLER
 • Sevdiğin yemekleri kalple işaretle, Favoriler sekmesinde topla
 • Favorin menüye eklenince haber al
+• Yemeklere 1–5 yıldız ver; haftalık menüde bu hafta sevdiğin yemekleri gör
 
 ALERJEN UYARILARI
 • 14 alerjen grubu (gluten, süt, yumurta, yer fıstığı, susam ve diğerleri)

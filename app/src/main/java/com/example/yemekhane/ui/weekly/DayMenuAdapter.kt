@@ -18,7 +18,7 @@ import java.time.format.DateTimeFormatter
 
 internal class DayMenuAdapter(
     private val prefs: UserPreferences,
-    private val onFavoriteChanged: () -> Unit
+    private val onMealChanged: () -> Unit
 ) : ListAdapter<DayMenu, DayMenuAdapter.DayMenuViewHolder>(dayDiff) {
 
     /** Haftanın pazartesisi; kartların tarihi ve "bugün" vurgusu buradan hesaplanır. */
@@ -42,7 +42,7 @@ internal class DayMenuAdapter(
         binding.dayCard.strokeColor = ContextCompat.getColor(context, if (isToday) R.color.primary else R.color.outline)
         binding.dayCard.strokeWidth = (if (isToday) 2 else 1) * context.resources.displayMetrics.density.toInt()
 
-        MealRows.fill(binding.dayMeals, day.meals, prefs, onFavoriteChanged)
+        MealRows.fill(binding.dayMeals, day.meals, prefs, onMealChanged)
         binding.totalCalorie.text = String.format(
             Campus.locale, context.getString(R.string.today_total_format).replace("\n", " · "),
             day.totalCalorie, day.totalStudentPrice, day.totalStaffPrice

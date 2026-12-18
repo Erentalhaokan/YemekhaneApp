@@ -126,6 +126,17 @@
     <string name="allergen_verified_desc">Kapalıyken yemekte “Alerjen bilgisi mevcut değil” görünür.</string>
 
     <string name="weekly_favorites_badge">Bu hafta menüde %1$d favori yemeğin var</string>
+    <string name="weekly_best_rated">Bu hafta sevdiklerin: %1$s</string>
+    <string name="weekly_best_rated_item">%1$s ★%2$d (%3$s)</string>
+    <string name="rating_add">Puan ver</string>
+    <string name="rating_value">★ %1$d/5</string>
+    <string name="rating_add_cd">%1$s için puan ver</string>
+    <string name="rating_value_cd">%1$s için puanın 5 üzerinden %2$d. Değiştirmek için dokun.</string>
+    <string name="rating_dialog_title">%1$s nasıldı?</string>
+    <string name="rating_dialog_hint">Puanın yalnızca bu cihazda saklanır.</string>
+    <string name="rating_bar_cd">Puan, 1 ile 5 yıldız arası</string>
+    <string name="rating_remove">Puanı kaldır</string>
+    <string name="rating_cancel">Vazgeç</string>
     <string name="weekly_favorites_none">Bu haftaki menüde favori yemeğin yok</string>
     <string name="favorites_title">Favori yemekler</string>
     <string name="favorites_empty_title">Henüz favori yemek yok</string>

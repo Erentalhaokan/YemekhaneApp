@@ -101,6 +101,9 @@ class MigrationAndPrefsTest {
             first.quietThreshold = 30
             assertEquals(ServiceHours.DEFAULT_PERCENTS, first.slotPercents)
             first.slotPercents = listOf(10, 20, 30, 40, 50, 60, 70, 80, 90)
+            first.setRating("Tavuk Sote", 4)
+            first.setRating("Pilav", 5)
+            first.setRating("pilav", null)
 
             val second = UserPreferences(isolatedContext)
             assertEquals(setOf("Ayran"), second.favorites)
@@ -111,6 +114,8 @@ class MigrationAndPrefsTest {
             assertEquals(495, second.menuMinutes)
             assertEquals(30, second.quietThreshold)
             assertEquals(listOf(10, 20, 30, 40, 50, 60, 70, 80, 90), second.slotPercents)
+            assertEquals(4, second.rating("TAVUK SOTE"))
+            assertNull(second.rating("Pilav"))
         } finally {
             context.deleteSharedPreferences(preferencesFile)
         }

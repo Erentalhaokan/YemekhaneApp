@@ -18,7 +18,7 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 |---|---|---|---|---|
 | S1 | Çevrimdışı ilk açılış ve Bugün ekranı | Yüksek | ✅ Geçti (yoğunluk kartı 19.12'de dilim sürümüyle yeniden kontrol edildi) | [doldur] |
 | S2 | Haftalık menü ve bugünün vurgulanması | Orta | ✅ Geçti | [doldur] |
-| S3 | Favori ekleme/çıkarma, geri alma, sekme rozeti | Orta | ✅ Geçti | [doldur] |
+| S3 | Favori ekleme/çıkarma, geri alma, sekme rozeti; yemek puanlama | Orta | ✅ Geçti (puanlama 19.12'de eklendi ve denendi) | [doldur] |
 | S4 | Alerjen tercihi ve uyarılar | Yüksek | ✅ Geçti | [doldur] |
 | S5 | Bildirim izni (Android 13+) verme ve reddetme | Yüksek | ✅ Geçti | [doldur] |
 | S6 | Günün menüsü bildirimi ayarlı saatte gelir | Yüksek | ✅ Geçti (1 dk 46 sn gecikme) | [doldur] |
@@ -57,6 +57,7 @@ Hocanın isteğiyle yoğunluk, giriş/çıkış sayacı yerine 11:00–14:00 ara
 | No | Gözlenen |
 |---|---|
 | S1 | 12:05'te yoğunluk kartı "Yoğun", halkada %90, "12:00–12:20 · tahmini", "En sakin: 13:40–14:00 (%20)"; 9 çubuklu grafikte 12:00 çubuğu koyu kırmızı ve üstünde %90. 10:30'da halka boş, "11:00'de açılıyor". Kartın ekran okuyucu metni 9 dilimin tamamını sayıyor. Tavuk Sote favorilenince kartta "Favorin Tavuk Sote bugün menüde. Kalabalık olmadan yemek için 13:40–14:00 arasına git." çıktı. Paylaş düğmesi sistem paylaşım penceresini açtı; önizlemede 4 yemek ve kalorileri, "Toplam 740 kcal · Öğrenci 21,00 ₺ · Personel 39,00 ₺" ve "En sakin saat: 13:40–14:00 (tahmini %20)" göründü |
+| S3 | Tavuk Sote satırında "Puan ver" → "Tavuk Sote nasıldı?" penceresi, 5 yıldız seçilip Kaydet → satırda "★ 5/5" (ekran okuyucu: "Tavuk Sote için puanın 5 üzerinden 5. Değiştirmek için dokun."); Haftalık Menü'de "Bu hafta sevdiklerin: Tavuk Sote ★5 (Pazartesi)" |
 | S8 | Yoğunluk tahminleri bölümünde 9 dilim varsayılan değerlerle (25, 40, 65, 90, 95, 80, 60, 40, 20) geldi. 13:40–14:00'e 150 yazılınca alanda "0–100" hatası ve "Her dilim için 0 ile 100 arasında bir sayı girin." çıktı, kayıt yapılmadı. 30 yazılınca "Tahminler bu cihazda kaydedildi."; Bugün kartında en sakin dilim "11:00–11:20 (%25)" oldu |
 | S9 | Eşik %40, saat 10:55: alarm 11:00'e 10 dakikalık pencereyle kuruldu. Saat 11:09:50'ye alınınca "Yemekhane sakinleşiyor · 11:00–11:20 arası tahmini doluluk %25. Yemek için uygun bir zaman." geldi; sonraki alarm 13:40'a kuruldu |
 
@@ -72,8 +73,8 @@ Hocanın isteğiyle yoğunluk, giriş/çıkış sayacı yerine 11:00–14:00 ara
 - **Beklenen:** Pazartesi–Cuma 5 gün listelenir, bu haftanın tarih aralığı yazar, bugün vurgulanır. Favori varsa "Bu hafta menüde N favori yemeğin var" özeti görünür.
 
 ### S3 · Favoriler
-- **Adımlar:** Bugün ekranında bir yemeğin kalp simgesine dokun → **Favoriler** sekmesine geç → yemeği listeden çıkar → çıkan uyarıda **Geri al**'a dokun. Uygulamayı kapatıp yeniden aç.
-- **Beklenen:** Favoriler sekmesinde rozet sayısı artar. Liste, yemeğin bu hafta hangi günlerde menüde olduğunu gösterir. Geri al yemeği geri getirir. Uygulama yeniden açıldığında favoriler korunur.
+- **Adımlar:** Bugün ekranında bir yemeğin kalp simgesine dokun → **Favoriler** sekmesine geç → yemeği listeden çıkar → çıkan uyarıda **Geri al**'a dokun. Uygulamayı kapatıp yeniden aç. Sonra bir yemeğin **Puan ver** düğmesine dokunup 5 yıldız ver, **Haftalık Menü**'ye geç; aynı yemeğe yeniden dokunup **Puanı kaldır**'ı dene.
+- **Beklenen:** Favoriler sekmesinde rozet sayısı artar. Liste, yemeğin bu hafta hangi günlerde menüde olduğunu gösterir. Geri al yemeği geri getirir. Uygulama yeniden açıldığında favoriler korunur. Puan verilen satırda "★ 5/5" yazar; Haftalık Menü'de "Bu hafta sevdiklerin: … ★5 (gün)" satırı çıkar (yalnız 4+ puanlar, en fazla 3 yemek). Puan kaldırılınca satırda yeniden "Puan ver" yazar.
 
 ### S4 · Alerjen tercihi ve uyarılar
 - **Adımlar:** **Ayarlar → Alerjen tercihlerim**'den örneğin "Süt"ü seç. Bugün ekranına dön. (Alerjen bilgisi girilmiş bir yemek yoksa önce S8'i uygula.)
@@ -132,8 +133,8 @@ Elle yapılan senaryoların bir kısmı otomatik testlerle de güvence altındad
 
 | Komut | Sayı | Kapsam |
 |---|---|---|
-| `gradlew.bat testDebugUnitTest` | 18 birim testi (GitHub Actions her gönderimde de çalıştırır) | 9 dilim ve etiketleri, İstanbul saatine göre dilim sınırları, hafta sonu, düzey eşikleri, en sakin ve kalan en sakin dilim (S1, S11); bozuk ya da eksik tahminlerin varsayılana dönmesi (S8); widget'ın dilim sınırlarında ve gece yarısı yenilenmesi; "sakinleşiyor" bildiriminin yalnızca doluluğun eşiğin altına indiği dilimin başında gelmesi (S9); bildirim saati ve hafta sonu atlama (S6); alerjen eşleştirme (S4); favori günleri (S3) |
-| `gradlew.bat connectedDebugAndroidTest` | 17 cihaz testi | Başlıkların her cihaz dilinde Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2), paylaşım metni (S1), Room verisi ile 1→2 ve 2→3 geçişleri (sayaç tablosunun kaldırılması), alerjenlerin kaydedilmesi (S8), tercihlerin ve tahminlerin kalıcılığı (S3, S4, S8); widget'ın o anki dilimi ve düzeyini göstermesi, hizmet saati dışı ve hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
+| `gradlew.bat testDebugUnitTest` | 22 birim testi (GitHub Actions her gönderimde de çalıştırır) | 9 dilim ve etiketleri, İstanbul saatine göre dilim sınırları, hafta sonu, düzey eşikleri, en sakin ve kalan en sakin dilim (S1, S11); bozuk ya da eksik tahminlerin varsayılana dönmesi (S8); widget'ın dilim sınırlarında ve gece yarısı yenilenmesi; "sakinleşiyor" bildiriminin yalnızca doluluğun eşiğin altına indiği dilimin başında gelmesi (S9); bildirim saati ve hafta sonu atlama (S6); alerjen eşleştirme (S4); favori günleri, puanların saklanması ve "bu hafta sevdiklerin" seçimi (S3) |
+| `gradlew.bat connectedDebugAndroidTest` | 19 cihaz testi | Başlıkların her cihaz dilinde Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2), paylaşım metni (S1), yemek satırındaki puan düğmesi (S3), Room verisi ile 1→2 ve 2→3 geçişleri (sayaç tablosunun kaldırılması), alerjenlerin kaydedilmesi (S8), tercihlerin ve tahminlerin kalıcılığı (S3, S4, S8); widget'ın o anki dilimi ve düzeyini göstermesi, hizmet saati dışı ve hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
 | `gradlew.bat lintDebug` | — | 0 hata (GitHub Actions her gönderimde de çalıştırır) |
 
 Bildirim izni, AlarmManager zamanlaması ve üretici pil tasarrufu gibi davranışlar emülatörde gerçeği tam yansıtmaz; bu yüzden S5–S7 ve S9–S10 gerçek cihazda mutlaka çalıştırılmalıdır.

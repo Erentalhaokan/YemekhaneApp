@@ -3,7 +3,7 @@ package com.example.yemekhane.data
 import android.content.Context
 import android.content.SharedPreferences
 
-/** Favoriler, alerjen seçimi ve bildirim ayarları; yalnızca bu cihazda saklanır. */
+/** Favoriler, yemek puanları, alerjen seçimi ve bildirim ayarları; yalnızca bu cihazda saklanır. */
 internal class UserPreferences(context: Context) {
     val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -21,6 +21,19 @@ internal class UserPreferences(context: Context) {
         val updated = if (adding) current + clean else current.filterNot { it.equals(clean, ignoreCase = true) }.toSet()
         prefs.edit().putStringSet(KEY_FAVORITES, updated).apply()
         return adding
+    }
+
+    val ratings: Map<String, Int>
+        get() = decodeRatings(prefs.getStringSet(KEY_RATINGS, emptySet()).orEmpty())
+
+    /** Yemeğe verilen puan (1–5); puan verilmemişse null. */
+    fun rating(name: String): Int? = ratings[ratingKey(name)]
+
+    /** Puanı kaydeder; null puanı kaldırır. */
+    fun setRating(name: String, rating: Int?) {
+        val updated = ratings.toMutableMap()
+        if (rating == null) updated.remove(ratingKey(name)) else updated[ratingKey(name)] = rating.coerceIn(1, 5)
+        prefs.edit().putStringSet(KEY_RATINGS, encodeRatings(updated)).apply()
     }
 
     var allergens: Set<Allergen>
@@ -62,6 +75,7 @@ internal class UserPreferences(context: Context) {
         const val FILE = "user_prefs"
         const val KEY_FAVORITES = "favorites"
         const val KEY_ALLERGENS = "allergens"
+        private const val KEY_RATINGS = "meal_ratings"
         private const val KEY_MENU = "notify_menu"
         private const val KEY_QUIET = "notify_quiet"
         private const val KEY_FAVORITE_ALERT = "notify_favorite"

@@ -16,6 +16,7 @@ import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.UserPreferences
+import com.example.yemekhane.data.bestRatedThisWeek
 import com.example.yemekhane.data.favoriteDays
 import com.example.yemekhane.databinding.FragmentWeeklyMenuBinding
 import com.example.yemekhane.ui.common.hide
@@ -47,7 +48,7 @@ class WeeklyMenuFragment : Fragment() {
 
         prefs = UserPreferences(requireContext())
         adapter = DayMenuAdapter(prefs) {
-            showFavoritesBadge()
+            showSummaries()
             adapter.notifyItemRangeChanged(0, adapter.itemCount)
         }
         binding.weeklyRecyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -72,13 +73,28 @@ class WeeklyMenuFragment : Fragment() {
             binding.weeklyState.hide()
             adapter.submitList(week)
             binding.weeklyRecyclerView.scheduleLayoutAnimation()
-            showFavoritesBadge()
+            showSummaries()
         } catch (_: SQLException) {
             binding.weeklyRecyclerView.isVisible = false
             binding.weeklyState.showMessage(
                 R.drawable.ic_cloud_off, R.string.state_error_title, R.string.menu_unavailable, R.string.state_retry
             ) { viewLifecycleOwner.lifecycleScope.launch { binding.weeklyRecyclerView.isVisible = true; load() } }
         }
+    }
+
+    private fun showSummaries() {
+        showFavoritesBadge()
+        showBestRated()
+    }
+
+    /** Bu hafta menüde olan ve 4+ puan verilen yemekler; yoksa satır gizlenir. */
+    private fun showBestRated() {
+        val best = bestRatedThisWeek(week, prefs.ratings)
+        binding.weeklyBestRated.isVisible = best.isNotEmpty()
+        binding.weeklyBestRated.text = getString(
+            R.string.weekly_best_rated,
+            best.joinToString { getString(R.string.weekly_best_rated_item, it.name, it.rating, it.days.joinToString()) }
+        )
     }
 
     private fun showFavoritesBadge() {

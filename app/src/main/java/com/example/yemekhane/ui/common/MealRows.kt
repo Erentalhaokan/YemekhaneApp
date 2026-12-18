@@ -11,24 +11,27 @@ import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.matchedAllergens
+import com.example.yemekhane.databinding.DialogRatingBinding
 import com.example.yemekhane.databinding.ItemMealBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 
-/** Bugün ve haftalık ekranların ortak yemek satırı: fiyat, kalori, favori kalbi ve alerjen bilgisi. */
+/** Bugün ve haftalık ekranların ortak yemek satırı: fiyat, kalori, puan, favori kalbi ve alerjen bilgisi. */
 internal object MealRows {
 
-    fun fill(container: LinearLayout, meals: List<Meal>, prefs: UserPreferences, onFavoriteChanged: () -> Unit) {
+    /** [onChanged] favori ya da puan değişince çağrılır; ekran özetlerini yeniler. */
+    fun fill(container: LinearLayout, meals: List<Meal>, prefs: UserPreferences, onChanged: () -> Unit) {
         container.removeAllViews()
         val inflater = LayoutInflater.from(container.context)
         meals.forEach { meal ->
             val row = ItemMealBinding.inflate(inflater, container, false)
-            bind(row, meal, prefs, onFavoriteChanged)
+            bind(row, meal, prefs, onChanged)
             container.addView(row.root)
         }
     }
 
-    private fun bind(row: ItemMealBinding, meal: Meal, prefs: UserPreferences, onFavoriteChanged: () -> Unit) {
+    private fun bind(row: ItemMealBinding, meal: Meal, prefs: UserPreferences, onChanged: () -> Unit) {
         val context = row.root.context
         row.mealCategory.text = meal.category
         row.mealName.text = meal.name
@@ -43,9 +46,38 @@ internal object MealRows {
             row.mealFavorite.animate().scaleX(1.25f).scaleY(1.25f).setDuration(90).withEndAction {
                 row.mealFavorite.animate().scaleX(1f).scaleY(1f).setDuration(120).start()
             }.start()
-            onFavoriteChanged()
+            onChanged()
         }
+        showRating(row, meal.name, prefs.rating(meal.name))
+        row.mealRating.setOnClickListener { askRating(row, meal.name, prefs, onChanged) }
         showAllergens(row, meal, prefs.allergens)
+    }
+
+    private fun showRating(row: ItemMealBinding, name: String, rating: Int?) {
+        val context = row.root.context
+        row.mealRating.text = if (rating == null) context.getString(R.string.rating_add) else context.getString(R.string.rating_value, rating)
+        row.mealRating.contentDescription =
+            if (rating == null) context.getString(R.string.rating_add_cd, name) else context.getString(R.string.rating_value_cd, name, rating)
+    }
+
+    /** 1–5 yıldızlık pencere; puan yalnızca bu cihazda saklanır. 0 yıldızla kaydetmek puanı kaldırır. */
+    private fun askRating(row: ItemMealBinding, name: String, prefs: UserPreferences, onChanged: () -> Unit) {
+        val context = row.root.context
+        val current = prefs.rating(name)
+        val content = DialogRatingBinding.inflate(LayoutInflater.from(context))
+        content.ratingBar.rating = (current ?: 0).toFloat()
+        fun apply(rating: Int?) {
+            prefs.setRating(name, rating)
+            showRating(row, name, rating)
+            onChanged()
+        }
+        MaterialAlertDialogBuilder(context)
+            .setTitle(context.getString(R.string.rating_dialog_title, name))
+            .setView(content.root)
+            .setPositiveButton(R.string.save) { _, _ -> apply(content.ratingBar.rating.toInt().takeIf { it > 0 }) }
+            .setNegativeButton(R.string.rating_cancel, null)
+            .apply { if (current != null) setNeutralButton(R.string.rating_remove) { _, _ -> apply(null) } }
+            .show()
     }
 
     private fun showFavorite(row: ItemMealBinding, name: String, favorite: Boolean) {
