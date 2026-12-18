@@ -60,10 +60,10 @@ internal object Notifier {
         post(context, CHANNEL_MENU, ID_MENU, R.id.homeFragment, context.getString(R.string.notify_menu_title), summary, details)
     }
 
-    fun postQuiet(context: Context, percent: Long) = post(
+    fun postQuiet(context: Context, slotLabel: String, percent: Int) = post(
         context, CHANNEL_QUIET, ID_QUIET, R.id.homeFragment,
         context.getString(R.string.notify_quiet_title),
-        context.getString(R.string.notify_quiet_text, percent)
+        context.getString(R.string.notify_quiet_text, slotLabel, percent)
     )
 
     fun postFavorite(context: Context, mealName: String, dayLabel: String) = post(

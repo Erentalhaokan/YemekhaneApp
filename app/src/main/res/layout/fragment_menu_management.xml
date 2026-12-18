@@ -159,26 +159,38 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:accessibilityHeading="true"
-            android:text="@string/occupancy_title" />
+            android:text="@string/slot_estimates_title" />
 
         <TextView
-            android:id="@+id/counter_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/slot_estimates_desc" />
+
+        <LinearLayout
+            android:id="@+id/slot_fields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/save_slots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/slot_estimates_save" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reset_slots"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/slot_estimates_reset" />
+
+        <TextView
+            android:id="@+id/slot_message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:accessibilityLiveRegion="polite" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/record_entry"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/record_entry" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/record_exit"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/record_exit" />
     </LinearLayout>
 </ScrollView>

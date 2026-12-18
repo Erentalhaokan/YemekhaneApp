@@ -26,14 +26,6 @@ internal data class MenuMeal(
     fun toMeal() = Meal(name, category, calorie, studentPrice, staffPrice, allergens.decodeAllergens())
 }
 
-@Entity(tableName = "occupancy")
-internal data class OccupancyRow(
-    @androidx.room.PrimaryKey val id: Int = 1,
-    val entries: Long,
-    val exits: Long,
-    val updatedAtMillis: Long
-)
-
 @Dao
 internal interface MenuDao {
     @Query("SELECT EXISTS(SELECT 1 FROM meals WHERE menuKey = 'weekday:1')")
@@ -44,15 +36,9 @@ internal interface MenuDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun putMeals(meals: List<MenuMeal>)
-
-    @Query("SELECT * FROM occupancy WHERE id = 1")
-    suspend fun getOccupancy(): OccupancyRow
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun putOccupancy(occupancy: OccupancyRow)
 }
 
-@Database(entities = [MenuMeal::class, OccupancyRow::class], version = 2)
+@Database(entities = [MenuMeal::class], version = 3)
 internal abstract class MenuDatabase : RoomDatabase() {
     abstract fun menuDao(): MenuDao
 
@@ -65,7 +51,7 @@ internal abstract class MenuDatabase : RoomDatabase() {
                 context.applicationContext,
                 MenuDatabase::class.java,
                 "yemekhane.db"
-            ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
         }
     }
 }
@@ -74,5 +60,12 @@ internal abstract class MenuDatabase : RoomDatabase() {
 internal val MIGRATION_1_2 = object : Migration(1, 2) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE meals ADD COLUMN allergens TEXT")
+    }
+}
+
+/** Sürüm 3: giriş/çıkış sayacı kalktı; yoğunluk artık 20 dakikalık dilim tahminlerinden gelir. */
+internal val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DROP TABLE IF EXISTS occupancy")
     }
 }

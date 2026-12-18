@@ -36,13 +36,11 @@ class MenuRepositoryTest {
                 assertEquals(43.0, sample.totalStaffPrice, 0.001)
                 assertNull(repository.getDayMenu(wednesday.plusDays(3)))
                 assertTrue(repository.saveMeal(date, 0, changed))
-                assertEquals(67L, repository.recordOccupancy(entry = true)?.people)
             }
             withDatabase { repository ->
                 assertEquals(changed, repository.getDayMenu(date)?.meals?.first())
                 assertEquals(changed, repository.getWeeklyMenu(date)[2].meals.first())
                 assertEquals(repository.getDayMenu(wednesday), repository.getDayMenu(date.plusWeeks(1)))
-                assertEquals(67L, repository.getOccupancy().people)
             }
         } finally {
             context.deleteDatabase(name)

@@ -42,14 +42,6 @@ class MenuInsightsTest {
     }
 
     @Test
-    fun quietNotificationFiresOnlyWhenCrossingBelowThreshold() {
-        assertTrue(crossedBelow(60, 39, 40))
-        assertTrue(crossedBelow(40, 39, 40))
-        assertFalse(crossedBelow(39, 20, 40))
-        assertFalse(crossedBelow(60, 40, 40))
-    }
-
-    @Test
     fun menuReminderSkipsWeekendsAndPastTimes() {
         // 2026-12-07 Pazartesi; 10:30 İstanbul = 07:30Z
         val beforeTime = Instant.parse("2026-12-07T06:00:00Z")

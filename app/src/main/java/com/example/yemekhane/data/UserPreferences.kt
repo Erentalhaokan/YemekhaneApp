@@ -50,6 +50,14 @@ internal class UserPreferences(context: Context) {
         get() = prefs.getInt(KEY_QUIET_THRESHOLD, 40)
         set(value) = prefs.edit().putInt(KEY_QUIET_THRESHOLD, value.coerceIn(5, 100)).apply()
 
+    /**
+     * 11:00–14:00 arasındaki 9 dilimin tahmini doluluk yüzdeleri. Personel Menü Yönetimi'nden düzeltir;
+     * kayıt yoksa ya da bozuksa varsayılan tahminler kullanılır.
+     */
+    var slotPercents: List<Int>
+        get() = parseSlotPercents(prefs.getString(KEY_SLOT_PERCENTS, null))
+        set(value) = prefs.edit().putString(KEY_SLOT_PERCENTS, formatSlotPercents(value)).apply()
+
     companion object {
         const val FILE = "user_prefs"
         const val KEY_FAVORITES = "favorites"
@@ -59,5 +67,6 @@ internal class UserPreferences(context: Context) {
         private const val KEY_FAVORITE_ALERT = "notify_favorite"
         private const val KEY_MENU_MINUTES = "menu_minutes"
         private const val KEY_QUIET_THRESHOLD = "quiet_threshold"
+        private const val KEY_SLOT_PERCENTS = "slot_percents"
     }
 }

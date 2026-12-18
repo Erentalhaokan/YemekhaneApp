@@ -17,10 +17,14 @@ import com.example.yemekhane.data.Allergen
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
 import com.example.yemekhane.data.MenuRepository
-import com.example.yemekhane.data.Occupancy
 import com.example.yemekhane.data.OccupancyLevel
+import com.example.yemekhane.data.ServiceHours
+import com.example.yemekhane.data.ServiceStatus
 import com.example.yemekhane.data.UserPreferences
+import com.example.yemekhane.data.levelOf
 import com.example.yemekhane.data.matchedAllergens
+import com.example.yemekhane.data.quietestSlot
+import com.example.yemekhane.data.serviceStatus
 import com.example.yemekhane.databinding.FragmentHomeBinding
 import com.example.yemekhane.ui.common.MealRows
 import com.example.yemekhane.ui.common.hide
@@ -65,7 +69,7 @@ class HomeFragment : Fragment() {
                         loadMenu(date)
                         lastMenuDate = date
                     }
-                    loadOccupancy()
+                    renderOccupancy(Instant.now())
                     delay(30_000)
                 }
             }
@@ -117,40 +121,55 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private suspend fun loadOccupancy() {
-        try {
-            renderOccupancy(repository.getOccupancy())
-        } catch (_: SQLException) {
-            val card = binding.occupancyCard
-            card.occupancyStatus.setText(R.string.occupancy_unavailable)
-            card.occupancyProgress.visibility = View.INVISIBLE
-            card.occupancyPercent.text = ""
-            card.occupancyDetails.text = ""
-            card.occupancyWarning.isVisible = false
-        }
-    }
-
-    private fun renderOccupancy(occupancy: Occupancy) {
+    /**
+     * Yoğunluk kartı: o anki 20 dakikalık dilimin tahmini yüzdesi, günün en sakin dilimi ve 9 çubuklu grafik.
+     * Değerler ölçüm değil tahmindir; Menü Yönetimi'nden bu cihazda düzeltilebilir.
+     */
+    private fun renderOccupancy(now: Instant) {
         val card = binding.occupancyCard
-        val (label, colorRes) = when (occupancy.level) {
-            OccupancyLevel.QUIET -> R.string.occupancy_quiet to R.color.occupancy_quiet
-            OccupancyLevel.MODERATE -> R.string.occupancy_moderate to R.color.occupancy_moderate
-            OccupancyLevel.BUSY -> R.string.occupancy_busy to R.color.occupancy_busy
-        }
-        val color = ContextCompat.getColor(requireContext(), colorRes)
-        val time = DateTimeFormatter.ofPattern("HH:mm", Campus.locale).withZone(Campus.timeZone)
+        val percents = prefs.slotPercents
+        val status = serviceStatus(now)
+        val quietest = quietestSlot(percents)
+        val quietestText = getString(R.string.occupancy_quietest_format, quietest.label, percents[quietest.index])
+        val chartSummary = ServiceHours.slots.joinToString { getString(R.string.occupancy_slot_value_format, it.label, percents[it.index]) }
 
-        card.occupancyStatus.text = getString(label)
+        val headline: String
+        val details: String
+        val color: Int
+        if (status is ServiceStatus.Open) {
+            val percent = percents[status.slot.index]
+            val (label, colorRes) = when (levelOf(percent)) {
+                OccupancyLevel.QUIET -> R.string.occupancy_quiet to R.color.occupancy_quiet
+                OccupancyLevel.MODERATE -> R.string.occupancy_moderate to R.color.occupancy_moderate
+                OccupancyLevel.BUSY -> R.string.occupancy_busy to R.color.occupancy_busy
+            }
+            color = ContextCompat.getColor(requireContext(), colorRes)
+            headline = getString(label)
+            details = getString(R.string.occupancy_slot_format, status.slot.label) + "\n" + quietestText
+            card.occupancyPercent.text = getString(R.string.percent_format, percent)
+            card.occupancyProgress.setProgressCompat(percent, true)
+            card.root.contentDescription = getString(R.string.occupancy_status_format, headline, percent) +
+                ". " + details + ". " + chartSummary
+        } else {
+            color = ContextCompat.getColor(requireContext(), R.color.text_primary)
+            headline = getString(
+                when (status) {
+                    ServiceStatus.BeforeOpen -> R.string.occupancy_before_open
+                    ServiceStatus.AfterClose -> R.string.occupancy_after_close
+                    else -> R.string.occupancy_no_service
+                }
+            )
+            details = quietestText
+            card.occupancyPercent.text = getString(R.string.occupancy_no_percent)
+            card.occupancyProgress.setProgressCompat(0, false)
+            card.root.contentDescription = "$headline. $details. $chartSummary"
+        }
+        card.occupancyStatus.text = headline
         card.occupancyStatus.setTextColor(color)
-        card.occupancyPercent.text = getString(R.string.percent_format, occupancy.percentage)
         card.occupancyProgress.setIndicatorColor(color)
         card.occupancyProgress.visibility = View.VISIBLE
-        card.occupancyProgress.setProgressCompat(occupancy.percentage.coerceIn(0, 100).toInt(), true)
-        card.occupancyDetails.text = getString(R.string.occupancy_people_format, occupancy.people, Occupancy.CAPACITY) +
-            "\n" + getString(R.string.occupancy_updated, time.format(occupancy.updatedAt))
-        card.occupancyWarning.isVisible = occupancy.isStale(Instant.now())
-        card.root.contentDescription =
-            getString(R.string.occupancy_status_format, getString(label), occupancy.percentage)
+        card.occupancyDetails.text = details
+        card.occupancyChart.show(percents, (status as? ServiceStatus.Open)?.slot?.index)
     }
 
     override fun onDestroyView() {

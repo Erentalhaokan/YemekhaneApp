@@ -17,17 +17,17 @@ import com.example.yemekhane.data.DemoRole
 import com.example.yemekhane.data.DemoSession
 import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.MenuRepository
-import com.example.yemekhane.data.Occupancy
+import com.example.yemekhane.data.ServiceHours
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.notify.MenuReminder
 import com.example.yemekhane.notify.Notifier
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 import com.example.yemekhane.databinding.FragmentMenuManagementBinding
+import com.example.yemekhane.databinding.ItemSlotEstimateBinding
 import com.example.yemekhane.ui.widget.TodayWidgetProvider
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
-import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -38,6 +38,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private var meals = emptyList<Meal>()
     private var selectedMealIndex = 0
     private var datePicker: DatePickerDialog? = null
+    private var slotRows = emptyList<ItemSlotEstimateBinding>()
 
     private val dateFormat = DateTimeFormatter.ofPattern("d MMMM uuuu", Campus.locale)
     private val pricePattern = Regex("""\d{1,6}([.,]\d{1,2})?""")
@@ -65,11 +66,15 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         buildAllergenChips(form)
         form.allergenVerified.setOnCheckedChangeListener { _, checked -> setChipsEnabled(form, checked) }
         form.saveButton.setOnClickListener { save(form) }
-        form.recordEntry.setOnClickListener { updateCounter(form, entry = true) }
-        form.recordExit.setOnClickListener { updateCounter(form, entry = false) }
+        buildSlotFields(form)
+        form.saveSlots.setOnClickListener { saveSlots(form) }
+        form.resetSlots.setOnClickListener {
+            showSlots(ServiceHours.DEFAULT_PERCENTS)
+            storeSlots(form, ServiceHours.DEFAULT_PERCENTS, R.string.slot_estimates_reset_done)
+        }
 
         loadMenu(form, savedInstanceState?.getInt("mealIndex") ?: 0, savedInstanceState?.getStringArrayList("draft"))
-        updateCounter(form)
+        showSlots(savedInstanceState?.getIntegerArrayList("slots") ?: UserPreferences(requireContext()).slotPercents)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -78,6 +83,9 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         outState.putInt("mealIndex", selectedMealIndex)
         binding?.let { form ->
             outState.putStringArrayList("draft", ArrayList(fields(form).map { it.text.toString() } + allergenDraft(form)))
+            slotRows.map { it.slotInput.text.toString().toIntOrNull() }
+                .takeIf { values -> values.all { it != null } }
+                ?.let { outState.putIntegerArrayList("slots", ArrayList(it.filterNotNull())) }
         }
     }
 
@@ -85,6 +93,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         datePicker?.dismiss()
         datePicker = null
         binding = null
+        slotRows = emptyList()
         super.onDestroyView()
     }
 
@@ -245,28 +254,44 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         Notifier.postFavorite(context, newName, date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Campus.locale)))
     }
 
-    private fun updateCounter(form: FragmentMenuManagementBinding, entry: Boolean? = null) {
-        form.recordEntry.isEnabled = false
-        form.recordExit.isEnabled = false
-        viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val beforePercent = if (entry == null) 0L else repository.getOccupancy().peopleToday(Instant.now()) * 100 / Occupancy.CAPACITY
-                val occupancy = if (entry == null) repository.getOccupancy() else repository.recordOccupancy(entry)
-                if (entry != null && occupancy != null) {
-                    TodayWidgetProvider.requestUpdate(requireContext())
-                    MenuReminder.onOccupancyChanged(requireContext(), beforePercent, occupancy.percentage)
-                }
-                form.counterMessage.text = if (occupancy == null) {
-                    getString(R.string.counter_empty)
-                } else {
-                    getString(R.string.counter_format, occupancy.peopleToday(Instant.now()), Occupancy.CAPACITY)
-                }
-            } catch (_: SQLException) {
-                form.counterMessage.setText(R.string.counter_failed)
-            } finally {
-                form.recordEntry.isEnabled = true
-                form.recordExit.isEnabled = true
+    /** Her dilim için etiketli bir yüzde alanı; etiket ekran okuyucuya alanın adını söyler. */
+    private fun buildSlotFields(form: FragmentMenuManagementBinding) {
+        form.slotFields.removeAllViews()
+        slotRows = ServiceHours.slots.map { slot ->
+            ItemSlotEstimateBinding.inflate(layoutInflater, form.slotFields, true).apply {
+                slotLabel.text = slot.label
+                slotInput.id = View.generateViewId()
+                slotLabel.labelFor = slotInput.id
+                slotInput.contentDescription = getString(R.string.slot_percent_field_desc, slot.label)
             }
         }
+    }
+
+    private fun showSlots(percents: List<Int>) {
+        slotRows.zip(percents).forEach { (row, percent) ->
+            row.slotInput.setText(String.format(Campus.locale, "%d", percent))
+            row.slotLayout.error = null
+        }
+    }
+
+    private fun saveSlots(form: FragmentMenuManagementBinding) {
+        val values = slotRows.map { row -> row.slotInput.text.toString().trim().toIntOrNull()?.takeIf { it in 0..100 } }
+        slotRows.zip(values).forEach { (row, value) ->
+            row.slotLayout.error = if (value == null) getString(R.string.slot_estimates_invalid_field) else null
+        }
+        if (values.any { it == null }) {
+            form.slotMessage.setText(R.string.slot_estimates_invalid)
+            return
+        }
+        storeSlots(form, values.filterNotNull(), R.string.slot_estimates_saved)
+    }
+
+    /** Tahminler yalnızca bu cihazda saklanır; widget ve "sakinleşince" alarmı yeni değerlerle kurulur. */
+    private fun storeSlots(form: FragmentMenuManagementBinding, percents: List<Int>, message: Int) {
+        val context = requireContext()
+        UserPreferences(context).slotPercents = percents
+        TodayWidgetProvider.requestUpdate(context)
+        MenuReminder.schedule(context)
+        form.slotMessage.setText(message)
     }
 }

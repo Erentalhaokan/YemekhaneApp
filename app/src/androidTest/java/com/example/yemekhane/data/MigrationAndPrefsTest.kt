@@ -42,6 +42,26 @@ class MigrationAndPrefsTest {
     }
 
     @Test
+    fun migrationToVersionThreeDropsTheEntryExitCounterAndKeepsMeals() {
+        val name = "migration3-${System.nanoTime()}.db"
+        helper.createDatabase(name, 2).apply {
+            execSQL("INSERT INTO meals (menuKey, position, name, category, calorie, studentPrice, staffPrice, allergens) VALUES ('2026-12-07', 0, 'Pilav', 'Ana', 300, 4.0, 7.0, 'gluten')")
+            execSQL("INSERT INTO occupancy (id, entries, exits, updatedAtMillis) VALUES (1, 80, 14, 0)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(name, 3, true, MIGRATION_2_3)
+        db.query("SELECT name, allergens FROM meals").use {
+            assertTrue(it.moveToFirst())
+            assertEquals("Pilav", it.getString(0))
+            assertEquals("gluten", it.getString(1))
+        }
+        db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'occupancy'").use {
+            assertFalse(it.moveToFirst())
+        }
+        db.close()
+    }
+
+    @Test
     fun verifiedAllergensSurviveASaveAndStayUnknownWhenNotEntered() = runBlocking {
         val database = Room.databaseBuilder(context, MenuDatabase::class.java, "allergen-${System.nanoTime()}.db").build()
         try {
@@ -79,6 +99,8 @@ class MigrationAndPrefsTest {
             first.menuNotification = true
             first.menuMinutes = 8 * 60 + 15
             first.quietThreshold = 30
+            assertEquals(ServiceHours.DEFAULT_PERCENTS, first.slotPercents)
+            first.slotPercents = listOf(10, 20, 30, 40, 50, 60, 70, 80, 90)
 
             val second = UserPreferences(isolatedContext)
             assertEquals(setOf("Ayran"), second.favorites)
@@ -88,6 +110,7 @@ class MigrationAndPrefsTest {
             assertFalse(second.quietNotification)
             assertEquals(495, second.menuMinutes)
             assertEquals(30, second.quietThreshold)
+            assertEquals(listOf(10, 20, 30, 40, 50, 60, 70, 80, 90), second.slotPercents)
         } finally {
             context.deleteSharedPreferences(preferencesFile)
         }

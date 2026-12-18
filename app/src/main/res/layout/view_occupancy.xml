@@ -8,92 +8,90 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
+        android:orientation="vertical"
         android:padding="20dp">
 
-        <FrameLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <com.google.android.material.progressindicator.CircularProgressIndicator
-                android:id="@+id/occupancy_progress"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:importantForAccessibility="no"
-                android:max="100"
-                android:visibility="invisible"
-                app:indicatorColor="@color/occupancy_quiet"
-                app:indicatorInset="0dp"
-                app:indicatorSize="104dp"
-                app:trackColor="@color/occupancy_track"
-                app:trackCornerRadius="6dp"
-                app:trackThickness="10dp" />
-
-            <TextView
-                android:id="@+id/occupancy_percent"
-                style="@style/TextAppearance.Material3.HeadlineSmall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold" />
-        </FrameLayout>
-
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <com.example.yemekhane.ui.common.OverlineTextView
-                style="@style/Text.Overline"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:accessibilityHeading="true"
-                android:text="@string/occupancy_title" />
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/occupancy_status"
-                style="@style/TextAppearance.Material3.TitleLarge"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/occupancy_loading"
-                android:textColor="@color/text_primary" />
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/occupancy_progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:max="100"
+                    android:visibility="invisible"
+                    app:indicatorColor="@color/occupancy_quiet"
+                    app:indicatorInset="0dp"
+                    app:indicatorSize="104dp"
+                    app:trackColor="@color/occupancy_track"
+                    app:trackCornerRadius="6dp"
+                    app:trackThickness="10dp" />
 
-            <TextView
-                android:id="@+id/occupancy_details"
-                style="@style/TextAppearance.Material3.BodyMedium"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/text_secondary" />
+                <TextView
+                    android:id="@+id/occupancy_percent"
+                    style="@style/TextAppearance.Material3.HeadlineSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold" />
+            </FrameLayout>
 
-            <TextView
-                android:id="@+id/occupancy_warning"
-                style="@style/TextAppearance.Material3.LabelMedium"
-                android:layout_width="match_parent"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:accessibilityLiveRegion="polite"
-                app:drawableStartCompat="@drawable/ic_warning"
-                android:drawablePadding="6dp"
-                app:drawableTint="@color/occupancy_moderate"
-                android:gravity="center_vertical"
-                android:text="@string/occupancy_stale"
-                android:textColor="@color/occupancy_moderate"
-                android:visibility="gone" />
+                android:layout_marginStart="20dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-            <TextView
-                style="@style/TextAppearance.Material3.BodySmall"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/occupancy_demo"
-                android:textColor="@color/text_secondary" />
+                <com.example.yemekhane.ui.common.OverlineTextView
+                    style="@style/Text.Overline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/occupancy_title" />
+
+                <TextView
+                    android:id="@+id/occupancy_status"
+                    style="@style/TextAppearance.Material3.TitleLarge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/occupancy_loading"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/occupancy_details"
+                    style="@style/TextAppearance.Material3.BodyMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
         </LinearLayout>
+
+        <com.example.yemekhane.ui.home.SlotChartView
+            android:id="@+id/occupancy_chart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            style="@style/TextAppearance.Material3.BodySmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/occupancy_demo"
+            android:textColor="@color/text_secondary" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

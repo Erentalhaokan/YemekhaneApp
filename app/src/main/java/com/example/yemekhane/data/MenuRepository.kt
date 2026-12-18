@@ -3,7 +3,6 @@ package com.example.yemekhane.data
 import android.content.Context
 import androidx.room.withTransaction
 import java.time.DayOfWeek
-import java.time.Instant
 import java.time.LocalDate
 import java.time.format.TextStyle
 
@@ -37,25 +36,6 @@ internal class MenuRepository(private val database: MenuDatabase) {
             true
         }
 
-    suspend fun getOccupancy(): Occupancy = database.withTransaction {
-        seedIfNeeded()
-        readOccupancy()
-    }
-
-    suspend fun recordOccupancy(entry: Boolean): Occupancy? = database.withTransaction {
-        seedIfNeeded()
-        val current = readOccupancy()
-        val updated = current.record(entry, Instant.now())
-        if (updated == current) return@withTransaction null
-
-        dao.putOccupancy(OccupancyRow(
-            entries = updated.entries,
-            exits = updated.exits,
-            updatedAtMillis = updated.updatedAt.toEpochMilli()
-        ))
-        updated
-    }
-
     private suspend fun readDay(date: LocalDate): DayMenu {
         val meals = dao.getMeals(date.toString()).ifEmpty {
             dao.getMeals("weekday:${date.dayOfWeek.value}")
@@ -63,16 +43,10 @@ internal class MenuRepository(private val database: MenuDatabase) {
         return DayMenu(date.dayOfWeek.getDisplayName(TextStyle.FULL, Campus.locale), meals.map { it.toMeal() })
     }
 
-    private suspend fun readOccupancy(): Occupancy {
-        val row = dao.getOccupancy()
-        return Occupancy(row.entries, row.exits, Instant.ofEpochMilli(row.updatedAtMillis))
-    }
-
     private suspend fun seedIfNeeded() {
         if (dao.hasSeedMenu()) return
 
         sampleWeek.forEachIndexed { index, day -> putMenu("weekday:${index + 1}", day.meals) }
-        dao.putOccupancy(OccupancyRow(entries = 80, exits = 14, updatedAtMillis = Instant.now().toEpochMilli()))
     }
 
     private suspend fun putMenu(key: String, meals: List<Meal>) {

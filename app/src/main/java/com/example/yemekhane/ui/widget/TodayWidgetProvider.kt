@@ -16,8 +16,11 @@ import com.example.yemekhane.R
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
 import com.example.yemekhane.data.MenuRepository
-import com.example.yemekhane.data.Occupancy
 import com.example.yemekhane.data.OccupancyLevel
+import com.example.yemekhane.data.ServiceStatus
+import com.example.yemekhane.data.UserPreferences
+import com.example.yemekhane.data.levelOf
+import com.example.yemekhane.data.serviceStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -26,7 +29,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 
-/** Ana ekran widget'ı: bugünün menüsünü ve yoğunluğu doğrudan Room'dan okur. */
+/** Ana ekran widget'ı: bugünün menüsünü Room'dan, o anki 20 dakikalık dilimin tahmini yoğunluğunu ayarlardan okur. */
 class TodayWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -52,7 +55,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
     }
 
     /**
-     * 30 dk'lık sistem yenilemesini beklemeden gece yarısı ve yoğunluk eskidiğinde yeniler.
+     * 30 dk'lık sistem yenilemesini beklemeden her dilim sınırında (11:00 … 14:00) ve gece yarısı yeniler.
      * RTC (uyandırmayan) alarm: cihaz uykudaysa ekran açılınca yenilenir, pil harcamaz.
      */
     private fun scheduleRefresh(context: Context, at: Instant) {
@@ -69,7 +72,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
         context: Context,
         repository: MenuRepository = MenuRepository(context),
         today: LocalDate = Campus.today(),
-        now: Instant = Instant.now()
+        now: Instant = Instant.now(),
+        percents: List<Int> = UserPreferences(context).slotPercents
     ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_today)
         val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, Campus.locale)
@@ -88,10 +92,11 @@ class TodayWidgetProvider : AppWidgetProvider() {
         } catch (_: SQLException) {
             renderMenuMessage(context, views, R.string.menu_unavailable)
         }
-        val occupancySummary = try {
-            renderOccupancy(context, views, repository.getOccupancy(), now)
-        } catch (_: SQLException) {
-            renderOccupancyError(context, views)
+        val occupancySummary = when (val status = serviceStatus(now)) {
+            is ServiceStatus.Open -> renderOccupancy(context, views, status, percents[status.slot.index])
+            ServiceStatus.BeforeOpen -> renderOccupancyMessage(context, views, R.string.occupancy_before_open)
+            ServiceStatus.AfterClose -> renderOccupancyMessage(context, views, R.string.occupancy_after_close)
+            ServiceStatus.NoService -> renderOccupancyMessage(context, views, R.string.occupancy_no_service)
         }
 
         views.setContentDescription(
@@ -124,35 +129,29 @@ class TodayWidgetProvider : AppWidgetProvider() {
         return context.getString(message)
     }
 
-    private fun renderOccupancy(context: Context, views: RemoteViews, occupancy: Occupancy, now: Instant): String {
-        val (label, shown) = when (occupancy.level) {
+    private fun renderOccupancy(context: Context, views: RemoteViews, status: ServiceStatus.Open, percent: Int): String {
+        val (label, shown) = when (levelOf(percent)) {
             OccupancyLevel.QUIET -> R.string.occupancy_quiet to LEVEL_ROWS[0]
             OccupancyLevel.MODERATE -> R.string.occupancy_moderate to LEVEL_ROWS[1]
             OccupancyLevel.BUSY -> R.string.occupancy_busy to LEVEL_ROWS[2]
         }
-        val status = context.getString(R.string.occupancy_status_format, context.getString(label), occupancy.percentage)
-        val time = DateTimeFormatter.ofPattern("HH:mm", Campus.locale).withZone(Campus.timeZone).format(occupancy.updatedAt)
+        val text = context.getString(R.string.occupancy_status_format, context.getString(label), percent)
 
         // Renk her düzeyin XML satırında; burada yalnızca doğru satır gösterilir.
         views.setViewVisibility(R.id.widget_occupancy, View.GONE)
         LEVEL_ROWS.forEach { views.setViewVisibility(it.row, if (it === shown) View.VISIBLE else View.GONE) }
-        views.setTextViewText(shown.text, status)
-        views.setProgressBar(shown.bar, 100, occupancy.percentage.coerceIn(0, 100).toInt(), false)
-
-        val stale = occupancy.isStale(now)
-        views.setTextViewText(
-            R.id.widget_occupancy_time,
-            if (stale) context.getString(R.string.widget_occupancy_stale, time) else time
-        )
-        return if (stale) "$status. ${context.getString(R.string.occupancy_stale)}" else status
+        views.setTextViewText(shown.text, text)
+        views.setProgressBar(shown.bar, 100, percent, false)
+        views.setTextViewText(R.id.widget_occupancy_time, status.slot.label)
+        return context.getString(R.string.widget_occupancy_summary, text, status.slot.label)
     }
 
-    private fun renderOccupancyError(context: Context, views: RemoteViews): String {
-        views.setTextViewText(R.id.widget_occupancy, context.getString(R.string.occupancy_unavailable))
+    private fun renderOccupancyMessage(context: Context, views: RemoteViews, message: Int): String {
+        views.setTextViewText(R.id.widget_occupancy, context.getString(message))
         views.setViewVisibility(R.id.widget_occupancy, View.VISIBLE)
         LEVEL_ROWS.forEach { views.setViewVisibility(it.row, View.GONE) }
         views.setTextViewText(R.id.widget_occupancy_time, "")
-        return context.getString(R.string.occupancy_unavailable)
+        return context.getString(message)
     }
 
     private fun price(context: Context, value: Double) =
@@ -175,7 +174,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
             LevelRow(R.id.widget_occupancy_busy, R.id.widget_occupancy_busy_text, R.id.widget_occupancy_busy_bar)
         )
 
-        /** Menü veya yoğunluk uygulama içinde değişince widget'ı hemen yeniler. */
+        /** Menü veya yoğunluk tahminleri uygulama içinde değişince widget'ı hemen yeniler. */
         fun requestUpdate(context: Context) {
             val manager = AppWidgetManager.getInstance(context) ?: return
             val ids = manager.getAppWidgetIds(ComponentName(context, TodayWidgetProvider::class.java))

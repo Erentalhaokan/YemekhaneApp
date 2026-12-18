@@ -52,7 +52,10 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             prefs.menuNotification = it
             MenuReminder.schedule(requireContext())
         }
-        bindSwitch(form.switchQuiet, prefs.quietNotification) { prefs.quietNotification = it }
+        bindSwitch(form.switchQuiet, prefs.quietNotification) {
+            prefs.quietNotification = it
+            MenuReminder.schedule(requireContext())
+        }
         bindSwitch(form.switchFavorite, prefs.favoriteNotification) { prefs.favoriteNotification = it }
 
         showMenuTime(form)
@@ -64,6 +67,7 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             if (!fromUser) return@addOnChangeListener
             prefs.quietThreshold = value.toInt()
             showThreshold(form, value.toInt())
+            MenuReminder.schedule(requireContext())
         }
 
         buildAllergenChips(form)

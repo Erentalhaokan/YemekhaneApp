@@ -10,7 +10,7 @@
 
     <string name="calorie_format">%1$d kcal</string>
 
-    <string name="announcement_text">Bu hafta yemekhane 11:30 - 14:00 saatleri arasında hizmet vermektedir.</string>
+    <string name="announcement_text">Bu hafta yemekhane 11:00–14:00 saatleri arasında hizmet vermektedir.</string>
 
     <string name="balance_header">Bakiyeniz</string>
     <string name="topup_button">Bakiye Yükle</string>
@@ -52,14 +52,24 @@
     <string name="occupancy_moderate">Orta yoğunluk</string>
     <string name="occupancy_busy">Yoğun</string>
     <string name="occupancy_status_format">%1$s · %%%2$d</string>
-    <string name="occupancy_stale">Veri eski. Yoğunluk değişmiş olabilir.</string>
-    <string name="occupancy_demo">Deneme sayacı · Bu cihazdaki kayıtlar</string>
-    <string name="occupancy_unavailable">Yoğunluk verisi açılamadı.</string>
-    <string name="record_entry">Giriş kaydet (+1)</string>
-    <string name="record_exit">Çıkış kaydet (−1)</string>
-    <string name="counter_format">Tahmini %1$d / %2$d kişi</string>
-    <string name="counter_empty">Çıkış kaydedilemedi. Sayaç zaten boş.</string>
-    <string name="counter_failed">Sayaç güncellenemedi. Tekrar deneyin.</string>
+    <string name="occupancy_demo">Tahmini değerler · Hafta içi 11:00–14:00, 20 dakikalık dilimler</string>
+    <string name="occupancy_slot_format">%1$s · tahmini</string>
+    <string name="occupancy_quietest_format">En sakin: %1$s (%%%2$d)</string>
+    <string name="occupancy_slot_value_format">%1$s %%%2$d</string>
+    <string name="occupancy_before_open">11:00\'de açılıyor</string>
+    <string name="occupancy_after_close">Bugünkü servis bitti</string>
+    <string name="occupancy_no_service">Bugün hizmet yok</string>
+    <string name="occupancy_no_percent">–</string>
+    <string name="widget_occupancy_summary">%1$s, %2$s arası tahmini</string>
+    <string name="slot_estimates_title">Yoğunluk tahminleri</string>
+    <string name="slot_estimates_desc">11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini doluluk yüzdeleri. Değerler yalnızca bu cihazda saklanır.</string>
+    <string name="slot_estimates_save">Tahminleri kaydet</string>
+    <string name="slot_estimates_reset">Varsayılan tahminlere dön</string>
+    <string name="slot_estimates_saved">Tahminler bu cihazda kaydedildi.</string>
+    <string name="slot_estimates_reset_done">Varsayılan tahminler geri yüklendi.</string>
+    <string name="slot_estimates_invalid">Her dilim için 0 ile 100 arasında bir sayı girin.</string>
+    <string name="slot_estimates_invalid_field">0–100</string>
+    <string name="slot_percent_field_desc">%1$s dilimi, tahmini doluluk yüzdesi</string>
 
     <string name="widget_label">Bugünün Menüsü</string>
     <string name="widget_description">Bugünün menüsü, kalorisi, ücreti ve yemekhane yoğunluğu</string>
@@ -70,7 +80,6 @@
     <string name="widget_staff_label">Personel</string>
     <string name="widget_price_format">%1$.2f\u00A0₺</string>
     <string name="widget_no_service">Bugün yemekhane hizmet vermiyor.</string>
-    <string name="widget_occupancy_stale">Eski · %1$s</string>
     <string name="widget_totals_summary">Toplam %1$d kcal, öğrenci %2$.2f lira, personel %3$.2f lira</string>
 
     <!-- Yeni tasarım, favoriler, alerjenler, bildirimler -->
@@ -126,7 +135,7 @@
     <string name="notify_time_label">Bildirim saati: %1$s</string>
     <string name="notify_time_pick">Saati değiştir</string>
     <string name="notify_quiet_label">Yemekhane sakinleşince</string>
-    <string name="notify_quiet_desc">Yoğunluk seçtiğin eşiğin altına düşünce haber verir.</string>
+    <string name="notify_quiet_desc">Tahmini doluluğun seçtiğin eşiğin altına indiği dilimin başında haber verir.</string>
     <string name="notify_threshold">Eşik: %%%1$d</string>
     <string name="notify_favorite_label">Favori yemek menüye eklenince</string>
     <string name="notify_favorite_desc">Favorin bugün ya da sonraki günlerin menüsüne girerse haber verir.</string>
@@ -143,15 +152,13 @@
     <string name="channel_favorite">Favori yemekler</string>
     <string name="notify_menu_title">Bugünün menüsü hazır</string>
     <string name="notify_allergen_warning">Alerjen uyarısı: %1$s</string>
-    <string name="notify_quiet_title">Yemekhane şu an sakin</string>
-    <string name="notify_quiet_text">Doluluk %%%1$d. Yemek için uygun bir zaman olabilir.</string>
+    <string name="notify_quiet_title">Yemekhane sakinleşiyor</string>
+    <string name="notify_quiet_text">%1$s arası tahmini doluluk %%%2$d. Yemek için uygun bir zaman.</string>
     <string name="notify_favorite_title">Favori yemeğin menüde</string>
     <string name="notify_favorite_text">%1$s, %2$s menüsüne eklendi.</string>
 
-    <string name="occupancy_people_format">%1$d / %2$d kişi</string>
     <string name="favorites_summary">%1$d favori · %2$d tanesi bu hafta menüde</string>
     <string name="percent_format">%%%1$d</string>
     <string name="favorite_removed">%1$s favorilerden çıkarıldı</string>
     <string name="undo">Geri al</string>
-    <string name="occupancy_updated">Son güncelleme: %1$s</string>
 </resources>
