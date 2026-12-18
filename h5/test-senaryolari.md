@@ -6,7 +6,7 @@ Bu belge, uygulamanın elle tekrarlanabilir 13 test senaryosunu ve sonuçların�
 
 | Cihaz | Model | Android sürümü (API) | Tarih | Test eden |
 |---|---|---|---|---|
-| Emülatör | Pixel_7 (AVD) | Android 17 (API 37) | [doldur] | [doldur] |
+| Emülatör | Pixel_7 (AVD, Google APIs x86_64) | Android 17 (API 37) | 18.12.2026 (S1–S6 için emülatör saati Perşembe 17.12.2026 10:20'ye çekildi, saat dilimi İstanbul) | Claude Code ile adb otomasyonu; ekran metinleri ve görüntüler kontrol edildi |
 | Gerçek cihaz 1 | [doldur] | [doldur] | [doldur] | [doldur] |
 | Gerçek cihaz 2 (isteğe bağlı) | [doldur] | [doldur] | [doldur] | [doldur] |
 
@@ -16,26 +16,46 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 
 | No | Senaryo | Öncelik | Emülatör | Gerçek cihaz |
 |---|---|---|---|---|
-| S1 | Çevrimdışı ilk açılış ve Bugün ekranı | Yüksek | [doldur] | [doldur] |
-| S2 | Haftalık menü ve bugünün vurgulanması | Orta | [doldur] | [doldur] |
-| S3 | Favori ekleme/çıkarma, geri alma, sekme rozeti | Orta | [doldur] | [doldur] |
-| S4 | Alerjen tercihi ve uyarılar | Yüksek | [doldur] | [doldur] |
-| S5 | Bildirim izni (Android 13+) verme ve reddetme | Yüksek | [doldur] | [doldur] |
-| S6 | Günün menüsü bildirimi ayarlı saatte gelir | Yüksek | [doldur] | [doldur] |
-| S7 | Yeniden başlatma sonrası bildirim alarmı sürer | Yüksek | [doldur] | [doldur] |
-| S8 | Yetkili girişi ile menü ve alerjen düzenleme | Yüksek | [doldur] | [doldur] |
-| S9 | Yoğunluk eşik altına inince "sakin" bildirimi | Orta | [doldur] | [doldur] |
-| S10 | Favori yemek menüye eklenince bildirim | Orta | [doldur] | [doldur] |
-| S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | [doldur] | [doldur] |
-| S12 | Karanlık tema (uygulama + widget) | Düşük | [doldur] | [doldur] |
-| S13 | Büyük yazı tipi ve TalkBack | Düşük | [doldur] | [doldur] |
+| S1 | Çevrimdışı ilk açılış ve Bugün ekranı | Yüksek | ✅ Geçti | [doldur] |
+| S2 | Haftalık menü ve bugünün vurgulanması | Orta | ✅ Geçti | [doldur] |
+| S3 | Favori ekleme/çıkarma, geri alma, sekme rozeti | Orta | ✅ Geçti | [doldur] |
+| S4 | Alerjen tercihi ve uyarılar | Yüksek | ✅ Geçti | [doldur] |
+| S5 | Bildirim izni (Android 13+) verme ve reddetme | Yüksek | ✅ Geçti | [doldur] |
+| S6 | Günün menüsü bildirimi ayarlı saatte gelir | Yüksek | ✅ Geçti (1 dk 46 sn gecikme) | [doldur] |
+| S7 | Yeniden başlatma sonrası bildirim alarmı sürer | Yüksek | ◐ Kısmen: alarm açılışta yeniden kuruldu, bildirimin gelişi beklenmedi | [doldur] |
+| S8 | Yetkili girişi ile menü ve alerjen düzenleme | Yüksek | ✅ Geçti | [doldur] |
+| S9 | Yoğunluk eşik altına inince "sakin" bildirimi | Orta | ✅ Geçti | [doldur] |
+| S10 | Favori yemek menüye eklenince bildirim | Orta | ✅ Geçti | [doldur] |
+| S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | ✅ Geçti ("Eski" etiketi gözlenmedi) | [doldur] |
+| S12 | Karanlık tema (uygulama + widget) | Düşük | ✅ Geçti | [doldur] |
+| S13 | Büyük yazı tipi ve TalkBack | Düşük | ◐ Kısmen: büyük yazı geçti (B2), TalkBack sesli denenmedi | [doldur] |
+
+## Emülatör gözlemleri (18.12.2026)
+
+Uygulama kaldırılıp yeniden kuruldu (temiz kurulum). Testler adb ile sürüldü; her adımda ekrandaki metinler okundu, gerekli yerlerde ekran görüntüsü alındı. adb Türkçe karakter yazamadığı için düzenlenen yemek adları ASCII yazıldı ("Yayla Corbasi").
+
+| No | Gözlenen |
+|---|---|
+| S1 | Uçak modunda Perşembe menüsü: 4 yemek, kalori ve ücretler; toplam 710 kcal, 23,00 ₺ / 41,00 ₺ (elle toplanarak doğrulandı); yoğunluk %66 "Orta"; hata mesajı yok |
+| S2 | "14 Aralık – 18 Aralık", Pazartesi–Cuma; Perşembe kartı çerçeveli ve "Bugün" rozetli |
+| S3 | Kalp → sekmede rozet 1, haftalıkta "Bu hafta menüde 1 favori yemeğin var", Favoriler'de "Bu hafta menüde: Perşembe"; çıkarınca "… favorilerden çıkarıldı" + Geri al ile geri geldi; uygulama kapatılıp açılınca korundu |
+| S4 | Süt seçilince uyarı kartı "Seçtiğin alerjenleri içeren yemek var: Yayla Corbasi (Süt)", etiket "Süt içerir"; diğer yemeklerde "Alerjen bilgisi mevcut değil · Seçtiğin alerjenler kontrol edilemedi" |
+| S5 | Anahtar açılınca sistem izin penceresi; "Don't allow" → anahtar kapalı kaldı, "Bildirim izni verilmedi…" + "Ayarları aç"; izin verilince anahtar açık kaldı |
+| S6 | 10:30'a kurulan alarm sistemde görüldü; uygulama arka planda ve ekran kapalıyken "Bugünün menüsü hazır" 10:31:46'da geldi, uzun metinde "Alerjen uyarısı: Yayla Corbasi (Süt)"; dokununca Bugün açıldı; sonraki alarm ertesi güne kuruldu |
+| S7 | Yeniden başlatmada emülatör saati gerçek saate (Cuma 23:13) döndü; uygulama açılmadan alarm yeniden kuruldu ve hafta sonunu atlayarak Pazartesi 21.12 10:30'a ayarlandı. Bildirimin gelişi beklenmedi |
+| S8 | Yanlış şifrede "Numara veya şifre yanlış."; 1001/4321 ile giriş; çorba adı ve kalorisi (100 → 150) değiştirildi, Süt işaretlendi, "Menü bu cihazda kaydedildi."; Bugün ekranında yeni ad, 150 kcal, toplam 760 kcal ve "Süt" etiketi; Cumartesi seçilince alanlar kilitlendi, "Menü düzenlemek için bir hafta içi günü seçin." |
+| S9 | Yeni günde sayaç 0/100; 45 giriş → bildirim yok; çıkışlarla %40'a kadar bildirim yok, %39'da tek "Yemekhane şu an sakin" (Doluluk %39), %38–37'de tekrar gelmedi; sıfırda "Çıkış kaydedilemedi. Sayaç zaten boş." |
+| S10 | "Makarna" favorilendi; Cuma tatlısının adı "Makarna" yapılınca "Favori yemeğin menüde – Makarna, Cuma, 18 Aralık menüsüne eklendi."; dokununca Favoriler açıldı ("Bu hafta menüde: Çarşamba, Cuma") |
+| S11 | Widget seçicide "Yemekhane – Bugünün Menüsü 4 × 2"; ana ekranda gün, 4 yemek, 820 kcal, 23,00 ₺ / 41,00 ₺, yeşil "Sakin · %0" ve saat; dokununca Bugün açıldı. 15 dakika beklenmediği için "Eski" etiketi gözlenmedi (cihaz testiyle kapsanıyor) |
+| S12 | Karanlık modda uygulama ve widget koyu renklere geçti, "Sakin" yeşili korundu |
+| S13 | Yazı ölçeği 2,0'da widget'ta başlık gizlendi, yemekler tek satıra indi, tüm değerler sığdı; uygulamada metinler üst üste binmedi (B2). TalkBack sesli denenmedi; ekran okuyucu etiketleri arayüz ağacından kontrol edildi: kalp "Favorilere ekle: …", yoğunluk kartı "Orta yoğunluk · %66", widget günün tam özetini veriyor |
 
 ## Senaryo ayrıntıları
 
 ### S1 · Çevrimdışı ilk açılış ve Bugün ekranı
 - **Ön koşul:** Uygulama yeni kurulmuş; telefon uçak modunda.
 - **Adımlar:** Uygulamayı aç. Hafta içi bir gün olduğundan emin ol.
-- **Beklenen:** Bugün ekranında tarih ve gün, 4 yemek (çorba, ana yemek, yan yemek, tatlı), her yemekte kalori ve öğrenci/personel ücreti, altta toplam kalori ve toplam ücretler, yoğunluk kartı görünür. İnternet olmadığı hâlde hiçbir hata mesajı çıkmaz. Hafta sonu açılırsa "Bugün için menü bulunamadı (hafta sonu olabilir)." mesajı görünür.
+- **Beklenen:** Bugün ekranında tarih ve gün, kategori adlarıyla 4 yemek (kategoriler güne göre değişir: ör. pazartesi içecek, salı-çarşamba iki yan yemek, perşembe-cuma tatlı), her yemekte kalori ve öğrenci/personel ücreti, altta toplam kalori ve toplam ücretler, yoğunluk kartı görünür. İnternet olmadığı hâlde hiçbir hata mesajı çıkmaz. Hafta sonu açılırsa "Bugün için menü bulunamadı (hafta sonu olabilir)." mesajı görünür.
 
 ### S2 · Haftalık menü
 - **Adımlar:** Alt menüden **Haftalık Menü**'ye geç.
@@ -55,7 +75,7 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 - **Beklenen:** Anahtar açılırken sistem izin penceresi çıkar. Reddedilince "Bildirim izni verilmedi…" mesajı ve **Ayarları aç** düğmesi görünür, anahtar açık kalmaz. İzin verildikten sonra anahtar açık kalır. Android 12 ve altında izin penceresi çıkmaz (bu durum not edilir).
 
 ### S6 · Günün menüsü bildirimi (AlarmManager)
-- **Adımlar:** **Ayarlar → Bildirimler**'de saati şu andan 2 dakika sonraya ayarla. Uygulamayı arka plana al ve ekranı kilitle.
+- **Adımlar:** **Ayarlar → Bildirimler**'de saati şu andan 2 dakika sonraya ayarla. Saat **İstanbul saatine (UTC+3)** göre girilir: uygulama cihazın saat diliminden bağımsız olarak İstanbul saatini kullanır. Saat dilimi UTC olan bir emülatörde önce **Ayarlar → Sistem → Tarih ve saat**'ten saat dilimini İstanbul yap. Uygulamayı arka plana al ve ekranı kilitle.
 - **Beklenen:** Hafta içi, ayarlanan saatte (pil tasarrufu nedeniyle birkaç dakika gecikmeyle) "Bugünün menüsü hazır" bildirimi gelir. Alerjen tercihiyle çakışan yemek varsa bildirimde alerjen uyarısı da yer alır. Bildirime dokununca Bugün ekranı açılır. Hafta sonu bildirim gelmez.
 - **Gerçek cihaz notu:** Üreticinin pil tasarrufu (ör. Xiaomi, Samsung uygulama uyutma) alarmı geciktirebilir veya engelleyebilir. Gözlenen gecikme dakika olarak yazılır.
 
@@ -65,17 +85,17 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 
 ### S8 · Yetkili girişi ile menü ve alerjen düzenleme
 - **Adımlar:** **Hesabım → Yetkili Girişi** → numara `1001`, şifre `4321` → **Menü Yönetimi**. Bugünün bir yemeğinin adını ve kalorisini değiştir, **Alerjen bilgisi doğrulandı**'yı açıp "Süt"ü işaretle, **Kaydet**. Hafta sonu bir gün seçmeyi dene.
-- **Beklenen:** Bugün ekranında yeni ad, kalori, toplamlar ve "Süt içerir" görünür; ana ekrandaki widget da hemen güncellenir. Hafta sonu için kayıt kabul edilmez. Yanlış şifrede "Numara veya şifre yanlış." görünür.
+- **Beklenen:** "Menü bu cihazda kaydedildi." mesajı çıkar. Bugün ekranında yeni ad, kalori, toplamlar ve "Süt" etiketi görünür (Ayarlar'da Süt seçiliyse etiket "Süt içerir" olur, bkz. S4); ana ekrandaki widget da hemen güncellenir. Hafta sonu seçilince alanlar kilitlenir ve "Menü düzenlemek için bir hafta içi günü seçin." yazar. Yanlış şifrede "Numara veya şifre yanlış." görünür. Değişiklik yalnızca bu cihazda görünür (uygulama ağa bağlanmaz).
 
 ### S9 · "Yemekhane sakinleşince" bildirimi
 - **Ön koşul:** Ayarlar'da bu bildirim açık, eşik örneğin %50; bildirim izni verilmiş.
-- **Adımlar:** Menü Yönetimi'nde **Çıkış kaydet (−1)** ile doluluğu eşiğin altına indir, sonra birkaç kez daha çıkış kaydet.
-- **Beklenen:** Eşiğin altına **ilk inişte** tek bir "Yemekhane şu an sakin" bildirimi gelir; eşiğin altında kalındıkça tekrar gelmez. Sayaç sıfırın altına inmez ("Sayaç zaten boş").
+- **Adımlar:** Menü Yönetimi'nde sayacı kontrol et ("Tahmini N / 100 kişi"). Sayaç her yeni günde sıfırdan başlar; doluluk eşiğin altındaysa önce **Giriş kaydet (+1)** ile eşiğin üstüne çıkar. Sonra **Çıkış kaydet (−1)** ile doluluğu eşiğin altına indir ve birkaç kez daha çıkış kaydet. Son olarak sayaç sıfırdayken bir kez daha çıkış kaydet.
+- **Beklenen:** Eşiğin altına **ilk inişte** tek bir "Yemekhane şu an sakin" bildirimi gelir; eşiğin altında kalındıkça tekrar gelmez. Sayaç sıfırın altına inmez ("Çıkış kaydedilemedi. Sayaç zaten boş.").
 
 ### S10 · Favori yemek menüye eklenince bildirim
-- **Ön koşul:** Bu bildirim açık; favorilerde menüde olmayan bir yemek var (ör. önce bir yemeği favorile, sonra S8 ile menüden kaldır).
-- **Adımlar:** Menü Yönetimi'nde bugün ya da sonraki bir güne o yemeği ekleyip kaydet.
-- **Beklenen:** "Favori yemeğin menüde" bildirimi gelir ve hangi gün eklendiğini yazar. Dokununca ilgili ekran açılır.
+- **Ön koşul:** Bu bildirim açık, bildirim izni verilmiş; favorilerde en az bir yemek var.
+- **Adımlar:** Menü Yönetimi'nde bugün ya da sonraki bir günün herhangi bir yemeğinin adını favori yemeğin adıyla değiştirip kaydet (Menü Yönetimi'nde silme yoktur; yemek, ad değiştirilerek eklenir).
+- **Beklenen:** "Favori yemeğin menüde" bildirimi gelir ve yemeğin hangi güne eklendiğini yazar. Dokununca Favoriler sekmesi açılır. Geçmiş bir güne eklenirse bildirim gelmez.
 
 ### S11 · Ana ekran widget'ı
 - **Adımlar:** Ana ekrana uzun bas → **Widget'lar → Yemekhane → Bugünün Menüsü**'nü ekle (4×2). Boyutunu değiştir. Widget'a dokun.
@@ -93,7 +113,8 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 
 | No | Senaryo | Cihaz | Bulgu | Öncelik | Düzeltme (commit) |
 |---|---|---|---|---|---|
-| B1 | [doldur] | [doldur] | [doldur] | [doldur] | [doldur] |
+| B1 | S3, S8, Ayarlar | Emülatör (cihaz dili İngilizce) | Büyük harfe çevrilen başlıklarda Türkçe "i" yanlış: "BAKIYENIZ", "KALORI", "ÖĞRENCI", "1 FAVORI · 1 TANESI…", "ALERJEN TERCIHLERIM". Büyük harf dönüşümü cihaz diline göre yapılıyor (`textAllCaps`). Uygulama dili Türkçe yapılınca doğru görünüyor ("BAKİYENİZ", "KALORİ", "ÖĞRENCİ"); yani yalnızca telefon dili Türkçe olmayan kullanıcılarda ve mağaza ekran görüntüsü 4–5'te görülüyor | Düşük | [doldur] |
+| B2 | S13 | Emülatör | En büyük yazı tipinde fiyat satırı tutar ile "₺" arasından bölünüyor ("3,00 / ₺"); okunabilir, görünüm sorunu | Düşük | [doldur] |
 
 ## Otomatik testlerle ilişki
 
@@ -102,7 +123,7 @@ Elle yapılan senaryoların bir kısmı otomatik testlerle de güvence altındad
 | Komut | Sayı | Kapsam |
 |---|---|---|
 | `gradlew.bat testDebugUnitTest` | 13 birim testi | Yoğunluk eşikleri ve eskime (S1, S11), widget yenileme zamanı, bildirim saati ve hafta sonu atlama (S6), "sakin" bildiriminin yalnızca eşik geçişinde gelmesi (S9), alerjen eşleştirme (S4), favori günleri (S3) |
-| `gradlew.bat connectedDebugAndroidTest` | 13 cihaz testi | Room verisi ve 1→2 geçişi, alerjenlerin kaydedilmesi (S8), tercihlerin kalıcılığı (S3, S4), widget içeriği, hafta sonu, karanlık tema, büyük yazı ve widget'a dokunma (S11–S13) |
+| `gradlew.bat connectedDebugAndroidTest` | 13 cihaz testi | Room verisi ve 1→2 geçişi, alerjenlerin kaydedilmesi (S8), tercihlerin kalıcılığı (S3, S4); widget'ın içeriği, hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
 | `gradlew.bat lintDebug` | — | 0 hata |
 
 Bildirim izni, AlarmManager zamanlaması ve üretici pil tasarrufu gibi davranışlar emülatörde gerçeği tam yansıtmaz; bu yüzden S5–S7 ve S9–S10 gerçek cihazda mutlaka çalıştırılmalıdır.

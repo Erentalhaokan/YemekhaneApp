@@ -16,11 +16,12 @@ Bu klasör, 5. hafta (H5) değerlendirmesinde istenen test, mağaza ve pazarlama
 | Madde | Durum | Kanıt |
 |---|---|---|
 | Paket adı `com.example` → gerçek ID | ✅ `com.erentalhaokan.yemekhane` | Commit `4052512`, `app/build.gradle` |
-| 4. ve 5. hafta işlerinin GitHub'a gönderilmesi | ✅ | PR #1 (`c91a75f`, `dbd2985`), `4052512`, `c75638b` |
+| 4. ve 5. hafta işlerinin GitHub'a gönderilmesi | ✅ | `dbd2985` (widget, 07.12), PR #1 (`c91a75f`, 15.12), `4052512`, `c75638b` |
 | İmzalı AAB (R8) | ✅ 0.4-beta, versionCode 3 | README "İmzalı release" bölümü |
 | Gizlilik politikası | ✅ Yayında | https://erentalhaokan.github.io/YemekhaneApp/ (`docs/index.html`) |
 | Play'e yükleme | [doldur] Dahili / kapalı test durumu | Play Console ekran görüntüsü |
-| Gerçek cihazda test | ⏳ Senaryolar hazır, sonuçlar bekleniyor | [test-senaryolari.md](test-senaryolari.md) |
+| Emülatörde test | ✅ 13 senaryo çalıştırıldı: 11 geçti, 2 kısmen (S7, S13); 2 bulgu (B1, B2) | [test-senaryolari.md](test-senaryolari.md) |
+| Gerçek cihazda test | ⏳ Senaryolar hazır, gerçek cihaz sütunu bekleniyor | [test-senaryolari.md](test-senaryolari.md) |
 | Mağaza metni | ✅ Hazır | [magaza-kaydi.md](magaza-kaydi.md) |
 | ASO | ✅ Hazır | [aso.md](aso.md) |
 | Tanıtım planı | ✅ Hazır | [tanitim-plani.md](tanitim-plani.md) |

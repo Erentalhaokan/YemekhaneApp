@@ -29,17 +29,17 @@ Yemekhane: Kampüs Menüsü
 
 <!-- kisa -->
 ```text
-Kampüs yemekhanesinin menüsü, kalori, ücret, alerjen ve doluluk bilgisi.
+Kampüs yemekhanesinin günlük menüsü, kalorisi, ücreti ve alerjen uyarıları.
 ```
 
 **Uzun açıklama** (en fazla 4000 karakter):
 
 <!-- uzun -->
 ```text
-Yemekhane, kampüs yemekhanesinde bugün ne çıktığını, kaç kalori olduğunu ve ne kadar ödeyeceğini tek bakışta gösterir. Yemekhanenin ne kadar kalabalık olduğunu da görür, sırada beklemeden yemeğe gidersin.
+Yemekhane, üniversite kampüsünün yemekhanesinde bugün ne çıktığını, kaç kalori olduğunu ve ne kadar ödeyeceğini tek bakışta gösterir. Günün yemek listesi, haftalık menü, favoriler ve alerjen uyarıları tek uygulamada.
 
 BUGÜNÜN MENÜSÜ
-• Çorba, ana yemek, yan yemek ve tatlı; her yemeğin kalorisi
+• Günün yemekleri (çorba, ana yemek, yan yemek, tatlı ya da içecek) ve her yemeğin kalorisi
 • Öğrenci ve personel ücretleri ile günün toplamı
 • Yemekhane çalışma saatleri ve duyurular
 
@@ -47,9 +47,9 @@ HAFTALIK MENÜ
 • Pazartesiden cumaya tüm hafta tek ekranda
 • Bugün vurgulanır, favori yemeklerinin hangi gün çıktığını görürsün
 
-DOLULUK
-• Yemekhanenin anlık doluluk oranı: Sakin, Orta veya Yoğun
-• Veri eskiyse uygulama bunu açıkça belirtir
+DOLULUK GÖSTERGESİ
+• Doluluk oranı Sakin, Orta veya Yoğun olarak gösterilir
+• Bu sürümde gösterge, cihazdaki deneme sayacına dayanır; veri eskiyse uygulama bunu açıkça belirtir
 
 FAVORİLER
 • Sevdiğin yemekleri kalple işaretle, Favoriler sekmesinde topla
@@ -71,9 +71,9 @@ ANA EKRAN WIDGET'I
 
 GİZLİLİĞE SAYGILI
 • İnternet bağlantısı gerektirmez, internet izni istemez
-• Hesap açma, reklam ve veri toplama yoktur; tercihlerin yalnızca telefonunda saklanır
+• Hesap açma, reklam ve veri toplama yoktur; tercihlerin geliştiriciye gönderilmez
 
-Bu beta sürümünde menü, fiyat ve doluluk bilgileri örnek verilerdir; yemekhane personeli menüyü uygulamadaki yetkili ekranından güncelleyebilir. Sunucu bağlantısı olmadığından sakin yemekhane ve favori yemek bildirimleri, bilginin güncellendiği cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
+Bu beta sürümünde menü, fiyat ve doluluk bilgileri örnek verilerdir. Uygulamada bir yetkili ekranı bulunur; ancak sunucu bağlantısı olmadığından burada yapılan menü ve doluluk değişiklikleri yalnızca o cihazda görünür, sakin yemekhane ve favori yemek bildirimleri de yalnızca o cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
 
 Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 ```
@@ -107,6 +107,8 @@ Ekran görüntüleri ve sırası:
 5. `5-ayarlar-alerjen.png`: Alerjen tercihleri
 
 Önerilen ek görüntü: ana ekran widget'ı (yoğunluk çubuğu görünür hâlde) ve koyu tema.
+
+Not: 4 ve 5 numaralı görüntülerde bölüm başlıkları "BILDIRIMLER", "ALERJEN TERCIHLERIM" gibi yanlış büyük harfle görünüyor (bkz. [test-senaryolari.md](test-senaryolari.md) bulgu B1). Uygulama büyük harfe çevirirken cihaz dilini kullanıyor; görüntüler Türkçe olmayan bir cihaz dilinde alınmış. Mağazaya yüklemeden önce bu iki görüntü, cihaz dili Türkçe yapılarak yeniden alınmalı.
 
 ## Uygulama içeriği formları
 
