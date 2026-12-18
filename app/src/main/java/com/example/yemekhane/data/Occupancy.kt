@@ -2,8 +2,6 @@ package com.example.yemekhane.data
 
 import java.time.Instant
 
-internal enum class OccupancyLevel { QUIET, MODERATE, BUSY }
-
 internal data class Occupancy(val entries: Long, val exits: Long, val updatedAt: Instant) {
     val people: Long
         get() = entries - exits

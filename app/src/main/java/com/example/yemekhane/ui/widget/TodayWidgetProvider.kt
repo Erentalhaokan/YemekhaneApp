@@ -36,8 +36,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
             try {
                 val repository = MenuRepository(appContext)
                 manager.updateAppWidget(ids, buildViews(appContext, repository))
-                val occupancy = try { repository.getOccupancy() } catch (_: SQLException) { null }
-                scheduleRefresh(appContext, nextWidgetRefresh(Instant.now(), occupancy))
+                scheduleRefresh(appContext, nextWidgetRefresh(Instant.now()))
             } finally {
                 pending.finish()
             }
