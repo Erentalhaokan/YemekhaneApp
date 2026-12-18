@@ -1,0 +1,166 @@
+# Google Play mağaza kaydı
+
+Play Console'a girilecek bütün metinler ve form cevapları bu belgede. Kod blokları olduğu gibi kopyalanabilir; karakter sınırları her blokta belirtildi ve kontrol edildi.
+
+| Alan | Değer |
+|---|---|
+| Uygulama adı (mağaza) | Aşağıdaki "Başlık" bloğu |
+| Paket adı | `com.erentalhaokan.yemekhane` |
+| Sürüm | 0.4-beta (versionCode 3) |
+| Varsayılan dil | Türkçe (tr-TR) |
+| Uygulama / oyun | Uygulama |
+| Ücretli / ücretsiz | Ücretsiz |
+| Kategori | Yeme ve İçme |
+| Etiketler (en fazla 5) | Yemek tarifleri ve menüler · Beslenme · Öğrenciler · Takvim/planlama (Play'in sunduğu listeden en yakınları seçilir) |
+| Gizlilik politikası URL'si | https://erentalhaokan.github.io/YemekhaneApp/ |
+| İletişim e-postası | Gizlilik politikasındaki iletişim adresiyle aynı |
+| Web sitesi | https://github.com/Erentalhaokan/YemekhaneApp (isteğe bağlı) |
+
+## Mağaza metinleri
+
+**Başlık** (en fazla 30 karakter):
+
+<!-- baslik -->
+```text
+Yemekhane: Kampüs Menüsü
+```
+
+**Kısa açıklama** (en fazla 80 karakter):
+
+<!-- kisa -->
+```text
+Kampüs yemekhanesinin menüsü, kalori, ücret, alerjen ve doluluk bilgisi.
+```
+
+**Uzun açıklama** (en fazla 4000 karakter):
+
+<!-- uzun -->
+```text
+Yemekhane, kampüs yemekhanesinde bugün ne çıktığını, kaç kalori olduğunu ve ne kadar ödeyeceğini tek bakışta gösterir. Yemekhanenin ne kadar kalabalık olduğunu da görür, sırada beklemeden yemeğe gidersin.
+
+BUGÜNÜN MENÜSÜ
+• Çorba, ana yemek, yan yemek ve tatlı; her yemeğin kalorisi
+• Öğrenci ve personel ücretleri ile günün toplamı
+• Yemekhane çalışma saatleri ve duyurular
+
+HAFTALIK MENÜ
+• Pazartesiden cumaya tüm hafta tek ekranda
+• Bugün vurgulanır, favori yemeklerinin hangi gün çıktığını görürsün
+
+DOLULUK
+• Yemekhanenin anlık doluluk oranı: Sakin, Orta veya Yoğun
+• Veri eskiyse uygulama bunu açıkça belirtir
+
+FAVORİLER
+• Sevdiğin yemekleri kalple işaretle, Favoriler sekmesinde topla
+• Favorin menüye eklenince haber al
+
+ALERJEN UYARILARI
+• 14 alerjen grubu (gluten, süt, yumurta, yer fıstığı, susam ve diğerleri)
+• Kaçındığın alerjenleri seç; içeren yemekler uyarıyla işaretlenir
+• Alerjen bilgisi girilmemişse uygulama tahmin etmez, "Alerjen bilgisi mevcut değil" yazar
+
+BİLDİRİMLER
+• Hafta içi seçtiğin saatte günün menüsü
+• Yemekhane sakinleşince haber
+• Hangi bildirimleri alacağına sen karar verirsin
+
+ANA EKRAN WIDGET'I
+• Uygulamayı açmadan bugünün menüsünü, toplam ücreti ve doluluğu gör
+• Açık ve koyu temaya uyum
+
+GİZLİLİĞE SAYGILI
+• İnternet bağlantısı gerektirmez, internet izni istemez
+• Hesap açma, reklam ve veri toplama yoktur; tercihlerin yalnızca telefonunda saklanır
+
+Bu beta sürümünde menü, fiyat ve doluluk bilgileri örnek verilerdir; yemekhane personeli menüyü uygulamadaki yetkili ekranından güncelleyebilir. Sunucu bağlantısı olmadığından sakin yemekhane ve favori yemek bildirimleri, bilginin güncellendiği cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
+
+Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
+```
+
+**Sürüm notları** (en fazla 500 karakter):
+
+<!-- surum-notu -->
+```text
+0.4-beta
+• Favori yemekler ve Favoriler sekmesi
+• 14 alerjen grubu ve kişisel alerjen uyarıları
+• Günün menüsü, sakin yemekhane ve favori yemek bildirimleri
+• Yeni tasarım: açık ve koyu tema, yeni simge
+• Ana ekran widget'ı yeni tasarıma uyarlandı
+```
+
+## Grafik öğeler
+
+| Öğe | Play şartı | Durum |
+|---|---|---|
+| Uygulama simgesi | 512×512 PNG, en fazla 1 MB | [doldur] (uyarlanabilir simgeden dışa aktarılır) |
+| Öne çıkan grafik | 1024×500 PNG/JPG | [doldur] |
+| Telefon ekran görüntüleri | 2–8 adet, 16:9 veya 9:16, kenarları 320–3840 px | ✅ 5 adet, 1080×1920 (9:16), `ekran-goruntuleri/` |
+
+Ekran görüntüleri ve sırası:
+
+1. `1-bugun.png`: Bugünün menüsü, kalori ve ücretler
+2. `2-haftalik-menu.png`: Haftalık menü
+3. `3-favoriler.png`: Favoriler
+4. `4-ayarlar.png`: Bildirim ayarları
+5. `5-ayarlar-alerjen.png`: Alerjen tercihleri
+
+Önerilen ek görüntü: ana ekran widget'ı (yoğunluk çubuğu görünür hâlde) ve koyu tema.
+
+## Uygulama içeriği formları
+
+### Gizlilik politikası
+URL: https://erentalhaokan.github.io/YemekhaneApp/
+
+### Uygulama erişimi
+"Tüm işlevler veya bazı işlevler kısıtlanmıştır" seçilir ve inceleme ekibi için talimat verilir:
+
+| Alan | Değer |
+|---|---|
+| Talimat adı | Yetkili (personel) ekranı |
+| Kullanıcı adı | `1001` |
+| Şifre | `4321` |
+| Açıklama | Hesabım → Yetkili Girişi. Menü Yönetimi ekranında menü, alerjen ve doluluk sayacı düzenlenir. Öğrenci girişi: `2026001` / `1234`. Bunlar uygulamaya gömülü deneme hesaplarıdır; gerçek kullanıcı verisi yoktur. |
+
+### Reklamlar
+Uygulama reklam içermiyor: **Hayır**.
+
+### İçerik derecelendirmesi (IARC anketi)
+Kategori: **Referans, Haberler veya Eğitim değil → "Diğer tüm uygulama türleri"**. Şiddet, cinsellik, küfür, uyuşturucu, kumar: **Hayır**. Kullanıcılar arası iletişim veya içerik paylaşımı: **Hayır**. Konum paylaşımı: **Hayır**. Dijital satın alma: **Hayır**.
+Beklenen sonuç: **PEGI 3 / Herkes**.
+
+### Hedef kitle ve içerik
+Hedef yaş grubu: **18 ve üzeri** (üniversite öğrencileri ve personel). Uygulama çocuklara yönelik değildir ve çocukların ilgisini çekecek biçimde tasarlanmamıştır.
+
+### Veri güvenliği
+Uygulama `INTERNET` izni istemez; Room veritabanı ve SharedPreferences yalnızca cihazda kullanılır. Bu yüzden form cevapları:
+
+| Soru | Cevap |
+|---|---|
+| Uygulama, gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Hayır** |
+| Tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | Veri aktarılmadığı için uygulanamaz (form "Hayır" seçildiğinde bu soru sorulmaz) |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | Veriler yalnızca cihazdadır; uygulama kaldırılınca silinir |
+
+Uygulamanın istediği izinler ve gerekçeleri:
+
+| İzin | Neden |
+|---|---|
+| `POST_NOTIFICATIONS` | Günün menüsü, sakin yemekhane ve favori yemek bildirimleri (Android 13+ çalışma zamanında sorulur) |
+| `RECEIVE_BOOT_COMPLETED` | Telefon yeniden başlayınca günlük menü bildirim alarmını yeniden kurmak |
+
+### Diğer beyanlar
+| Beyan | Cevap |
+|---|---|
+| Kamu kurumu uygulaması | Hayır |
+| Finansal özellikler | Uygulama finansal hizmet sunmaz (Hesabım'daki bakiye ve işlemler örnek verilerdir) |
+| Sağlık uygulaması | [teyit et] Kalori ve alerjen bilgisi gösterir; tanı veya tedavi sunmaz. Play'in listesinde "Beslenme" seçeneğinin işaretlenip işaretlenmeyeceği formda kontrol edilir. |
+| Haber uygulaması | Hayır |
+
+## Yayın kanalları
+
+| Kanal | Durum |
+|---|---|
+| Dahili test | [doldur] |
+| Kapalı test (Alpha) | [doldur] (testçi listesi ve opt-in bağlantısı için bkz. [testci-geri-bildirimi.md](testci-geri-bildirimi.md)) |
+| Üretim | Kapalı test tamamlandıktan sonra |

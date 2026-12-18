@@ -1,0 +1,39 @@
+# Yapay zekâ (AI) kullanım günlüğü
+
+Bu günlük, projede yapay zekâ araçlarının hangi işte, nasıl kullanıldığını; hangi kararların geliştiriciye ait olduğunu ve AI çıktısının nasıl doğrulandığını kayıt altına alır. Yalnızca gerçekten olan işler yazılır. Kaydı bulunmayan eski işler **[teyit et]** olarak işaretlidir ve geliştirici tarafından doldurulur.
+
+## Kullanılan araçlar
+
+| Araç | Nerede | Ne için |
+|---|---|---|
+| Claude Code (VS Code eklentisi; model: Claude Opus 5.5) | Proje klasöründe, geliştiricinin bilgisayarında | Kod inceleme, ortam kurulumu, belge taslakları, komut çalıştırma |
+| Proje yönergeleri (`CLAUDE.md`, `AGENTS.md`) | Yerel; depoya gönderilmez | AI'nin proje kurallarına (Türkçe, İstanbul saat dilimi, test komutları, commit kuralları) uyması |
+| Graphify | Yerel `graphify-out/` | Kod yapısının grafiğini çıkarıp AI'ye mimariyi hızlı anlatmak |
+| [teyit et] Diğer araçlar (ör. ChatGPT, Gemini, Copilot) | [teyit et] | [teyit et] |
+
+## Günlük
+
+| Tarih | Commit / iş | AI'nin yaptığı | Geliştiricinin kararı ve doğrulaması | Kanıt |
+|---|---|---|---|---|
+| 2026-12-03 | `7a69396` 3. hafta Android projesi | [teyit et] | [teyit et] | Commit |
+| 2026-12-07 | `dbd2985` Ana ekran widget'ı | [teyit et] | [teyit et] | Commit, widget testleri (`TodayWidgetProviderTest`) |
+| 2026-12-15 | `c91a75f` Favoriler, alerjen tercihleri, bildirimler | [teyit et] | [teyit et] | Commit, PR #1, CHANGELOG 0.4-beta |
+| 2026-12-17 | `4052512` Play için paket adı değişikliği | [teyit et] | [teyit et] | Commit |
+| 2026-12-17 | `c75638b` Gizlilik politikası (GitHub Pages) | [teyit et] | [teyit et] | Commit, yayındaki sayfa |
+| 2026-12-18 | Proje incelemesi | Graphify raporu, README, CHANGELOG ve git geçmişini okuyup projenin durumunu özetledi; README'deki eski paket adı uyarısı ile `CLAUDE.md`'deki eski veritabanı sürümü bilgisi gibi tutarsızlıkları listeledi | Sonraki adıma geliştirici karar verdi | Bu oturum |
+| 2026-12-18 | Android SDK ve emülatör kurulumu | Bu bilgisayarda SDK olmadığını tespit etti; Google'ın resmî deposundan komut satırı araçlarını indirip SHA-1 sağlama toplamını doğruladı; platform 36.1, build-tools 36.0.0 ve API 37 sistem imajını kurdu; `Pixel_7` sanal cihazını oluşturdu; `local.properties` dosyasını yeni SDK yoluna çevirdi | Kurulumu geliştirici onayladı. Uygulama derlendi, emülatöre kuruldu ve ekran görüntüsüyle açıldığı doğrulandı | Bu oturum; `local.properties` (depoya gönderilmez) |
+| 2026-12-18 | Emülatör penceresinin ekrana sığmaması | Pencerenin ekranın dışına taştığını ölçtü (881 px yükseklik, 816 px kullanılabilir alan); emülatörün pencere ölçeği ayarını düzeltti | Sorunu geliştirici bildirdi; pencere ölçüsü yeniden ölçülerek doğrulandı | Bu oturum |
+| 2026-12-18 | H5 teslim belgeleri (`h5/`) | Hocanın değerlendirmesini repo durumuyla karşılaştırdı; mağaza kaydı, ASO, tanıtım planı, test senaryoları, testçi anketi ve bu günlüğün taslağını yazdı. İddiaları koddan doğruladı (izinler, metinler, davranışlar) ve belgeleri komutla kontrol etti (karakter sınırları, `[doldur]` alanları, e-posta adresi olmaması) | Belge yapısını ve kapsamını geliştirici onayladı. Gerçek cihaz sonuçları, testçi yanıtları ve eski AI kullanımı AI tarafından **doldurulmadı**; geliştirici dolduracak | Bu commit |
+
+## Doğrulama ilkeleri
+
+- AI'nin yazdığı kod, birim testleri (`gradlew.bat testDebugUnitTest`), cihaz testleri (`gradlew.bat connectedDebugAndroidTest`) ve lint (`gradlew.bat lintDebug`, 0 hata) geçmeden kabul edilmez.
+- Arayüz değişiklikleri emülatörde ekran görüntüsüyle kontrol edilir.
+- Mağaza metnindeki her iddia uygulamanın kodundan (manifest izinleri, `strings.xml`) doğrulanır.
+- Commit mesajlarını ve depoya neyin gönderileceğini geliştirici belirler.
+
+## AI'nin yapamadıkları
+
+- Gerçek bir telefonda test: senaryolar [test-senaryolari.md](test-senaryolari.md) içinde; sonuçları geliştirici girer.
+- Testçi geri bildirimi: yanıtlar gerçek testçilerden gelir ([testci-geri-bildirimi.md](testci-geri-bildirimi.md)).
+- Play Console işlemleri (yükleme, formlar, testçi listesi): geliştirici yapar.

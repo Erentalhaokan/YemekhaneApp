@@ -41,4 +41,8 @@ gradlew.bat assembleRelease bundleRelease
 3. Test kullanıcıları listesi oluştur (e-postalar), kaydet; sürümü incele ve yayına al; opt-in bağlantısını testçilere gönder.
 4. H4/R4 kanıtı için **Dahili test** sayfasının "Etkin" durumunu gösteren ekran görüntüsünü al.
 
-**Uyarı:** Paket adı `com.example.yemekhane`; Play Console `com.example` önekli paket adlarını reddeder. Yüklemeden önce `applicationId` (ve `namespace`) gerçek bir alan adına değişmelidir; yayımlandıktan sonra değiştirilemez.
+**Paket adı:** Play'deki paket adı (`applicationId`) `com.erentalhaokan.yemekhane`'dir; yayımlandıktan sonra değiştirilemez. Kaynak kodun Kotlin paketi ve `namespace` hâlâ `com.example.yemekhane`'dir; bu yalnızca iç addır, Play'deki kimliği etkilemez.
+
+## H5 teslim belgeleri
+
+Test senaryoları (gerçek cihaz dahil), Play mağaza kaydı, ASO, tanıtım planı, testçi geri bildirimi ve AI kullanım günlüğü [h5/](h5/) klasöründedir. Mağaza ekran görüntüleri: [ekran-goruntuleri/](ekran-goruntuleri/).
