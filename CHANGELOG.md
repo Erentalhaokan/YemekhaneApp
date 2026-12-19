@@ -10,6 +10,7 @@
 - GitHub Actions: her gönderimde birim testleri ve lint çalışır; README'de durum rozeti.
 
 ### Değişti
+- Hafta sonu Bugün ekranı boş kalmıyor: "Sıradaki menü · 21 Aralık Pazartesi" başlığıyla pazartesinin menüsü, toplamları ve paylaş düğmesi gösterilir; yoğunluk kartında "Bugün hizmet yok" yerine "Pazartesi 11:00'de açılıyor" yazar.
 - Yoğunluk artık giriş/çıkış sayacından değil, yemekhanenin 11:00–14:00 arasındaki 20 dakikalık 9 diliminin tahmini doluluk yüzdesinden gelir (varsayılan: 25, 40, 65, 90, 95, 80, 60, 40, 20). Bugün kartı o anki dilimi, en sakin dilimi ve günün çubuk grafiğini gösterir; açılıştan önce, kapanıştan sonra ve hafta sonu bunu yazar. Değerler ekranda "tahmini" olarak belirtilir.
 - Menü Yönetimi'nde sayaç yerine 9 dilimin tahminleri (0–100) düzenlenir ve varsayılana döndürülebilir; değişiklik yalnızca o cihazda geçerlidir.
 - Widget o anki dilimin düzeyini ve saatini gösterir, her dilim sınırında (11:00 … 14:00) yenilenir.
