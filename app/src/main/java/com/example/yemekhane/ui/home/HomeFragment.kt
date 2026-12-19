@@ -26,6 +26,7 @@ import com.example.yemekhane.data.matchedAllergens
 import com.example.yemekhane.data.quietestSlot
 import com.example.yemekhane.data.quietestSlotFrom
 import com.example.yemekhane.data.serviceStatus
+import com.example.yemekhane.data.uiLocale
 import com.example.yemekhane.databinding.FragmentHomeBinding
 import com.example.yemekhane.ui.common.MealRows
 import com.example.yemekhane.ui.common.hide
@@ -36,7 +37,7 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import com.example.yemekhane.data.uiLocale
+import java.time.format.TextStyle
 
 class HomeFragment : Fragment() {
 
@@ -82,12 +83,21 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private suspend fun loadMenu(date: LocalDate) {
-        binding.homeDate.text = date.format(DateTimeFormatter.ofPattern("d MMMM uuuu", requireContext().uiLocale))
+    /** Hafta sonu ekran boş kalmasın diye sıradaki iş gününün (pazartesi) menüsü gösterilir. */
+    private suspend fun loadMenu(today: LocalDate) {
+        val locale = requireContext().uiLocale
+        binding.homeDate.text = today.format(DateTimeFormatter.ofPattern("d MMMM uuuu", locale))
+        binding.dayTitle.text = today.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
+        val menuDate = Campus.nextServiceDay(today)
+        binding.menuTitle.text = if (menuDate == today) {
+            getString(R.string.menu_today_title)
+        } else {
+            getString(R.string.menu_next_title, menuDate.format(DateTimeFormatter.ofPattern(getString(R.string.menu_next_date_pattern), locale)))
+        }
         try {
-            renderMenu(date, repository.getDayMenu(date))
+            renderMenu(menuDate, repository.getDayMenu(menuDate))
         } catch (_: SQLException) {
-            renderMenu(date, null, error = true)
+            renderMenu(menuDate, null, error = true)
         }
     }
 
@@ -97,7 +107,6 @@ class HomeFragment : Fragment() {
         binding.totalsRow.isVisible = menu != null
         shownMenu = menu?.takeIf { it.meals.isNotEmpty() }?.let { date to it }
         binding.shareMenu.isVisible = shownMenu != null
-        binding.dayTitle.text = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, requireContext().uiLocale)
 
         if (menu == null) {
             binding.homeState.showMessage(
@@ -176,7 +185,13 @@ class HomeFragment : Fragment() {
                     ServiceStatus.AfterClose -> R.string.occupancy_after_close
                     else -> R.string.occupancy_no_service
                 }
-            )
+            ).let { text ->
+                // Hafta sonu: "Pazartesi 11:00'de açılıyor"
+                if (status != ServiceStatus.NoService) text else getString(
+                    R.string.occupancy_opens_on,
+                    Campus.nextServiceDay(Campus.today()).dayOfWeek.getDisplayName(TextStyle.FULL, requireContext().uiLocale)
+                )
+            }
             details = quietestText
             card.occupancyPercent.text = getString(R.string.occupancy_no_percent)
             card.occupancyProgress.setProgressCompat(0, false)

@@ -66,6 +66,7 @@
     <string name="occupancy_before_open">11:00\'de açılıyor</string>
     <string name="occupancy_after_close">Bugünkü servis bitti</string>
     <string name="occupancy_no_service">Bugün hizmet yok</string>
+    <string name="occupancy_opens_on">%1$s 11:00\'de açılıyor</string>
     <string name="occupancy_no_percent">–</string>
     <string name="widget_occupancy_summary">%1$s, %2$s arası tahmini</string>
     <string name="slot_estimates_title">Yoğunluk tahminleri</string>
@@ -94,6 +95,8 @@
     <string name="title_settings">Ayarlar</string>
     <string name="settings_cd">Ayarları aç</string>
     <string name="menu_today_title">Bugünün menüsü</string>
+    <string name="menu_next_title">Sıradaki menü · %1$s</string>
+    <string name="menu_next_date_pattern" translatable="false">d MMMM EEEE</string>
     <string name="stat_calorie">Kalori</string>
     <string name="stat_student">Öğrenci</string>
     <string name="stat_staff">Personel</string>

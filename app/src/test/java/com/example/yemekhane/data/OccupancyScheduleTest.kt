@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDate
 
 /** Saatler İstanbul'a göre; Instant'lar UTC (İstanbul = UTC+3). 2026-12-07 Pazartesi. */
 class OccupancyScheduleTest {
@@ -17,6 +18,14 @@ class OccupancyScheduleTest {
         assertEquals("12:00–12:20", slots[3].label)
         assertEquals("13:40–14:00", slots.last().label)
         assertEquals(listOf(25, 40, 65, 90, 95, 80, 60, 40, 20), ServiceHours.DEFAULT_PERCENTS)
+    }
+
+    @Test
+    fun nextServiceDaySkipsTheWeekend() {
+        val friday = LocalDate.of(2026, 12, 18)
+        assertEquals(friday, Campus.nextServiceDay(friday))
+        assertEquals(LocalDate.of(2026, 12, 21), Campus.nextServiceDay(LocalDate.of(2026, 12, 19)))
+        assertEquals(LocalDate.of(2026, 12, 21), Campus.nextServiceDay(LocalDate.of(2026, 12, 20)))
     }
 
     @Test

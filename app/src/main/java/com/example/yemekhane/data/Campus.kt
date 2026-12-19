@@ -14,6 +14,10 @@ internal object Campus {
 
     fun servesOn(date: LocalDate): Boolean = date.dayOfWeek < DayOfWeek.SATURDAY
 
+    /** Yemekhanenin açık olduğu ilk gün: hafta içi aynı gün, hafta sonu sonraki pazartesi. */
+    fun nextServiceDay(date: LocalDate): LocalDate =
+        generateSequence(date) { it.plusDays(1) }.first(::servesOn)
+
     /**
      * Tarih, sayı ve büyük harf biçimi için arayüz dili: İngilizce arayüzde İngilizce, diğer her durumda
      * Türkçe (uygulamanın yalnızca bu iki dilde metni var). Saat dilimi her zaman İstanbul kalır.
