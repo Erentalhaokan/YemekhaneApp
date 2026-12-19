@@ -43,7 +43,6 @@ class AccountFragment : Fragment() {
         binding.topUpButton.setOnClickListener { askTopUp() }
 
         val session = DemoSession(requireContext())
-        binding.accountSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
         binding.studentLogin.setOnClickListener {
             findNavController().navigate(R.id.studentLoginFragment)
         }
