@@ -37,7 +37,8 @@ import com.example.yemekhane.data.uiLocale
 class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private var binding: FragmentMenuManagementBinding? = null
     private lateinit var repository: MenuRepository
-    private var selectedDate = Campus.today()
+    // Hafta sonu menü olmadığından ekran sıradaki iş günüyle açılır; aksi halde bütün alanlar kilitli gelirdi.
+    private var selectedDate = Campus.nextServiceDay(Campus.today())
     private var meals = emptyList<Meal>()
     private var selectedMealIndex = 0
     private var datePicker: DatePickerDialog? = null
@@ -53,7 +54,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
 
         val form = FragmentMenuManagementBinding.bind(view).also { binding = it }
         repository = MenuRepository(requireContext())
-        selectedDate = savedInstanceState?.getString("date")?.let(LocalDate::parse) ?: Campus.today()
+        selectedDate = savedInstanceState?.getString("date")?.let(LocalDate::parse) ?: Campus.nextServiceDay(Campus.today())
         form.backButton.setOnClickListener { findNavController().popBackStack() }
         form.selectDate.setOnClickListener { pickDate(form) }
         form.mealSelection.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {

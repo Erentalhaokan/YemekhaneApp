@@ -21,6 +21,7 @@
 - Duyuru metni 11:00–14:00 oldu. Veritabanı sürüm 3: `2→3` geçişi sayaç tablosunu siler.
 
 ### Düzeltildi
+- Menü Yönetimi hafta sonu açılınca bütün alanlar boş ve kilitli geliyordu (tarih bugüne, yani cumartesiye ayarlıydı). Artık sıradaki iş günüyle açılır; hafta sonu bir gün elle seçilirse eskisi gibi uyarı çıkar.
 - Bölüm başlıkları, telefon dili Türkçe değilken "BAKIYENIZ" gibi noktasız büyük harfle görünüyordu; artık her zaman Türkçe kuralıyla büyük harfe çevriliyor ("BAKİYENİZ").
 - Büyük yazı tipinde fiyatlar tutar ile "₺" arasından bölünmüyor.
 
