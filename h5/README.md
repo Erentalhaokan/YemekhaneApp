@@ -38,6 +38,6 @@ Belgelerde `[doldur]` ve `[teyit et]` ile işaretli alanlar, yalnızca gerçek v
 3. [magaza-kaydi.md](magaza-kaydi.md) içindeki metinleri ve form cevaplarını Play Console'a girmek; 512×512 simge ve 1024×500 öne çıkan grafiği hazırlamak.
 4. [ai-gunlugu.md](ai-gunlugu.md) içindeki 03.12–17.12 satırlarını doldurmak.
 5. Play Console'daki kapalı test durumunun ekran görüntüsünü almak (yukarıdaki "Play'e yükleme" satırı).
-6. B1, B2 düzeltmelerini ve yoğunluk dilimlerini Play'e göndermek için `versionCode` 4 ile yeni imzalı AAB üretmek (imza anahtarı bu bilgisayarda yok). S11'deki widget dilim görünümünü elle yeniden denemek.
+6. B1, B2 düzeltmelerini ve yoğunluk dilimlerini Play'e göndermek için `versionCode` 4 (1.0; kod içinde hazır, bkz. [../h6/](../h6/)) ile yeni imzalı AAB üretmek (imza anahtarı bu bilgisayarda yok). S11'deki widget dilim görünümünü elle yeniden denemek.
 
 Not: H5 kılavuzunun başlık ve biçim şartları bu belgeler yazılırken elde değildi; kılavuzdaki maddelerle (T1–T5, R5) birebir eşleşmesi için başlıklar gerekirse uyarlanır.

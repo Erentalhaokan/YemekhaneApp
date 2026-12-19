@@ -1,6 +1,8 @@
 # Değişiklikler
 
-## Yayınlanmamış
+## 1.0 (versionCode 4) · 20.12.2026, kod donması
+
+Final sürümü. Bundan sonra yalnızca hata düzeltmesi yapılır.
 
 ### Eklendi
 - Hesabım'da "Bakiye Yükle": 100 ₺ ya da 200 ₺ seçilir, bakiyeye eklenir ve işlem listesinin başına yazılır (deneme; gerçek ödeme alınmaz).

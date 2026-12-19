@@ -1,0 +1,50 @@
+# H6 · Kod donması ve final teslim paketi
+
+Bu klasör, final projesi kılavuzunun 6. haftasında istenenleri toplar. Uygulamanın kendisi için bkz. [ana README](../README.md).
+
+| Belge | İçerik |
+|---|---|
+| [mimari.md](mimari.md) | Mimari diyagramın son hâli, katmanlar, veri modeli, neden Room |
+| [rapor-6.md](rapor-6.md) | Kapanış raporu (Rapor 6) taslağı |
+| [savunma-hazirligi.md](savunma-hazirligi.md) | 5 dakikalık sunum ve demo akışı, savunma soruları ve kodun yerleri, olası Change Request'ler, prova sonuçları, Change Request sonuç notu şablonu |
+| [kanit/](kanit/) | Prova ekran görüntüleri |
+
+## Kod donması
+
+Sürüm **1.0 (versionCode 4)** ile kod dondu. 6. haftanın ilk gününden (21.12.2026 [teyit et: hocanın duyurduğu gün]) sonra yeni özellik eklenmez; yalnızca hata düzeltilir ve her düzeltme [CHANGELOG](../CHANGELOG.md)'da "Düzeltildi" altına yazılır.
+
+## Final teslim paketi kontrol listesi
+
+| Kılavuzdaki madde | Durum | Nerede |
+|---|---|---|
+| Git deposu (commit geçmişiyle) | ✅ | https://github.com/Erentalhaokan/YemekhaneApp · her gönderimde GitHub Actions birim testleri ve lint'i çalıştırır |
+| README: kurulum, özellikler, kişisel kısıtın açıklaması | ✅ | [README](../README.md): "Kişisel kısıt: ana ekran widget'ı", "Kurulum", "Özellikler" |
+| Mimari diyagram (son hâli) | ✅ | [mimari.md](mimari.md) |
+| AI günlüğü ve "AI hataları" bölümü (en az 3 hata) | ✅ 23 satır, 5 hata · ⏳ 03.12–17.12 satırları geliştirici tarafından doldurulacak | [../h5/ai-gunlugu.md](../h5/ai-gunlugu.md) |
+| İmzalı APK (demo) ve AAB (mağaza) | ⏳ Geliştirici üretecek (imza anahtarı bu bilgisayarda yok) | Aşağıdaki "Geliştiricinin yapacakları" 1 |
+| Play Console iç test (ve varsa kapalı test) ekran görüntüleri | ⏳ [doldur] | Play Console |
+| Mağaza sayfası ve pazarlama paketi | ✅ Metinler ve 1.0 sürüm notu hazır · ⏳ Play Console'a girilecek | [../h5/magaza-kaydi.md](../h5/magaza-kaydi.md), [../h5/aso.md](../h5/aso.md), [../h5/tanitim-plani.md](../h5/tanitim-plani.md), gizlilik politikası https://erentalhaokan.github.io/YemekhaneApp/ |
+| 6 haftalık raporların tamamı | ⏳ Geliştiricide; depoda değil | Rapor 6 taslağı: [rapor-6.md](rapor-6.md) |
+
+## Prova (6. hafta, madde 4)
+
+| Kontrol | Sonuç | Kanıt |
+|---|---|---|
+| Uygulamayı internetsiz açmak (uçak modu, emülatör) | ✅ Bugün, Haftalık, Favoriler, Hesabım açıldı; hata mesajı ya da çökme yok | [kanit/internetsiz-ucak-modu.png](kanit/internetsiz-ucak-modu.png) |
+| Release sürümü (R8 küçültme açık) çöküyor mu? | ✅ Geçici bir test anahtarıyla imzalanan `app-release.apk` (versionCode 4, 1.0) uçak modunda kuruldu: dört sekme, öğrenci girişi, bakiye yükleme penceresi, yetkili Menü Yönetimi, Ayarlar ve widget çalıştı; çökme kaydı yok. Play'e gidecek sürüm geliştiricinin kendi anahtarıyla yeniden üretilmeli | [kanit/release-widget-ucak-modu.png](kanit/release-widget-ucak-modu.png) |
+| Gerçek cihazda imzalı APK | ⏳ [doldur] | Final günü demo gerçek cihazda yapılır |
+| "Bu kodu ben nasıl değiştiririm?" | Alıştırmalar | [savunma-hazirligi.md](savunma-hazirligi.md) "Prova alıştırmaları" |
+
+Otomatik testler (20.12.2026): 35 birim testi ve 24 cihaz testi geçti, `lintDebug` 0 hata.
+
+## Geliştiricinin yapacakları
+
+Bunlar yalnızca senin yapabileceğin işler; belgelerde `[doldur]` ve `[teyit et]` olarak işaretli.
+
+1. **Son imzalı sürüm.** Kendi anahtarınla (README "İmzalı release") `gradlew.bat assembleRelease bundleRelease`. Çıktılar: `app/build/outputs/bundle/release/app-release.aab` (Play) ve `app/build/outputs/apk/release/app-release.apk` (demo). APK'yı gerçek telefona kurup aç.
+2. **Play Console.** Dahili test → yeni sürüm → AAB'yi yükle → sürüm notu olarak [magaza-kaydi.md](../h5/magaza-kaydi.md)'deki 1.0 notunu yapıştır → yayınla. Sürüm numarası (4 / 1.0) görünen sayfanın ekran görüntüsünü al.
+3. **Gerçek cihaz testi.** [test-senaryolari.md](../h5/test-senaryolari.md)'deki gerçek cihaz sütununu doldur.
+4. **AI günlüğü.** 03.12–17.12 satırlarını kendi hatırladığınla doldur; başka AI aracı kullandıysan "Kullanılan araçlar" tablosuna ekle.
+5. **Rapor 6.** [rapor-6.md](rapor-6.md)'yi kendi cümlelerinle tamamla. Kişisel değerlendirme bölümleri bilerek boş bırakıldı.
+6. **Personel ücreti.** 80 ₺ tahmindir; gerçek tutarı öğrenirsen Menü Yönetimi'nden ve `MealPrices.DEFAULT`'tan düzelt.
+7. **Final oturumundan sonraki 24 saat içinde** Change Request sonuç notunu yaz ([savunma-hazirligi.md](savunma-hazirligi.md) sonundaki şablon).

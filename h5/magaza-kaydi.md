@@ -6,7 +6,7 @@ Play Console'a girilecek bütün metinler ve form cevapları bu belgede. Kod blo
 |---|---|
 | Uygulama adı (mağaza) | Aşağıdaki "Başlık" bloğu |
 | Paket adı | `com.erentalhaokan.yemekhane` |
-| Sürüm | 0.4-beta (versionCode 3) |
+| Sürüm | 1.0 (versionCode 4) |
 | Varsayılan dil | Türkçe (tr-TR); uygulama arayüzü İngilizce de kullanılabilir |
 | Uygulama / oyun | Uygulama |
 | Ücretli / ücretsiz | Ücretsiz |
@@ -90,13 +90,16 @@ Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 
 <!-- surum-notu -->
 ```text
-0.4-beta
-• Favori yemekler ve Favoriler sekmesi
-• 14 alerjen grubu ve kişisel alerjen uyarıları
-• Günün menüsü, sakin yemekhane ve favori yemek bildirimleri
-• Yeni tasarım: açık ve koyu tema, yeni simge
-• Ana ekran widget'ı yeni tasarıma uyarlandı
+1.0
+• Yoğunluk: 11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluğu ve en sakin dilim
+• Tek menü ücreti: öğrenci 40 ₺
+• Hafta sonu sıradaki iş gününün menüsü (widget dahil)
+• Yemek puanlama ve menüyü paylaşma
+• İngilizce dil seçeneği
+• Bakiye öğrenci girişiyle görünür
 ```
+
+0.4-beta notu (önceki sürüm): favoriler, 14 alerjen grubu, bildirimler, yeni tasarım, widget tasarımı.
 
 ## Grafik öğeler
 

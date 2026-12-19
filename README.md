@@ -1,8 +1,23 @@
-# YemekhaneApp · v0.4-beta (versionCode 3)
+# YemekhaneApp · v1.0 (versionCode 4)
 
 [![Android CI](https://github.com/Erentalhaokan/YemekhaneApp/actions/workflows/android.yml/badge.svg)](https://github.com/Erentalhaokan/YemekhaneApp/actions/workflows/android.yml)
 
 Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, 11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini yoğunluğunu çevrimdışı gösterir. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
+
+## Kişisel kısıt: ana ekran widget'ı
+
+Hocanın atadığı kısıt: kullanıcı uygulamayı açmadan, ana ekrana eklediği bir widget'ta bugünün yemeğini, kalorisini, öğrenci/personel ücretini ve anlık yoğunluğu tek bakışta görecek. Widget veriyi doğrudan Room veritabanından okuyacak, dokununca uygulamanın Bugün ekranı açılacak, menü ya da yoğunluk değişince widget güncellenecek.
+
+Uygulamadaki karşılığı ("Bugünün Menüsü", 4×2):
+
+| İstek | Nasıl yapıldı | Kod |
+|---|---|---|
+| Uygulamayı açmadan tek bakışta menü, kalori, ücret, yoğunluk | Widget, yemek adlarını, toplam kaloriyi, öğrenci/personel ücretini ve o anki 20 dakikalık dilimin tahmini doluluğunu (renkli çubuk + yüzde) gösterir. Servis kapalıyken açılış saatini ve en sakin dilimi, hafta sonu pazartesinin menüsünü gösterir | [`TodayWidgetProvider.buildViews`](app/src/main/java/com/example/yemekhane/ui/widget/TodayWidgetProvider.kt) |
+| Veriyi doğrudan Room'dan okumak | `onUpdate` içinde `goAsync()` + `Dispatchers.IO` ile `MenuRepository.getDayMenu` çağrılır; uygulama hiç açılmamış olsa da depo örnek haftayı kendisi kurar | `TodayWidgetProvider.onUpdate`, [`MenuRepository`](app/src/main/java/com/example/yemekhane/data/MenuRepository.kt) |
+| Dokununca Bugün ekranı | `NavDeepLinkBuilder` ile `homeFragment`'a giden `PendingIntent` | `TodayWidgetProvider.openToday` |
+| Menü ya da yoğunluk değişince güncellenmesi | Yetkili menüyü, ücreti ya da dilim tahminlerini kaydedince `requestUpdate()`; her dilim sınırında (11:00, 11:20 … 14:00) ve gece yarısı `AlarmManager` ile; uygulama açılınca da | `TodayWidgetProvider.requestUpdate`, [`nextWidgetRefresh`](app/src/main/java/com/example/yemekhane/ui/widget/WidgetRefresh.kt) |
+
+Widget 11 cihaz testiyle sınanır ([`TodayWidgetProviderTest`](app/src/androidTest/java/com/example/yemekhane/ui/widget/TodayWidgetProviderTest.kt)): görünüm bellek içi veritabanıyla gerçekten çizilir; dilim, hafta sonu, karanlık tema, büyük yazı, İngilizce ve dokunma kontrol edilir. İmzalı release sürümünde uçak modunda çalıştığı da görüldü ([kanıt](h6/kanit/release-widget-ucak-modu.png)).
 
 ## Özellikler
 
@@ -12,9 +27,21 @@ Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgi
 - **Favoriler:** Kalp ile ekle/çıkar, Favoriler sekmesinde liste (bu hafta hangi günlerde menüde olduğu), geri alma, sekmede rozet. Cihazda saklanır.
 - **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.
 - **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (tahmini doluluğun eşiğin altına indiği dilimin başında), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için favori bildirimi verinin değiştirildiği cihazda (Menü Yönetimi), sakin bildirimi o cihazdaki tahminlerden üretilir.
-- **Widget "Bugünün Menüsü":** Menü, toplamlar ve o anki dilimin tahmini yoğunluğu; her dilim sınırında yenilenir; açık/koyu tema.
+- **Widget "Bugünün Menüsü":** Kişisel kısıt; yukarıdaki bölüme bakın.
 - **Dil:** Türkçe ve İngilizce. Ayarlar → Dil'den Sistem / Türkçe / English seçilir; widget ve bildirimler de seçilen dilde. Yemek adları ve kategoriler girildiği gibi Türkçe kalır.
 - **Tema:** "Sofra" paleti (terrakota, zeytin, krem), Material 3, açık/koyu, uyarlanabilir simge.
+
+## Kurulum
+
+**Telefona (demo):** İmzalı `app-release.apk` dosyasını telefona kopyalayıp açın; Android "bilinmeyen kaynaklardan yükleme" iznini sorarsa o uygulama için izin verin. Bilgisayardan: `adb install app-release.apk`. Play iç test daveti varsa Play Store bağlantısından kurun.
+
+**İlk kullanım:** Uygulama internet istemez. Ana ekrana uzun basın → Widget'lar → Yemekhane → Bugünün Menüsü. Bakiyeyi görmek için Hesabım → Öğrenci Girişi (`2026001` / `1234`); menüyü düzenlemek için Yetkili Girişi (`1001` / `4321`).
+
+**Kaynaktan derleme:** Android Studio (JDK 17+), Android SDK 36. Depoyu açın, Gradle eşitlemesi bitince aşağıdaki komutları kullanın. Gradle sürümü bilerek 8.14.3'tür (AGP 8.13 Gradle 9 ile çalışmaz).
+
+## Mimari
+
+Katmanlar, veri modeli ve neden Room seçildiği: [h6/mimari.md](h6/mimari.md).
 
 ## Çalıştırma ve test
 
@@ -27,7 +54,9 @@ gradlew.bat lintDebug
 
 GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) her gönderimde birim testlerini ve lint'i Linux üzerinde çalıştırır; sonuç üstteki rozette görünür. Cihaz testleri emülatör gerektirdiği için yerelde çalıştırılır.
 
-Demo girişleri: öğrenci `2026001` / `1234`, yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen ve yoğunluk tahmini düzenleme).
+Demo girişleri: öğrenci `2026001` / `1234` (bakiye ve işlemler), yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen, menü ücreti ve yoğunluk tahmini düzenleme).
+
+Test sayısı: 35 birim testi (JVM) ve 24 cihaz testi. `connectedDebugAndroidTest` bitince uygulamayı kaldırır, bu da ana ekrandaki widget'ı siler; widget'ı korumak için `installDebug installDebugAndroidTest` ve ardından `adb shell am instrument -w com.erentalhaokan.yemekhane.test/androidx.test.runner.AndroidJUnitRunner` kullanın.
 
 Veri Room (sürüm 3; `1→2` geçişi `meals.allergens` ekler, `2→3` eski sayaç tablosunu siler) ve SharedPreferences (tercihler, yoğunluk tahminleri) ile cihazda tutulur; ağ gerekmez. Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
 
@@ -49,6 +78,10 @@ gradlew.bat assembleRelease bundleRelease
 4. H4/R4 kanıtı için **Dahili test** sayfasının "Etkin" durumunu gösteren ekran görüntüsünü al.
 
 **Paket adı:** Play'deki paket adı (`applicationId`) `com.erentalhaokan.yemekhane`'dir; yayımlandıktan sonra değiştirilemez. Kaynak kodun Kotlin paketi ve `namespace` hâlâ `com.example.yemekhane`'dir; bu yalnızca iç addır, Play'deki kimliği etkilemez.
+
+## Final (6. hafta) teslim paketi
+
+Kontrol listesi, kapanış raporu taslağı, savunma hazırlığı ve kanıtlar: [h6/](h6/).
 
 ## H5 teslim belgeleri
 
