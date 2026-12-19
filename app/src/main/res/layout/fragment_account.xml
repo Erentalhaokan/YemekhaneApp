@@ -21,11 +21,53 @@
             android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
+        <!-- Giriş yapılmamışken: bakiye kişisel bilgidir, yalnızca öğrenci girişinden sonra görünür. -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/login_prompt"
             style="@style/Widget.Yemekhane.Card.Brand"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/TextAppearance.Material3.TitleMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:text="@string/login_prompt_title"
+                    android:textColor="@color/on_primary_container"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/TextAppearance.Material3.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/login_prompt_body"
+                    android:textColor="@color/on_primary_container" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/student_login"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/student_login" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/wallet_card"
+            style="@style/Widget.Yemekhane.Card.Brand"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -39,6 +81,14 @@
                     android:layout_height="wrap_content"
                     android:text="@string/balance_header"
                     android:textColor="@color/on_primary_container" />
+
+                <TextView
+                    android:id="@+id/student_number"
+                    style="@style/TextAppearance.Material3.BodySmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/on_primary_container"
+                    tools:text="Öğrenci No: 2026001" />
 
                 <TextView
                     android:id="@+id/balance_amount"
@@ -69,6 +119,14 @@
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/menu_management"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/menu_management"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/account_settings"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"
@@ -78,28 +136,11 @@
             app:icon="@drawable/ic_settings" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/student_login"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/student_login" />
-
-        <com.google.android.material.button.MaterialButton
             android:id="@+id/staff_login"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/staff_login" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/menu_management"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/menu_management"
-            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sign_out"
@@ -110,10 +151,12 @@
             android:visibility="gone" />
 
         <TextView
+            android:id="@+id/transactions_title"
             style="@style/TextAppearance.Material3.TitleLarge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
+            android:visibility="gone"
             android:layout_marginBottom="8dp"
             android:accessibilityHeading="true"
             android:text="@string/recent_transactions"
@@ -124,7 +167,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipToPadding="false"
-            android:nestedScrollingEnabled="false" />
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone" />
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

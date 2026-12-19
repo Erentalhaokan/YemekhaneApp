@@ -24,6 +24,9 @@
     <string name="demo_credentials">Demo account · Number: %1$s · Password: %2$s</string>
     <string name="login_missing">Fill in this field.</string>
     <string name="login_incorrect">Wrong number or password.</string>
+    <string name="student_number_format">Student no: %1$s</string>
+    <string name="login_prompt_title">Your balance and spending</string>
+    <string name="login_prompt_body">Sign in as a student to see your balance, top up and follow your recent spending. The menu and occupancy are open without signing in.</string>
     <string name="student_session">Student demo session is active.</string>
     <string name="staff_session">Staff demo session is active.</string>
     <string name="menu_management">Menu Management</string>

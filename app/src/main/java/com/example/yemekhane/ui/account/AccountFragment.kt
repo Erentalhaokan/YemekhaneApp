@@ -66,11 +66,16 @@ class AccountFragment : Fragment() {
     }
 
     private fun renderSession(role: DemoRole?) {
-        binding.studentLogin.isVisible = role == null
-        binding.staffLogin.isVisible = role == null
-        binding.sessionStatus.isVisible = role != null
-        binding.signOut.isVisible = role != null
-        binding.menuManagement.isVisible = role == DemoRole.STAFF
+        val sections = accountSections(role)
+        binding.loginPrompt.isVisible = sections.loginPrompt
+        binding.staffLogin.isVisible = sections.loginPrompt
+        binding.walletCard.isVisible = sections.wallet
+        binding.transactionsTitle.isVisible = sections.wallet
+        binding.transactionsRecyclerView.isVisible = sections.wallet
+        binding.studentNumber.text = sections.studentNumber?.let { getString(R.string.student_number_format, it) }
+        binding.menuManagement.isVisible = sections.menuManagement
+        binding.signOut.isVisible = sections.signOut
+        binding.sessionStatus.isVisible = sections.signOut
         binding.sessionStatus.setText(if (role == DemoRole.STAFF) R.string.staff_session else R.string.student_session)
     }
 

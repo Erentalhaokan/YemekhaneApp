@@ -11,6 +11,7 @@
 - GitHub Actions: her gönderimde birim testleri ve lint çalışır; README'de durum rozeti.
 
 ### Değişti
+- Öğrenci girişinin artık bir anlamı var: bakiye, "Bakiye Yükle" ve son işlemler yalnızca öğrenci girişinden sonra, kartta "Öğrenci No" ile görünür. Giriş yapılmamışken Hesabım'da öğrenci girişi kartı çıkar; yetkili bakiye görmez, Menü Yönetimi en üstte durur. Menü, yoğunluk, favoriler ve puanlama girişsiz de açıktır.
 - Widget hafta sonu boş kalmıyor: Bugün ekranı gibi "SIRADAKİ" etiketiyle pazartesinin menüsünü ve ücretlerini, "Pazartesi 11:00'de açılıyor" yazısını gösterir. Servis kapalıyken (açılıştan önce, kapanıştan sonra, hafta sonu) sağda tahmini en sakin dilim yazar (ör. "En sakin 13:40–14:00").
 - Ücretler 2026'ya göre: menü tek fiyattır, kart okutulunca bakiyeden düşer. Öğrenci 40 ₺ (Muş Alparslan Üniversitesi), personel 80 ₺ (tahmini, teyit edilecek). Yemek satırlarındaki ayrı fiyatlar kalktı; Bugün, Haftalık, widget, paylaşım metni ve bildirim menü ücretini gösterir. Yetkili iki ücreti Menü Yönetimi'nin yeni "Menü ücreti" bölümünden değiştirir (yalnızca o cihazda). Örnek bakiye geçmişi 100/200 ₺ yükleme ve her öğünde -40 ₺ oldu.
 - Hafta sonu Bugün ekranı boş kalmıyor: "Sıradaki menü · 21 Aralık Pazartesi" başlığıyla pazartesinin menüsü, toplamları ve paylaş düğmesi gösterilir; yoğunluk kartında "Bugün hizmet yok" yerine "Pazartesi 11:00'de açılıyor" yazar.

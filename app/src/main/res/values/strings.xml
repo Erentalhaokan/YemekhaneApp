@@ -27,6 +27,9 @@
     <string name="login_missing">Bu alanı doldurun.</string>
     <string name="login_incorrect">Numara veya şifre yanlış.</string>
     <string name="student_session">Öğrenci deneme oturumu açık.</string>
+    <string name="student_number_format">Öğrenci No: %1$s</string>
+    <string name="login_prompt_title">Bakiyen ve harcamaların</string>
+    <string name="login_prompt_body">Bakiyeni görmek, yükleme yapmak ve son harcamalarını izlemek için öğrenci girişi yap. Menü ve yoğunluk girişsiz de açık.</string>
     <string name="staff_session">Yetkili deneme oturumu açık.</string>
     <string name="menu_management">Menü Yönetimi</string>
     <string name="select_date">Tarih seç</string>
