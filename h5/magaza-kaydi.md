@@ -40,7 +40,7 @@ Yemekhane, üniversite kampüsünün yemekhanesinde bugün ne çıktığını, k
 
 BUGÜNÜN MENÜSÜ
 • Günün yemekleri (çorba, ana yemek, yan yemek, tatlı ya da içecek) ve her yemeğin kalorisi
-• Öğrenci ve personel ücretleri ile günün toplamı
+• Menünün tek fiyatı (öğrenci ve personel) ve günün toplam kalorisi
 • Yemekhane çalışma saatleri ve duyurular
 • Günün menüsünü tek dokunuşla arkadaşlarınla paylaş
 
@@ -70,7 +70,7 @@ BİLDİRİMLER
 • Hangi bildirimleri alacağına sen karar verirsin
 
 ANA EKRAN WIDGET'I
-• Uygulamayı açmadan bugünün menüsünü, toplam ücreti ve o anki dilimin tahmini doluluğunu gör
+• Uygulamayı açmadan bugünün menüsünü, menü ücretini ve o anki dilimin tahmini doluluğunu gör
 • Açık ve koyu temaya uyum
 
 TÜRKÇE VE İNGİLİZCE
@@ -81,7 +81,7 @@ GİZLİLİĞE SAYGILI
 • İnternet bağlantısı gerektirmez, internet izni istemez
 • Hesap açma, reklam ve veri toplama yoktur; tercihlerin geliştiriciye gönderilmez
 
-Bu beta sürümünde menü ve fiyatlar örnek verilerdir, yoğunluk yüzdeleri tahminidir. Uygulamada bir yetkili ekranı bulunur; ancak sunucu bağlantısı olmadığından burada yapılan menü ve yoğunluk tahmini değişiklikleri yalnızca o cihazda görünür, sakin yemekhane ve favori yemek bildirimleri de yalnızca o cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
+Bu beta sürümünde menü örnek veridir, yoğunluk yüzdeleri tahminidir. Öğrenci menü ücreti 2026 için 40 ₺, personel ücreti tahminidir. Hesabım'daki bakiye ve yüklemeler denemedir, gerçek ödeme alınmaz. Uygulamada bir yetkili ekranı bulunur; ancak sunucu bağlantısı olmadığından burada yapılan menü ve yoğunluk tahmini değişiklikleri yalnızca o cihazda görünür, sakin yemekhane ve favori yemek bildirimleri de yalnızca o cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
 
 Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 ```
@@ -163,7 +163,7 @@ Uygulamanın istediği izinler ve gerekçeleri:
 | Beyan | Cevap |
 |---|---|
 | Kamu kurumu uygulaması | Hayır |
-| Finansal özellikler | Uygulama finansal hizmet sunmaz (Hesabım'daki bakiye ve işlemler örnek verilerdir) |
+| Finansal özellikler | Uygulama finansal hizmet sunmaz (Hesabım'daki bakiye ve işlemler örnek verilerdir; "Bakiye Yükle" yalnızca deneme tutarı ekler, ödeme alınmaz) |
 | Sağlık uygulaması | [teyit et] Kalori ve alerjen bilgisi gösterir; tanı veya tedavi sunmaz. Play'in listesinde "Beslenme" seçeneğinin işaretlenip işaretlenmeyeceği formda kontrol edilir. |
 | Haber uygulaması | Hayır |
 

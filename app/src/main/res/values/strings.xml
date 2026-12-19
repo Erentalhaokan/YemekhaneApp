@@ -39,7 +39,12 @@
     <string name="meal_calorie">Kalori (kcal)</string>
     <string name="student_price">Öğrenci ücreti (₺)</string>
     <string name="staff_price">Personel ücreti (₺)</string>
-    <string name="meal_invalid">Yemek adı ve kategoriyi doldurun. Kalori ve iki ücret için geçerli, sıfır veya pozitif değerler girin.</string>
+    <string name="meal_invalid">Yemek adı ve kategoriyi doldurun. Kalori için geçerli, sıfır veya pozitif bir değer girin.</string>
+    <string name="menu_price_title">Menü ücreti</string>
+    <string name="menu_price_desc">Menü tek fiyattır; kart okutulunca bakiyeden bu tutar düşer. Değerler yalnızca bu cihazda saklanır.</string>
+    <string name="menu_price_save">Ücreti kaydet</string>
+    <string name="menu_price_saved">Menü ücreti bu cihazda kaydedildi.</string>
+    <string name="menu_price_invalid">İki ücret için de sıfırdan büyük bir tutar girin (ör. 40 ya da 42,50).</string>
     <string name="save">Kaydet</string>
     <string name="menu_saved">Menü bu cihazda kaydedildi.</string>
     <string name="menu_loading">Menü yükleniyor…</string>
@@ -100,7 +105,6 @@
     <string name="stat_calorie">Kalori</string>
     <string name="stat_student">Öğrenci</string>
     <string name="stat_staff">Personel</string>
-    <string name="meal_price_format">Öğrenci %1$.2f\u00A0₺ · Personel %2$.2f\u00A0₺</string>
     <string name="favorite_add">Favorilere ekle: %1$s</string>
     <string name="favorite_remove">Favorilerden çıkar: %1$s</string>
     <string name="today_chip">Bugün</string>
@@ -190,5 +194,6 @@
     <string name="undo">Geri al</string>
     <string name="tx_top_up">Bakiye Yükleme</string>
     <string name="tx_meal">Öğlen Yemeği</string>
-    <string name="topup_coming_soon">Bakiye yükleme özelliği yakında aktif olacak.</string>
+    <string name="topup_title">Bakiye yükle (deneme)</string>
+    <string name="topup_done">%1$s yüklendi. Deneme sürümü: gerçek ödeme alınmadı.</string>
 </resources>

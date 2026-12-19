@@ -37,7 +37,12 @@
     <string name="meal_calorie">Calories (kcal)</string>
     <string name="student_price">Student price (₺)</string>
     <string name="staff_price">Staff price (₺)</string>
-    <string name="meal_invalid">Fill in the meal name and category. Enter valid zero or positive values for the calories and both prices.</string>
+    <string name="meal_invalid">Fill in the meal name and category. Enter a valid zero or positive value for the calories.</string>
+    <string name="menu_price_title">Menu price</string>
+    <string name="menu_price_desc">The menu has a single price; it is taken from the balance when the card is scanned. Values are stored only on this device.</string>
+    <string name="menu_price_save">Save price</string>
+    <string name="menu_price_saved">Menu price saved on this device.</string>
+    <string name="menu_price_invalid">Enter an amount greater than zero for both prices (e.g. 40 or 42.50).</string>
     <string name="save">Save</string>
     <string name="menu_saved">Menu saved on this device.</string>
     <string name="menu_loading">Loading menu…</string>
@@ -97,7 +102,6 @@
     <string name="stat_calorie">Calories</string>
     <string name="stat_student">Student</string>
     <string name="stat_staff">Staff</string>
-    <string name="meal_price_format">Student %1$.2f\u00A0₺ · Staff %2$.2f\u00A0₺</string>
     <string name="favorite_add">Add to favourites: %1$s</string>
     <string name="favorite_remove">Remove from favourites: %1$s</string>
     <string name="today_chip">Today</string>
@@ -185,5 +189,6 @@
     <string name="undo">Undo</string>
     <string name="tx_top_up">Balance Top-up</string>
     <string name="tx_meal">Lunch</string>
-    <string name="topup_coming_soon">Topping up your balance will be available soon.</string>
+    <string name="topup_title">Top up balance (demo)</string>
+    <string name="topup_done">%1$s added. Demo version: no real payment was taken.</string>
 </resources>

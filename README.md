@@ -7,6 +7,7 @@ Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgi
 ## Özellikler
 
 - **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, yoğunluk kartı (11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluk yüzdesi, en sakin dilim ve çubuk grafik), bu haftanın tarih aralığı. Favori yemeğin bugün menüdeyse kartta en sakin kalan dilim önerilir; günün menüsü tek dokunuşla WhatsApp/Telegram'a metin olarak paylaşılır. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
+- **Ücret ve bakiye:** Menü tek fiyattır (2026: öğrenci 40 ₺, personel 80 ₺ tahmini); yetkili Menü Yönetimi'nden değiştirir. Hesabım'da 100/200 ₺ deneme yüklemesi ve her öğünde -40 ₺ düşen örnek geçmiş.
 - **Yemek puanlama:** Her yemeğe 1–5 yıldız verilir (cihazda saklanır). Haftalık menüde bu hafta menüde olan ve 4+ puan verdiğin yemekler "Bu hafta sevdiklerin" satırında günleriyle listelenir.
 - **Favoriler:** Kalp ile ekle/çıkar, Favoriler sekmesinde liste (bu hafta hangi günlerde menüde olduğu), geri alma, sekmede rozet. Cihazda saklanır.
 - **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.

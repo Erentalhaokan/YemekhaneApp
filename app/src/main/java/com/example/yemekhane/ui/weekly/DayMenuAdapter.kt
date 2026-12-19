@@ -46,7 +46,7 @@ internal class DayMenuAdapter(
         MealRows.fill(binding.dayMeals, day.meals, prefs, onMealChanged)
         binding.totalCalorie.text = String.format(
             context.uiLocale, context.getString(R.string.today_total_format).replace("\n", " · "),
-            day.totalCalorie, day.totalStudentPrice, day.totalStaffPrice
+            day.totalCalorie, prefs.mealPrices.student, prefs.mealPrices.staff
         )
     }
 

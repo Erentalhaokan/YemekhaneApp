@@ -33,14 +33,6 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary" />
 
-            <TextView
-                android:id="@+id/meal_prices"
-                style="@style/TextAppearance.Material3.BodySmall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/text_secondary" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/meal_rating"
                 style="@style/Widget.Material3.Button.TextButton"

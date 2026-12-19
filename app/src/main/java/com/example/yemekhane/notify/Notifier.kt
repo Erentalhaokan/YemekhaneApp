@@ -54,7 +54,7 @@ internal object Notifier {
         val summary = menu.meals.joinToString(" · ") { it.name }
         val totals = String.format(
             context.uiLocale, context.getString(R.string.today_total_format).replace("\n", " · "),
-            menu.totalCalorie, menu.totalStudentPrice, menu.totalStaffPrice
+            menu.totalCalorie, prefs.mealPrices.student, prefs.mealPrices.staff
         )
         val details = buildString {
             append(summary).append('\n').append(totals)

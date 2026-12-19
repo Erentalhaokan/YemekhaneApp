@@ -27,13 +27,11 @@ class MenuRepositoryTest {
         }
         val wednesday = LocalDate.of(2026, 11, 25)
         val date = LocalDate.of(2026, 12, 2)
-        val changed = Meal("Prova Menüsü", "Ana Yemek", 123, 3.0, 5.0)
+        val changed = Meal("Prova Menüsü", "Ana Yemek", 123)
         try {
             withDatabase { repository ->
                 val sample = requireNotNull(repository.getDayMenu(wednesday))
                 assertEquals(780, sample.totalCalorie)
-                assertEquals(24.0, sample.totalStudentPrice, 0.001)
-                assertEquals(43.0, sample.totalStaffPrice, 0.001)
                 assertNull(repository.getDayMenu(wednesday.plusDays(3)))
                 assertTrue(repository.saveMeal(date, 0, changed))
             }

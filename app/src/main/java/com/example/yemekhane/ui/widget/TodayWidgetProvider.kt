@@ -15,6 +15,7 @@ import com.example.yemekhane.MainActivity
 import com.example.yemekhane.R
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
+import com.example.yemekhane.data.MealPrices
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.OccupancyLevel
 import com.example.yemekhane.data.ServiceStatus
@@ -77,7 +78,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
         repository: MenuRepository = MenuRepository(base),
         today: LocalDate = Campus.today(),
         now: Instant = Instant.now(),
-        percents: List<Int> = UserPreferences(base).slotPercents
+        percents: List<Int> = UserPreferences(base).slotPercents,
+        prices: MealPrices = UserPreferences(base).mealPrices
     ): RemoteViews {
         // Widget başlatıcının dilinde çizilir; metinler burada uygulamanın seçili dilinde yazılır.
         val context = Languages.localized(base)
@@ -98,7 +100,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
         views.setInt(R.id.widget_meals, "setMaxLines", if (largeFont) 1 else 2)
 
         val menuSummary = try {
-            renderMenu(context, views, repository.getDayMenu(today))
+            renderMenu(context, views, repository.getDayMenu(today), prices)
         } catch (_: SQLException) {
             renderMenuMessage(context, views, R.string.menu_unavailable)
         }
@@ -116,19 +118,19 @@ class TodayWidgetProvider : AppWidgetProvider() {
         return views
     }
 
-    private fun renderMenu(context: Context, views: RemoteViews, menu: DayMenu?): String {
+    private fun renderMenu(context: Context, views: RemoteViews, menu: DayMenu?, prices: MealPrices): String {
         if (menu == null || menu.meals.isEmpty()) return renderMenuMessage(context, views, R.string.widget_no_service)
 
         val meals = menu.meals.joinToString(" · ") { it.name }
         views.setTextViewText(R.id.widget_meals, meals)
         views.setViewVisibility(R.id.widget_stats, View.VISIBLE)
         views.setTextViewText(R.id.widget_calorie, menu.totalCalorie.toString())
-        views.setTextViewText(R.id.widget_student_price, price(context, menu.totalStudentPrice))
-        views.setTextViewText(R.id.widget_staff_price, price(context, menu.totalStaffPrice))
+        views.setTextViewText(R.id.widget_student_price, price(context, prices.student))
+        views.setTextViewText(R.id.widget_staff_price, price(context, prices.staff))
 
         val totals = String.format(
             context.uiLocale, context.getString(R.string.widget_totals_summary),
-            menu.totalCalorie, menu.totalStudentPrice, menu.totalStaffPrice
+            menu.totalCalorie, prices.student, prices.staff
         )
         return "$meals. $totals"
     }

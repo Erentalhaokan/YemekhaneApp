@@ -28,7 +28,7 @@ class MealRowsRatingTest {
             super.getSharedPreferences(preferencesFile, mode)
     }
     private val prefs = UserPreferences(isolated)
-    private val meal = Meal("Tavuk Sote", "Ana Yemek", 310, 12.0, 22.0)
+    private val meal = Meal("Tavuk Sote", "Ana Yemek", 310)
 
     @After
     fun cleanUp() {

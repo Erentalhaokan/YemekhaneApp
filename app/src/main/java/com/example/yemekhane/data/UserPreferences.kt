@@ -71,6 +71,11 @@ internal class UserPreferences(context: Context) {
         get() = parseSlotPercents(prefs.getString(KEY_SLOT_PERCENTS, null))
         set(value) = prefs.edit().putString(KEY_SLOT_PERCENTS, formatSlotPercents(value)).apply()
 
+    /** Menünün tek fiyatı (öğrenci, personel); kayıt yoksa ya da bozuksa 2026 fiyatları. */
+    var mealPrices: MealPrices
+        get() = parseMealPrices(prefs.getString(KEY_MEAL_PRICES, null))
+        set(value) = prefs.edit().putString(KEY_MEAL_PRICES, formatMealPrices(value)).apply()
+
     /** Uygulama içinden seçilen dil etiketi ("tr", "en"); telefonun dili için null. */
     var language: String?
         get() = prefs.getString(KEY_LANGUAGE, null)
@@ -78,6 +83,7 @@ internal class UserPreferences(context: Context) {
 
     companion object {
         const val FILE = "user_prefs"
+        private const val KEY_MEAL_PRICES = "meal_prices"
         const val KEY_FAVORITES = "favorites"
         const val KEY_ALLERGENS = "allergens"
         private const val KEY_RATINGS = "meal_ratings"

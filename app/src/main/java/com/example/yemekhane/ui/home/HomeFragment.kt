@@ -63,7 +63,7 @@ class HomeFragment : Fragment() {
         prefs = UserPreferences(requireContext())
         binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
         binding.shareMenu.setOnClickListener {
-            shownMenu?.let { (date, menu) -> MenuShare.share(requireContext(), date, menu, prefs.slotPercents) }
+            shownMenu?.let { (date, menu) -> MenuShare.share(requireContext(), date, menu, prefs.slotPercents, prefs.mealPrices) }
         }
 
         val owner = viewLifecycleOwner
@@ -121,8 +121,9 @@ class HomeFragment : Fragment() {
 
         MealRows.fill(binding.mealsContainer, menu.meals, prefs) { renderOccupancy(Instant.now()) }
         binding.totalCalorie.text = getString(R.string.calorie_format, menu.totalCalorie)
-        binding.totalStudent.text = String.format(requireContext().uiLocale, getString(R.string.widget_price_format), menu.totalStudentPrice)
-        binding.totalStaff.text = String.format(requireContext().uiLocale, getString(R.string.widget_price_format), menu.totalStaffPrice)
+        val prices = prefs.mealPrices
+        binding.totalStudent.text = String.format(requireContext().uiLocale, getString(R.string.widget_price_format), prices.student)
+        binding.totalStaff.text = String.format(requireContext().uiLocale, getString(R.string.widget_price_format), prices.staff)
         showAllergenWarning(menu, prefs.allergens)
     }
 

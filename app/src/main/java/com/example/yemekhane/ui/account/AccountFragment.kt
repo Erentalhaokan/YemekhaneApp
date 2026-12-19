@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -12,10 +11,12 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.yemekhane.R
 import com.example.yemekhane.data.AccountRepository
-import com.example.yemekhane.data.uiLocale
 import com.example.yemekhane.data.DemoRole
 import com.example.yemekhane.data.DemoSession
+import com.example.yemekhane.data.uiLocale
 import com.example.yemekhane.databinding.FragmentAccountBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 
 class AccountFragment : Fragment() {
 
@@ -39,10 +40,7 @@ class AccountFragment : Fragment() {
         binding.transactionsRecyclerView.adapter =
             TransactionAdapter(AccountRepository.getTransactions())
 
-        binding.topUpButton.setOnClickListener {
-            // Beta sürümde gerçek ödeme altyapısı yok; bu sadece arayüzü göstermek içindir.
-            Toast.makeText(requireContext(), R.string.topup_coming_soon, Toast.LENGTH_SHORT).show()
-        }
+        binding.topUpButton.setOnClickListener { askTopUp() }
 
         val session = DemoSession(requireContext())
         binding.accountSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
@@ -76,10 +74,28 @@ class AccountFragment : Fragment() {
         binding.sessionStatus.setText(if (role == DemoRole.STAFF) R.string.staff_session else R.string.student_session)
     }
 
+    /** Deneme yüklemesi: gerçek ödeme alınmaz, tutar yalnızca bu oturumdaki bakiyeye eklenir. */
+    private fun askTopUp() {
+        val amounts = AccountRepository.TOP_UP_OPTIONS
+        val labels = amounts.map { formatLira(it) }.toTypedArray()
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.topup_title)
+            .setItems(labels) { _, which ->
+                AccountRepository.addTopUp(amounts[which])
+                refreshBalance()
+                binding.transactionsRecyclerView.adapter?.notifyItemInserted(0)
+                binding.transactionsRecyclerView.scrollToPosition(0)
+                Snackbar.make(binding.root, getString(R.string.topup_done, labels[which]), Snackbar.LENGTH_LONG).show()
+            }
+            .setNegativeButton(R.string.rating_cancel, null)
+            .show()
+    }
+
+    private fun formatLira(amount: Double) =
+        String.format(requireContext().uiLocale, getString(R.string.widget_price_format), amount)
+
     private fun refreshBalance() {
-        binding.balanceAmount.text = String.format(
-            requireContext().uiLocale, getString(R.string.widget_price_format), AccountRepository.currentBalance
-        )
+        binding.balanceAmount.text = formatLira(AccountRepository.currentBalance)
     }
 
     override fun onDestroyView() {

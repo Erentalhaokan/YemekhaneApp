@@ -12,6 +12,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.yemekhane.R
 import com.example.yemekhane.data.Meal
+import com.example.yemekhane.data.MealPrices
 import com.example.yemekhane.data.MenuDatabase
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.ServiceHours
@@ -55,14 +56,15 @@ class TodayWidgetProviderTest {
         assertEquals("Mercimek Çorbası · Tavuk Sote · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
         assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_stats).visibility)
         assertEquals("740", widget.text(R.id.widget_calorie))
-        assertEquals("21,00\u00A0₺", widget.text(R.id.widget_student_price))
-        assertEquals("39,00\u00A0₺", widget.text(R.id.widget_staff_price))
+        // Menü tek fiyattır: 2026 öğrenci 40 ₺, personel (tahmini) 80 ₺.
+        assertEquals("40,00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("80,00\u00A0₺", widget.text(R.id.widget_staff_price))
         // 12:00 → 12:00–12:20 dilimi, varsayılan tahmin %90.
         widget.assertShowsOnly(busy)
         assertEquals("Yoğun · %90", widget.text(busy.text))
         assertEquals("12:00–12:20", widget.text(R.id.widget_occupancy_time))
         assertTrue(widget.contentDescription.contains("Yoğun · %90, 12:00–12:20 arası tahmini"))
-        assertTrue(widget.contentDescription.contains("Toplam 740 kcal, öğrenci 21,00 lira, personel 39,00 lira"))
+        assertTrue(widget.contentDescription.contains("Toplam 740 kcal, öğrenci 40,00 lira, personel 80,00 lira"))
     }
 
     @Test
@@ -76,14 +78,22 @@ class TodayWidgetProviderTest {
     }
 
     @Test
-    fun savedMealChangesNamesAndTotals() {
-        runBlocking { repository.saveMeal(monday, 1, Meal("Izgara Somon", "Ana Yemek", 400, 20.0, 30.0)) }
+    fun savedMealChangesNamesAndCaloriesButNotTheMenuPrice() {
+        runBlocking { repository.saveMeal(monday, 1, Meal("Izgara Somon", "Ana Yemek", 400)) }
         val widget = render()
 
         assertEquals("Mercimek Çorbası · Izgara Somon · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
         assertEquals("830", widget.text(R.id.widget_calorie))
-        assertEquals("29,00\u00A0₺", widget.text(R.id.widget_student_price))
-        assertEquals("47,00\u00A0₺", widget.text(R.id.widget_staff_price))
+        assertEquals("40,00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("80,00\u00A0₺", widget.text(R.id.widget_staff_price))
+    }
+
+    @Test
+    fun staffEditedMenuPriceIsShown() {
+        val widget = render(prices = MealPrices(student = 45.0, staff = 90.5))
+
+        assertEquals("45,00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("90,50\u00A0₺", widget.text(R.id.widget_staff_price))
     }
 
     @Test
@@ -166,7 +176,7 @@ class TodayWidgetProviderTest {
         assertEquals("7 December", widget.text(R.id.widget_date))
         assertEquals("TODAY", widget.text(R.id.widget_badge))
         assertEquals("Student", widget.text(R.id.widget_student_label))
-        assertEquals("21.00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("40.00\u00A0₺", widget.text(R.id.widget_student_price))
         assertEquals("Busy · 90%", widget.text(busy.text))
         assertTrue(widget.contentDescription.contains("Busy · 90%, 12:00–12:20 estimated"))
     }
@@ -180,10 +190,11 @@ class TodayWidgetProviderTest {
         today: LocalDate = monday,
         now: Instant = noon,
         percents: List<Int> = ServiceHours.DEFAULT_PERCENTS,
+        prices: MealPrices = MealPrices.DEFAULT,
         context: Context = this.context,
         applyContext: Context = context
     ): View {
-        val views = runBlocking { TodayWidgetProvider().buildViews(context, repository, today, now, percents) }
+        val views = runBlocking { TodayWidgetProvider().buildViews(context, repository, today, now, percents, prices) }
         lateinit var root: View
         instrumentation.runOnMainSync { root = views.apply(applyContext, FrameLayout(applyContext)) }
         return root

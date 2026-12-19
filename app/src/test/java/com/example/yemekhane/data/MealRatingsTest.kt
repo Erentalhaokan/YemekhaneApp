@@ -5,7 +5,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MealRatingsTest {
-    private fun meal(name: String) = Meal(name, "Ana", 100, 1.0, 2.0)
+    private fun meal(name: String) = Meal(name, "Ana", 100)
 
     @Test
     fun ratingsRoundTripAndMatchNamesIgnoringCaseAndSpaces() {

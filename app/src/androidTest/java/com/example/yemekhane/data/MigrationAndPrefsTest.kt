@@ -67,9 +67,9 @@ class MigrationAndPrefsTest {
         try {
             val repository = MenuRepository(database)
             val date = LocalDate.of(2026, 12, 2)
-            assertTrue(repository.saveMeal(date, 0, Meal("A", "Ana", 1, 1.0, 2.0, setOf(Allergen.MILK, Allergen.EGG))))
-            assertTrue(repository.saveMeal(date, 1, Meal("B", "Ana", 1, 1.0, 2.0, emptySet())))
-            assertTrue(repository.saveMeal(date, 2, Meal("C", "Ana", 1, 1.0, 2.0, null)))
+            assertTrue(repository.saveMeal(date, 0, Meal("A", "Ana", 1, setOf(Allergen.MILK, Allergen.EGG))))
+            assertTrue(repository.saveMeal(date, 1, Meal("B", "Ana", 1, emptySet())))
+            assertTrue(repository.saveMeal(date, 2, Meal("C", "Ana", 1, null)))
             val meals = requireNotNull(repository.getDayMenu(date)).meals
             assertEquals(setOf(Allergen.MILK, Allergen.EGG), meals[0].allergens)
             assertEquals(emptySet<Allergen>(), meals[1].allergens)

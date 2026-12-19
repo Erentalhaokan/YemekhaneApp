@@ -3,6 +3,7 @@
 ## Yayınlanmamış
 
 ### Eklendi
+- Hesabım'da "Bakiye Yükle": 100 ₺ ya da 200 ₺ seçilir, bakiyeye eklenir ve işlem listesinin başına yazılır (deneme; gerçek ödeme alınmaz).
 - Bugün ekranında "Menüyü paylaş" düğmesi: günün yemekleri, kalorileri, toplam ücretler ve en sakin dilim WhatsApp, Telegram gibi uygulamalara düz metin olarak gönderilir (internet izni gerekmez).
 - "Ne zaman gideyim?" önerisi: favori yemeğin bugün menüdeyse yoğunluk kartında henüz bitmemiş dilimler arasından en sakini önerilir. Kartın "En sakin" satırı da servis sürerken artık geçmiş dilimleri saymaz.
 - Yemek puanlama: her yemek satırında "Puan ver" düğmesi ve 1–5 yıldızlık pencere (puan kaldırılabilir). Puanlar yalnızca cihazda, yemek adına göre büyük/küçük harf ayırmadan saklanır. Haftalık menüde "Bu hafta sevdiklerin" satırı, bu hafta menüde olan ve 4+ puan verilen en fazla 3 yemeği günleriyle gösterir.
@@ -10,6 +11,7 @@
 - GitHub Actions: her gönderimde birim testleri ve lint çalışır; README'de durum rozeti.
 
 ### Değişti
+- Ücretler 2026'ya göre: menü tek fiyattır, kart okutulunca bakiyeden düşer. Öğrenci 40 ₺ (Muş Alparslan Üniversitesi), personel 80 ₺ (tahmini, teyit edilecek). Yemek satırlarındaki ayrı fiyatlar kalktı; Bugün, Haftalık, widget, paylaşım metni ve bildirim menü ücretini gösterir. Yetkili iki ücreti Menü Yönetimi'nin yeni "Menü ücreti" bölümünden değiştirir (yalnızca o cihazda). Örnek bakiye geçmişi 100/200 ₺ yükleme ve her öğünde -40 ₺ oldu.
 - Hafta sonu Bugün ekranı boş kalmıyor: "Sıradaki menü · 21 Aralık Pazartesi" başlığıyla pazartesinin menüsü, toplamları ve paylaş düğmesi gösterilir; yoğunluk kartında "Bugün hizmet yok" yerine "Pazartesi 11:00'de açılıyor" yazar.
 - Yoğunluk artık giriş/çıkış sayacından değil, yemekhanenin 11:00–14:00 arasındaki 20 dakikalık 9 diliminin tahmini doluluk yüzdesinden gelir (varsayılan: 25, 40, 65, 90, 95, 80, 60, 40, 20). Bugün kartı o anki dilimi, en sakin dilimi ve günün çubuk grafiğini gösterir; açılıştan önce, kapanıştan sonra ve hafta sonu bunu yazar. Değerler ekranda "tahmini" olarak belirtilir.
 - Menü Yönetimi'nde sayaç yerine 9 dilimin tahminleri (0–100) düzenlenir ve varsayılana döndürülebilir; değişiklik yalnızca o cihazda geçerlidir.

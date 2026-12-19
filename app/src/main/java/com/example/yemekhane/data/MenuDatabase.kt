@@ -23,7 +23,7 @@ internal data class MenuMeal(
     val staffPrice: Double,
     val allergens: String? = null
 ) {
-    fun toMeal() = Meal(name, category, calorie, studentPrice, staffPrice, allergens.decodeAllergens())
+    fun toMeal() = Meal(name, category, calorie, allergens.decodeAllergens())
 }
 
 @Dao

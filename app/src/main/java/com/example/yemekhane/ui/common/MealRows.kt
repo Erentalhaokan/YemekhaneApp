@@ -36,9 +36,6 @@ internal object MealRows {
         val context = row.root.context
         row.mealCategory.text = meal.category
         row.mealName.text = meal.name
-        row.mealPrices.text = String.format(
-            context.uiLocale, context.getString(R.string.meal_price_format), meal.studentPrice, meal.staffPrice
-        )
         row.mealCalorie.text = context.getString(R.string.calorie_format, meal.calorie)
 
         showFavorite(row, meal.name, prefs.isFavorite(meal.name))

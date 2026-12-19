@@ -57,7 +57,8 @@ internal class MenuRepository(
     private suspend fun putMenu(key: String, meals: List<Meal>) {
         dao.putMeals(meals.mapIndexed { index, meal ->
             MenuMeal(
-                key, index, meal.name, meal.category, meal.calorie, meal.studentPrice, meal.staffPrice,
+                // Eski sürümlerden kalan yemek başı fiyat sütunları artık kullanılmaz (menü tek fiyat).
+                key, index, meal.name, meal.category, meal.calorie, 0.0, 0.0,
                 meal.allergens.encodeAllergens()
             )
         })
@@ -67,46 +68,46 @@ internal class MenuRepository(
         DayMenu(
             "Pazartesi",
             listOf(
-                Meal("Mercimek Çorbası", "Çorba", 120, 3.0, 6.0),
-                Meal("Tavuk Sote", "Ana Yemek", 310, 12.0, 22.0),
-                Meal("Bulgur Pilavı", "Yan Yemek", 220, 4.0, 7.0),
-                Meal("Ayran", "İçecek", 90, 2.0, 4.0)
+                Meal("Mercimek Çorbası", "Çorba", 120),
+                Meal("Tavuk Sote", "Ana Yemek", 310),
+                Meal("Bulgur Pilavı", "Yan Yemek", 220),
+                Meal("Ayran", "İçecek", 90)
             )
         ),
         DayMenu(
             "Salı",
             listOf(
-                Meal("Ezogelin Çorbası", "Çorba", 110, 3.0, 6.0),
-                Meal("Kuru Fasulye", "Ana Yemek", 280, 11.0, 20.0),
-                Meal("Pirinç Pilavı", "Yan Yemek", 230, 4.0, 7.0),
-                Meal("Cacık", "Yan Yemek", 80, 2.5, 5.0)
+                Meal("Ezogelin Çorbası", "Çorba", 110),
+                Meal("Kuru Fasulye", "Ana Yemek", 280),
+                Meal("Pirinç Pilavı", "Yan Yemek", 230),
+                Meal("Cacık", "Yan Yemek", 80)
             )
         ),
         DayMenu(
             "Çarşamba",
             listOf(
-                Meal("Yayla Çorbası", "Çorba", 130, 3.0, 6.0),
-                Meal("Izgara Köfte", "Ana Yemek", 350, 15.0, 26.0),
-                Meal("Makarna", "Yan Yemek", 240, 4.0, 7.0),
-                Meal("Mevsim Salata", "Yan Yemek", 60, 2.0, 4.0)
+                Meal("Yayla Çorbası", "Çorba", 130),
+                Meal("Izgara Köfte", "Ana Yemek", 350),
+                Meal("Makarna", "Yan Yemek", 240),
+                Meal("Mevsim Salata", "Yan Yemek", 60)
             )
         ),
         DayMenu(
             "Perşembe",
             listOf(
-                Meal("Domates Çorbası", "Çorba", 100, 3.0, 6.0),
-                Meal("Fırın Tavuk But", "Ana Yemek", 330, 13.0, 23.0),
-                Meal("Sebzeli Bulgur", "Yan Yemek", 210, 4.0, 7.0),
-                Meal("Meyve", "Tatlı", 70, 3.0, 5.0)
+                Meal("Domates Çorbası", "Çorba", 100),
+                Meal("Fırın Tavuk But", "Ana Yemek", 330),
+                Meal("Sebzeli Bulgur", "Yan Yemek", 210),
+                Meal("Meyve", "Tatlı", 70)
             )
         ),
         DayMenu(
             "Cuma",
             listOf(
-                Meal("Tarhana Çorbası", "Çorba", 115, 3.0, 6.0),
-                Meal("Etli Nohut", "Ana Yemek", 300, 12.0, 21.0),
-                Meal("Erişte", "Yan Yemek", 225, 4.0, 7.0),
-                Meal("Sütlaç", "Tatlı", 180, 4.0, 7.0)
+                Meal("Tarhana Çorbası", "Çorba", 115),
+                Meal("Etli Nohut", "Ana Yemek", 300),
+                Meal("Erişte", "Yan Yemek", 225),
+                Meal("Sütlaç", "Tatlı", 180)
             )
         )
     )

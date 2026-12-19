@@ -8,7 +8,7 @@ import org.junit.Test
 import java.time.Instant
 
 class MenuInsightsTest {
-    private fun meal(name: String, allergens: Set<Allergen>? = null) = Meal(name, "Ana", 100, 1.0, 2.0, allergens)
+    private fun meal(name: String, allergens: Set<Allergen>? = null) = Meal(name, "Ana", 100, allergens)
 
     @Test
     fun allergenEncodingKeepsUnknownDistinctFromNone() {

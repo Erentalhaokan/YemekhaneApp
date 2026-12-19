@@ -16,9 +16,11 @@ import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DemoRole
 import com.example.yemekhane.data.DemoSession
 import com.example.yemekhane.data.Meal
+import com.example.yemekhane.data.MealPrices
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.ServiceHours
 import com.example.yemekhane.data.UserPreferences
+import com.example.yemekhane.data.parsePrice
 import com.example.yemekhane.notify.MenuReminder
 import com.example.yemekhane.notify.Notifier
 import com.google.android.material.chip.Chip
@@ -42,7 +44,6 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private var slotRows = emptyList<ItemSlotEstimateBinding>()
 
     private val dateFormat get() = DateTimeFormatter.ofPattern("d MMMM uuuu", requireContext().uiLocale)
-    private val pricePattern = Regex("""\d{1,6}([.,]\d{1,2})?""")
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (DemoSession(requireContext()).role != DemoRole.STAFF) {
@@ -67,6 +68,8 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         buildAllergenChips(form)
         form.allergenVerified.setOnCheckedChangeListener { _, checked -> setChipsEnabled(form, checked) }
         form.saveButton.setOnClickListener { save(form) }
+        form.savePrices.setOnClickListener { savePrices(form) }
+        if (savedInstanceState == null) showPrices(form, UserPreferences(requireContext()).mealPrices)
         buildSlotFields(form)
         form.saveSlots.setOnClickListener { saveSlots(form) }
         form.resetSlots.setOnClickListener {
@@ -126,7 +129,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
                 } else {
                     draft?.let { values ->
                         fields(form).zip(values).forEach { (input, value) -> input.setText(value) }
-                        values.getOrNull(5)?.let { showAllergens(form, it.takeIf { raw -> raw != "-" }?.split(",")?.filter { id -> id.isNotEmpty() }?.mapNotNull { id -> Allergen.entries.firstOrNull { a -> a.id == id } }?.toSet()) }
+                        values.getOrNull(3)?.let { showAllergens(form, it.takeIf { raw -> raw != "-" }?.split(",")?.filter { id -> id.isNotEmpty() }?.mapNotNull { id -> Allergen.entries.firstOrNull { a -> a.id == id } }?.toSet()) }
                     }
                     form.menuMessage.text = ""
                     setEditorEnabled(form, true)
@@ -156,8 +159,6 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         form.mealName.setText(meal?.name.orEmpty())
         form.mealCategory.setText(meal?.category.orEmpty())
         form.mealCalorie.setText(meal?.calorie?.toString().orEmpty())
-        form.studentPrice.setText(meal?.studentPrice?.let(::priceText).orEmpty())
-        form.staffPrice.setText(meal?.staffPrice?.let(::priceText).orEmpty())
         showAllergens(form, meal?.allergens)
     }
 
@@ -194,11 +195,8 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
 
     private fun priceText(price: Double): String = BigDecimal.valueOf(price).stripTrailingZeros().toPlainString()
 
-    private fun parsePrice(raw: String): Double? = raw.trim()
-        .takeIf(pricePattern::matches)?.replace(',', '.')?.toDoubleOrNull()
-
     private fun fields(form: FragmentMenuManagementBinding) =
-        listOf(form.mealName, form.mealCategory, form.mealCalorie, form.studentPrice, form.staffPrice)
+        listOf(form.mealName, form.mealCategory, form.mealCalorie)
 
     private fun setEditorEnabled(form: FragmentMenuManagementBinding, enabled: Boolean) {
         fields(form).forEach { it.isEnabled = enabled }
@@ -212,18 +210,14 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         val name = form.mealName.text.toString().trim()
         val category = form.mealCategory.text.toString().trim()
         val calorie = form.mealCalorie.text.toString().trim().toIntOrNull()
-        val studentPrice = parsePrice(form.studentPrice.text.toString())
-        val staffPrice = parsePrice(form.staffPrice.text.toString())
-        if (name.isEmpty() || category.isEmpty() || calorie == null || calorie !in 0..9999 ||
-            studentPrice == null || staffPrice == null
-        ) {
+        if (name.isEmpty() || category.isEmpty() || calorie == null || calorie !in 0..9999) {
             form.menuMessage.setText(R.string.meal_invalid)
             return
         }
 
         val index = selectedMealIndex
         val date = selectedDate
-        val meal = Meal(name, category, calorie, studentPrice, staffPrice, selectedAllergens(form))
+        val meal = Meal(name, category, calorie, selectedAllergens(form))
         setEditorEnabled(form, false)
         form.selectDate.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
@@ -244,6 +238,25 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
                 form.selectDate.isEnabled = true
             }
         }
+    }
+
+    private fun showPrices(form: FragmentMenuManagementBinding, prices: MealPrices) {
+        form.studentPrice.setText(priceText(prices.student))
+        form.staffPrice.setText(priceText(prices.staff))
+    }
+
+    /** Menü tek fiyattır; yalnızca bu cihazda saklanır, widget yeni fiyatla yenilenir. */
+    private fun savePrices(form: FragmentMenuManagementBinding) {
+        val student = parsePrice(form.studentPrice.text.toString())
+        val staff = parsePrice(form.staffPrice.text.toString())
+        if (student == null || staff == null) {
+            form.priceMessage.setText(R.string.menu_price_invalid)
+            return
+        }
+        val context = requireContext()
+        UserPreferences(context).mealPrices = MealPrices(student, staff)
+        TodayWidgetProvider.requestUpdate(context)
+        form.priceMessage.setText(R.string.menu_price_saved)
     }
 
     /** Yeni yemek favorilerdeyse ve menü bugün ya da ileri bir güne aitse bildirim gönderir. */

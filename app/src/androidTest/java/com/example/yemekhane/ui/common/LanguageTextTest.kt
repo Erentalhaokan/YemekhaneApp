@@ -56,10 +56,10 @@ class LanguageTextTest {
     fun turkishPricesKeepTheAmountAndTheLiraSignOnOneLine() {
         val turkish = context.inLanguage("tr")
         assertEquals(
-            "Öğrenci 3,00\u00A0₺ · Personel 6,00\u00A0₺",
-            String.format(turkish.uiLocale, turkish.getString(R.string.meal_price_format), 3.0, 6.0)
+            "Toplam · 740 kcal\nÖğrenci: 40,00\u00A0₺ / Personel: 80,00\u00A0₺",
+            String.format(turkish.uiLocale, turkish.getString(R.string.today_total_format), 740, 40.0, 80.0)
         )
-        assertEquals("21,00\u00A0₺", String.format(turkish.uiLocale, turkish.getString(R.string.widget_price_format), 21.0))
+        assertEquals("120,00\u00A0₺", String.format(turkish.uiLocale, turkish.getString(R.string.widget_price_format), 120.0))
         assertFalse(turkish.getString(R.string.today_total_format).contains(" ₺"))
     }
 
@@ -67,8 +67,8 @@ class LanguageTextTest {
     fun englishPricesUseADecimalPointAndPercentAfterTheNumber() {
         val english = context.inLanguage("en")
         assertEquals(
-            "Student 3.00\u00A0₺ · Staff 6.00\u00A0₺",
-            String.format(english.uiLocale, english.getString(R.string.meal_price_format), 3.0, 6.0)
+            "Total · 740 kcal\nStudent: 40.00\u00A0₺ / Staff: 80.00\u00A0₺",
+            String.format(english.uiLocale, english.getString(R.string.today_total_format), 740, 40.0, 80.0)
         )
         assertEquals("90%", english.getString(R.string.percent_format, 90))
         assertEquals("%90", context.inLanguage("tr").getString(R.string.percent_format, 90))
