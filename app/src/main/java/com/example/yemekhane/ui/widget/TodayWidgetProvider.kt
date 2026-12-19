@@ -21,6 +21,7 @@ import com.example.yemekhane.data.OccupancyLevel
 import com.example.yemekhane.data.ServiceStatus
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.levelOf
+import com.example.yemekhane.data.quietestSlot
 import com.example.yemekhane.data.serviceStatus
 import com.example.yemekhane.data.uiLocale
 import com.example.yemekhane.ui.common.Languages
@@ -32,7 +33,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 
-/** Ana ekran widget'ı: bugünün menüsünü Room'dan, o anki 20 dakikalık dilimin tahmini yoğunluğunu ayarlardan okur. */
+/**
+ * Ana ekran widget'ı: bugünün menüsünü Room'dan, o anki 20 dakikalık dilimin tahmini yoğunluğunu ayarlardan okur.
+ * Hafta sonu uygulamanın Bugün ekranı gibi sıradaki iş gününün menüsünü gösterir.
+ */
 class TodayWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -84,15 +88,19 @@ class TodayWidgetProvider : AppWidgetProvider() {
         // Widget başlatıcının dilinde çizilir; metinler burada uygulamanın seçili dilinde yazılır.
         val context = Languages.localized(base)
         val views = RemoteViews(context.packageName, R.layout.widget_today)
-        val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, context.uiLocale)
+        val menuDate = Campus.nextServiceDay(today)
+        val dayName = menuDate.dayOfWeek.getDisplayName(TextStyle.FULL, context.uiLocale)
 
         views.setOnClickPendingIntent(android.R.id.background, openToday(context))
         views.setTextViewText(R.id.widget_day, dayName)
-        views.setTextViewText(R.id.widget_badge, context.getString(R.string.widget_badge))
+        views.setTextViewText(
+            R.id.widget_badge,
+            context.getString(if (menuDate == today) R.string.widget_badge else R.string.widget_badge_next)
+        )
         views.setTextViewText(R.id.widget_calorie_label, context.getString(R.string.widget_calorie_label))
         views.setTextViewText(R.id.widget_student_label, context.getString(R.string.widget_student_label))
         views.setTextViewText(R.id.widget_staff_label, context.getString(R.string.widget_staff_label))
-        views.setTextViewText(R.id.widget_date, today.format(DateTimeFormatter.ofPattern("d MMMM", context.uiLocale)))
+        views.setTextViewText(R.id.widget_date, menuDate.format(DateTimeFormatter.ofPattern("d MMMM", context.uiLocale)))
         // Büyük yazı tipinde (≥1.5×) ücretler ve yoğunluk da 4×2 alana sığsın diye başlık gizlenir
         // ve yemek listesi tek satıra iner; gün adı ekran okuyucu özetinde kalır.
         val largeFont = context.resources.configuration.fontScale >= 1.5f
@@ -100,15 +108,19 @@ class TodayWidgetProvider : AppWidgetProvider() {
         views.setInt(R.id.widget_meals, "setMaxLines", if (largeFont) 1 else 2)
 
         val menuSummary = try {
-            renderMenu(context, views, repository.getDayMenu(today), prices)
+            renderMenu(context, views, repository.getDayMenu(menuDate), prices)
         } catch (_: SQLException) {
             renderMenuMessage(context, views, R.string.menu_unavailable)
         }
         val occupancySummary = when (val status = serviceStatus(now)) {
             is ServiceStatus.Open -> renderOccupancy(context, views, status, percents[status.slot.index])
-            ServiceStatus.BeforeOpen -> renderOccupancyMessage(context, views, R.string.occupancy_before_open)
-            ServiceStatus.AfterClose -> renderOccupancyMessage(context, views, R.string.occupancy_after_close)
-            ServiceStatus.NoService -> renderOccupancyMessage(context, views, R.string.occupancy_no_service)
+            ServiceStatus.BeforeOpen ->
+                renderOccupancyMessage(context, views, context.getString(R.string.occupancy_before_open), percents)
+            ServiceStatus.AfterClose ->
+                renderOccupancyMessage(context, views, context.getString(R.string.occupancy_after_close), percents)
+            ServiceStatus.NoService -> renderOccupancyMessage(
+                context, views, context.getString(R.string.occupancy_opens_on, dayName), percents
+            )
         }
 
         views.setContentDescription(
@@ -158,12 +170,14 @@ class TodayWidgetProvider : AppWidgetProvider() {
         return context.getString(R.string.widget_occupancy_summary, text, status.slot.label)
     }
 
-    private fun renderOccupancyMessage(context: Context, views: RemoteViews, message: Int): String {
-        views.setTextViewText(R.id.widget_occupancy, context.getString(message))
+    /** Servis kapalıyken: ne zaman açıldığı ve tahminlere göre en sakin dilim, böylece yoğunluk bilgisi kaybolmaz. */
+    private fun renderOccupancyMessage(context: Context, views: RemoteViews, message: String, percents: List<Int>): String {
+        val quietest = context.getString(R.string.widget_quietest_format, quietestSlot(percents).label)
+        views.setTextViewText(R.id.widget_occupancy, message)
         views.setViewVisibility(R.id.widget_occupancy, View.VISIBLE)
         LEVEL_ROWS.forEach { views.setViewVisibility(it.row, View.GONE) }
-        views.setTextViewText(R.id.widget_occupancy_time, "")
-        return context.getString(message)
+        views.setTextViewText(R.id.widget_occupancy_time, quietest)
+        return "$message. $quietest"
     }
 
     private fun price(context: Context, value: Double) =

@@ -87,6 +87,8 @@
     <string name="widget_label">Bugünün Menüsü</string>
     <string name="widget_description">Bugünün menüsü, kalorisi, ücreti ve yemekhane yoğunluğu</string>
     <string name="widget_badge">BUGÜN</string>
+    <string name="widget_badge_next">SIRADAKİ</string>
+    <string name="widget_quietest_format">En sakin %1$s</string>
     <string name="widget_empty_value">—</string>
     <string name="widget_calorie_label">kcal</string>
     <string name="widget_student_label">Öğrenci</string>

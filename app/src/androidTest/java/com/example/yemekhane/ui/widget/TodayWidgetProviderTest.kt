@@ -68,13 +68,17 @@ class TodayWidgetProviderTest {
     }
 
     @Test
-    fun weekendShowsNoServiceAndHidesPrices() {
+    fun weekendShowsTheNextWeekdaysMenuAndWhenItOpens() {
+        // Cumartesi 5 Aralık → pazartesi 7 Aralık'ın menüsü, ücretleri ve tahmini en sakin dilimi.
         val widget = render(today = LocalDate.of(2026, 12, 5), now = Instant.parse("2026-12-05T09:00:00Z"))
 
-        assertEquals("Cumartesi", widget.text(R.id.widget_day))
-        assertEquals(context.getString(R.string.widget_no_service), widget.text(R.id.widget_meals))
-        assertEquals(View.GONE, widget.findViewById<View>(R.id.widget_stats).visibility)
-        widget.assertShowsPlain(R.string.occupancy_no_service)
+        assertEquals("SIRADAKİ", widget.text(R.id.widget_badge))
+        assertEquals("Pazartesi", widget.text(R.id.widget_day))
+        assertEquals("7 Aralık", widget.text(R.id.widget_date))
+        assertEquals("Mercimek Çorbası · Tavuk Sote · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))
+        assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_stats).visibility)
+        assertEquals("40,00\u00A0₺", widget.text(R.id.widget_student_price))
+        widget.assertShowsPlain("Pazartesi 11:00'de açılıyor")
     }
 
     @Test
@@ -146,8 +150,14 @@ class TodayWidgetProviderTest {
 
     @Test
     fun outsideServiceHoursShowsWhenItOpensOrThatItClosed() {
-        render(now = Instant.parse("2026-12-07T07:30:00Z")).assertShowsPlain(R.string.occupancy_before_open) // 10:30
-        render(now = Instant.parse("2026-12-07T11:00:00Z")).assertShowsPlain(R.string.occupancy_after_close) // 14:00
+        render(now = Instant.parse("2026-12-07T07:30:00Z")).let { widget -> // 10:30
+            assertEquals("BUGÜN", widget.text(R.id.widget_badge))
+            widget.assertShowsPlain(context.getString(R.string.occupancy_before_open))
+        }
+        render(now = Instant.parse("2026-12-07T11:00:00Z")).assertShowsPlain(context.getString(R.string.occupancy_after_close)) // 14:00
+        // En sakin dilim kaydedilen tahminlerden gelir.
+        render(now = Instant.parse("2026-12-07T07:30:00Z"), percents = listOf(50, 10, 60, 70, 80, 90, 95, 99, 99))
+            .assertShowsPlain(context.getString(R.string.occupancy_before_open), quietest = "En sakin 11:20–11:40")
     }
 
     @Test
@@ -215,12 +225,14 @@ class TodayWidgetProviderTest {
         }
     }
 
-    private fun View.assertShowsPlain(message: Int) {
+    /** Servis kapalıyken: düz mesaj, renkli satır yok, sağda tahmini en sakin dilim (varsayılan tahminlerde 13:40–14:00). */
+    private fun View.assertShowsPlain(message: String, quietest: String = "En sakin 13:40–14:00") {
         assertEquals(View.VISIBLE, findViewById<View>(R.id.widget_occupancy).visibility)
-        assertEquals(context.getString(message), text(R.id.widget_occupancy))
+        assertEquals(message, text(R.id.widget_occupancy))
         listOf(quiet, moderate, busy).forEach { assertEquals(View.GONE, findViewById<View>(it.row).visibility) }
-        assertEquals("", text(R.id.widget_occupancy_time))
-        assertTrue(contentDescription.contains(context.getString(message)))
+        assertEquals(quietest, text(R.id.widget_occupancy_time))
+        assertTrue(contentDescription.contains(message))
+        assertTrue(contentDescription.contains(quietest))
     }
 
     private fun color(id: Int) = ContextCompat.getColor(context, id)

@@ -85,6 +85,8 @@
     <string name="widget_label">Today\'s Menu</string>
     <string name="widget_description">Today\'s menu, calories, prices and cafeteria occupancy</string>
     <string name="widget_badge">TODAY</string>
+    <string name="widget_badge_next">NEXT</string>
+    <string name="widget_quietest_format">Quietest %1$s</string>
     <string name="widget_empty_value">—</string>
     <string name="widget_calorie_label">kcal</string>
     <string name="widget_student_label">Student</string>
