@@ -1,5 +1,5 @@
-<resources>
-    <string name="app_name">Yemekhane</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="tr">
+    <string name="app_name" translatable="false">Yemekhane</string>
 
     <string name="title_home">Bugün</string>
     <string name="title_weekly">Haftalık Menü</string>
@@ -147,6 +147,12 @@
     <string name="state_retry">Tekrar dene</string>
     <string name="state_error_title">Bir sorun oluştu</string>
 
+    <string name="settings_language">Dil</string>
+    <string name="language_system">Sistem</string>
+    <string name="language_tr" translatable="false">Türkçe</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="settings_language_desc">Sistem, telefonun dilini kullanır. Seçim widget ve bildirimlerde de kullanılır. Yemek adları ve kategoriler menüde girildiği gibi Türkçe kalır.</string>
+
     <string name="settings_notifications">Bildirimler</string>
     <string name="notify_menu_label">Günün menüsü</string>
     <string name="notify_menu_desc">Hafta içi her gün seçtiğin saatte bugünün menüsünü gönderir.</string>
@@ -163,7 +169,7 @@
     <string name="settings_allergens">Alerjen tercihlerim</string>
     <string name="settings_allergens_desc">Seçtiğin alerjenleri içeren yemeklerde uyarı gösterilir.</string>
     <string name="settings_about">Hakkında</string>
-    <string name="settings_about_text">Yemekhane %1$s · Çevrimdışı çalışır; menü, tercihler ve sayaç bu cihazda saklanır.</string>
+    <string name="settings_about_text">Yemekhane %1$s · Çevrimdışı çalışır; menü, tercihler ve yoğunluk tahminleri bu cihazda saklanır.</string>
 
     <string name="channel_menu">Günün menüsü</string>
     <string name="channel_quiet">Sakin yemekhane</string>
@@ -179,4 +185,7 @@
     <string name="percent_format">%%%1$d</string>
     <string name="favorite_removed">%1$s favorilerden çıkarıldı</string>
     <string name="undo">Geri al</string>
+    <string name="tx_top_up">Bakiye Yükleme</string>
+    <string name="tx_meal">Öğlen Yemeği</string>
+    <string name="topup_coming_soon">Bakiye yükleme özelliği yakında aktif olacak.</string>
 </resources>

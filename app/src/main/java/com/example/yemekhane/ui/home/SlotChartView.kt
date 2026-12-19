@@ -10,7 +10,6 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.example.yemekhane.R
-import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.OccupancyLevel
 import com.example.yemekhane.data.ServiceHours
 import com.example.yemekhane.data.levelOf
@@ -81,7 +80,7 @@ internal class SlotChartView @JvmOverloads constructor(
             rect.set(x, barTop, x + barWidth, bottom)
             canvas.drawRoundRect(rect, corner, corner, barPaint)
             if (index == current) {
-                canvas.drawText(String.format(Campus.locale, "%%%d", percent), x + barWidth / 2, barTop - dp(4f), valuePaint)
+                canvas.drawText(context.getString(R.string.percent_format, percent), x + barWidth / 2, barTop - dp(4f), valuePaint)
             }
         }
 

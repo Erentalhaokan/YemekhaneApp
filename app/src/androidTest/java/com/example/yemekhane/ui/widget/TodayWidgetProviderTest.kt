@@ -15,6 +15,7 @@ import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.MenuDatabase
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.ServiceHours
+import com.example.yemekhane.inLanguage
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -28,7 +29,8 @@ import java.time.LocalDate
 @RunWith(AndroidJUnit4::class)
 class TodayWidgetProviderTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private val context = instrumentation.targetContext
+    // Emülatörün dili İngilizce olabilir; widget testleri Türkçe arayüzü sınar (İngilizce için ayrı test var).
+    private val context = instrumentation.targetContext.inLanguage("tr")
     private val monday = LocalDate.of(2026, 12, 7)
     private val noon = Instant.parse("2026-12-07T09:00:00Z") // İstanbul 12:00
 
@@ -154,6 +156,19 @@ class TodayWidgetProviderTest {
             assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.widget_stats).visibility)
             assertTrue(widget.contentDescription.contains("Pazartesi"))
         }
+    }
+
+    @Test
+    fun englishInterfaceTranslatesEveryWidgetText() {
+        val widget = render(context = instrumentation.targetContext.inLanguage("en"))
+
+        assertEquals("Monday", widget.text(R.id.widget_day))
+        assertEquals("7 December", widget.text(R.id.widget_date))
+        assertEquals("TODAY", widget.text(R.id.widget_badge))
+        assertEquals("Student", widget.text(R.id.widget_student_label))
+        assertEquals("21.00\u00A0₺", widget.text(R.id.widget_student_price))
+        assertEquals("Busy · 90%", widget.text(busy.text))
+        assertTrue(widget.contentDescription.contains("Busy · 90%, 12:00–12:20 estimated"))
     }
 
     @Test

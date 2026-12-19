@@ -20,7 +20,7 @@ Bu klasör, 5. hafta (H5) değerlendirmesinde istenen test, mağaza ve pazarlama
 | İmzalı AAB (R8) | ✅ 0.4-beta, versionCode 3 | README "İmzalı release" bölümü |
 | Gizlilik politikası | ✅ Yayında | https://erentalhaokan.github.io/YemekhaneApp/ (`docs/index.html`) |
 | Play'e yükleme | [doldur] Dahili / kapalı test durumu | Play Console ekran görüntüsü |
-| Emülatörde test | ✅ 13 senaryo çalıştırıldı: 11 geçti, 2 kısmen (S7, S13); 2 bulgu (B1, B2), ikisi de düzeltildi. Yoğunluk dilimleri için S1, S8, S9 19.12'de yeniden denendi | [test-senaryolari.md](test-senaryolari.md) |
+| Emülatörde test | ✅ 14 senaryo çalıştırıldı: 12 geçti, 2 kısmen (S7, S13); 2 bulgu (B1, B2), ikisi de düzeltildi. Yoğunluk dilimleri için S1, S8, S9 19.12'de yeniden denendi; S14 (dil seçimi) 19.12'de eklendi | [test-senaryolari.md](test-senaryolari.md) |
 | Ek istek: yoğunluk 11:00–14:00 arası 20 dakikalık dilimlere göre % | ✅ Bugün kartı, grafik, widget, bildirim ve personel düzenlemesi | [CHANGELOG](../CHANGELOG.md), [test-senaryolari.md](test-senaryolari.md) S1, S8, S9, S11 |
 | Gerçek cihazda test | ⏳ Senaryolar hazır, gerçek cihaz sütunu bekleniyor | [test-senaryolari.md](test-senaryolari.md) |
 | Mağaza metni | ✅ Hazır | [magaza-kaydi.md](magaza-kaydi.md) |
@@ -33,7 +33,7 @@ Bu klasör, 5. hafta (H5) değerlendirmesinde istenen test, mağaza ve pazarlama
 
 Belgelerde `[doldur]` ve `[teyit et]` ile işaretli alanlar, yalnızca gerçek veriyle doldurulabilecek yerlerdir:
 
-1. Uygulamayı en az bir gerçek Android telefona kurup 13 senaryoyu çalıştırmak; sonuçları ve cihaz bilgisini [test-senaryolari.md](test-senaryolari.md) dosyasına yazmak (özellikle S5–S7 ve S9–S10: bildirim izni, alarm, yeniden başlatma).
+1. Uygulamayı en az bir gerçek Android telefona kurup 14 senaryoyu çalıştırmak; sonuçları ve cihaz bilgisini [test-senaryolari.md](test-senaryolari.md) dosyasına yazmak (özellikle S5–S7 ve S9–S10: bildirim izni, alarm, yeniden başlatma).
 2. Kapalı testi Play Console'da başlatıp opt-in bağlantısını testçilere göndermek; anket yanıtlarını ve bulguları [testci-geri-bildirimi.md](testci-geri-bildirimi.md) dosyasına işlemek, düzeltmeleri commit'le bağlamak.
 3. [magaza-kaydi.md](magaza-kaydi.md) içindeki metinleri ve form cevaplarını Play Console'a girmek; 512×512 simge ve 1024×500 öne çıkan grafiği hazırlamak.
 4. [ai-gunlugu.md](ai-gunlugu.md) içindeki 03.12–17.12 satırlarını doldurmak.

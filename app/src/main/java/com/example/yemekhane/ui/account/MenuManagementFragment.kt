@@ -30,6 +30,7 @@ import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import com.example.yemekhane.data.uiLocale
 
 class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private var binding: FragmentMenuManagementBinding? = null
@@ -40,7 +41,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private var datePicker: DatePickerDialog? = null
     private var slotRows = emptyList<ItemSlotEstimateBinding>()
 
-    private val dateFormat = DateTimeFormatter.ofPattern("d MMMM uuuu", Campus.locale)
+    private val dateFormat get() = DateTimeFormatter.ofPattern("d MMMM uuuu", requireContext().uiLocale)
     private val pricePattern = Regex("""\d{1,6}([.,]\d{1,2})?""")
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -251,7 +252,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         val prefs = UserPreferences(context)
         if (!prefs.favoriteNotification || !prefs.isFavorite(newName)) return
         if (newName.equals(oldName, ignoreCase = true) || date.isBefore(Campus.today())) return
-        Notifier.postFavorite(context, newName, date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Campus.locale)))
+        Notifier.postFavorite(context, newName, date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", context.uiLocale)))
     }
 
     /** Her dilim için etiketli bir yüzde alanı; etiket ekran okuyucuya alanın adını söyler. */
@@ -269,7 +270,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
 
     private fun showSlots(percents: List<Int>) {
         slotRows.zip(percents).forEach { (row, percent) ->
-            row.slotInput.setText(String.format(Campus.locale, "%d", percent))
+            row.slotInput.setText(String.format(requireContext().uiLocale, "%d", percent))
             row.slotLayout.error = null
         }
     }

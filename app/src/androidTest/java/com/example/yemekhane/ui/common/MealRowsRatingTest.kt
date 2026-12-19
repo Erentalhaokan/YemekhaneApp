@@ -11,6 +11,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.yemekhane.R
 import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.UserPreferences
+import com.example.yemekhane.inLanguage
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -52,7 +53,7 @@ class MealRowsRatingTest {
     private fun ratingButton(): Button {
         lateinit var button: Button
         instrumentation.runOnMainSync {
-            val container = LinearLayout(ContextThemeWrapper(target, R.style.Theme_Yemekhane))
+            val container = LinearLayout(ContextThemeWrapper(target.inLanguage("tr"), R.style.Theme_Yemekhane))
             MealRows.fill(container, listOf(meal), prefs) { }
             button = container.findViewById(R.id.meal_rating)
         }

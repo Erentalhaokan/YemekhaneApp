@@ -21,6 +21,8 @@ import com.example.yemekhane.data.ServiceStatus
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.levelOf
 import com.example.yemekhane.data.serviceStatus
+import com.example.yemekhane.data.uiLocale
+import com.example.yemekhane.ui.common.Languages
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -71,18 +73,24 @@ class TodayWidgetProvider : AppWidgetProvider() {
     )
 
     internal suspend fun buildViews(
-        context: Context,
-        repository: MenuRepository = MenuRepository(context),
+        base: Context,
+        repository: MenuRepository = MenuRepository(base),
         today: LocalDate = Campus.today(),
         now: Instant = Instant.now(),
-        percents: List<Int> = UserPreferences(context).slotPercents
+        percents: List<Int> = UserPreferences(base).slotPercents
     ): RemoteViews {
+        // Widget başlatıcının dilinde çizilir; metinler burada uygulamanın seçili dilinde yazılır.
+        val context = Languages.localized(base)
         val views = RemoteViews(context.packageName, R.layout.widget_today)
-        val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, Campus.locale)
+        val dayName = today.dayOfWeek.getDisplayName(TextStyle.FULL, context.uiLocale)
 
         views.setOnClickPendingIntent(android.R.id.background, openToday(context))
         views.setTextViewText(R.id.widget_day, dayName)
-        views.setTextViewText(R.id.widget_date, today.format(DateTimeFormatter.ofPattern("d MMMM", Campus.locale)))
+        views.setTextViewText(R.id.widget_badge, context.getString(R.string.widget_badge))
+        views.setTextViewText(R.id.widget_calorie_label, context.getString(R.string.widget_calorie_label))
+        views.setTextViewText(R.id.widget_student_label, context.getString(R.string.widget_student_label))
+        views.setTextViewText(R.id.widget_staff_label, context.getString(R.string.widget_staff_label))
+        views.setTextViewText(R.id.widget_date, today.format(DateTimeFormatter.ofPattern("d MMMM", context.uiLocale)))
         // Büyük yazı tipinde (≥1.5×) ücretler ve yoğunluk da 4×2 alana sığsın diye başlık gizlenir
         // ve yemek listesi tek satıra iner; gün adı ekran okuyucu özetinde kalır.
         val largeFont = context.resources.configuration.fontScale >= 1.5f
@@ -119,7 +127,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
         views.setTextViewText(R.id.widget_staff_price, price(context, menu.totalStaffPrice))
 
         val totals = String.format(
-            Campus.locale, context.getString(R.string.widget_totals_summary),
+            context.uiLocale, context.getString(R.string.widget_totals_summary),
             menu.totalCalorie, menu.totalStudentPrice, menu.totalStaffPrice
         )
         return "$meals. $totals"
@@ -157,7 +165,7 @@ class TodayWidgetProvider : AppWidgetProvider() {
     }
 
     private fun price(context: Context, value: Double) =
-        String.format(Campus.locale, context.getString(R.string.widget_price_format), value)
+        String.format(context.uiLocale, context.getString(R.string.widget_price_format), value)
 
     private fun openToday(context: Context) = NavDeepLinkBuilder(context)
         .setComponentName(MainActivity::class.java)

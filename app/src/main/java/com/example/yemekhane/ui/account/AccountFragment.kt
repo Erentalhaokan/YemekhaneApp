@@ -12,10 +12,10 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.yemekhane.R
 import com.example.yemekhane.data.AccountRepository
+import com.example.yemekhane.data.uiLocale
 import com.example.yemekhane.data.DemoRole
 import com.example.yemekhane.data.DemoSession
 import com.example.yemekhane.databinding.FragmentAccountBinding
-import java.util.Locale
 
 class AccountFragment : Fragment() {
 
@@ -41,11 +41,7 @@ class AccountFragment : Fragment() {
 
         binding.topUpButton.setOnClickListener {
             // Beta sürümde gerçek ödeme altyapısı yok; bu sadece arayüzü göstermek içindir.
-            Toast.makeText(
-                requireContext(),
-                "Bakiye yükleme özelliği yakında aktif olacak.",
-                Toast.LENGTH_SHORT
-            ).show()
+            Toast.makeText(requireContext(), R.string.topup_coming_soon, Toast.LENGTH_SHORT).show()
         }
 
         val session = DemoSession(requireContext())
@@ -82,7 +78,7 @@ class AccountFragment : Fragment() {
 
     private fun refreshBalance() {
         binding.balanceAmount.text = String.format(
-            Locale("tr"), "%.2f\u00A0₺", AccountRepository.currentBalance
+            requireContext().uiLocale, getString(R.string.widget_price_format), AccountRepository.currentBalance
         )
     }
 

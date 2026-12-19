@@ -6,6 +6,7 @@
 - Bugün ekranında "Menüyü paylaş" düğmesi: günün yemekleri, kalorileri, toplam ücretler ve en sakin dilim WhatsApp, Telegram gibi uygulamalara düz metin olarak gönderilir (internet izni gerekmez).
 - "Ne zaman gideyim?" önerisi: favori yemeğin bugün menüdeyse yoğunluk kartında henüz bitmemiş dilimler arasından en sakini önerilir. Kartın "En sakin" satırı da servis sürerken artık geçmiş dilimleri saymaz.
 - Yemek puanlama: her yemek satırında "Puan ver" düğmesi ve 1–5 yıldızlık pencere (puan kaldırılabilir). Puanlar yalnızca cihazda, yemek adına göre büyük/küçük harf ayırmadan saklanır. Haftalık menüde "Bu hafta sevdiklerin" satırı, bu hafta menüde olan ve 4+ puan verilen en fazla 3 yemeği günleriyle gösterir.
+- İngilizce dil desteği ve uygulama içi dil seçimi: Ayarlar'ın başındaki "Dil" bölümünde Sistem / Türkçe / English. Seçim hemen uygulanır, yeniden açılışta korunur; widget ve bildirimler de seçilen dilde yazılır. Tarih, gün adı, ondalık ayırıcı ve yüzde biçimi dile göre değişir ("3,00 ₺" / "3.00 ₺", "%90" / "90%"). Yemek adları ve kategoriler menüde girildiği gibi Türkçe kalır. Android 13+ sistem ayarlarındaki uygulama dili seçimi de desteklenir.
 - GitHub Actions: her gönderimde birim testleri ve lint çalışır; README'de durum rozeti.
 
 ### Değişti

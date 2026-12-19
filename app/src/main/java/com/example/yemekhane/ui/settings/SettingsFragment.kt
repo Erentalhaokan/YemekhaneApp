@@ -11,10 +11,13 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.yemekhane.R
 import com.example.yemekhane.data.Allergen
+import com.example.yemekhane.data.AppLanguage
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.databinding.FragmentSettingsBinding
 import com.example.yemekhane.notify.MenuReminder
 import com.example.yemekhane.notify.Notifier
+import com.example.yemekhane.ui.common.Languages
+import com.example.yemekhane.ui.widget.TodayWidgetProvider
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -48,6 +51,8 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
 
         form.settingsBack.setOnClickListener { findNavController().popBackStack() }
 
+        bindLanguage(form)
+
         bindSwitch(form.switchMenu, prefs.menuNotification) {
             prefs.menuNotification = it
             MenuReminder.schedule(requireContext())
@@ -73,6 +78,24 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         buildAllergenChips(form)
         val version = requireContext().packageManager.getPackageInfo(requireContext().packageName, 0).versionName
         form.aboutText.text = getString(R.string.settings_about_text, version)
+    }
+
+    /** Seçim kaydedilir; etkinlik yeni dille yeniden oluşturulur, widget da hemen güncellenir. */
+    private fun bindLanguage(form: FragmentSettingsBinding) {
+        val buttons = mapOf(
+            AppLanguage.SYSTEM to R.id.language_system,
+            AppLanguage.TURKISH to R.id.language_tr,
+            AppLanguage.ENGLISH to R.id.language_en
+        )
+        form.languageGroup.check(buttons.getValue(Languages.current(requireContext())))
+        form.languageGroup.addOnButtonCheckedListener { _, id, checked ->
+            if (!checked) return@addOnButtonCheckedListener
+            val language = buttons.entries.first { it.value == id }.key
+            if (language == Languages.current(requireContext())) return@addOnButtonCheckedListener
+            val app = requireContext().applicationContext
+            Languages.apply(app, language)
+            TodayWidgetProvider.requestUpdate(app)
+        }
     }
 
     /** Anahtar açılırken gerekirse Android 13+ bildirim izni istenir; izin yoksa anahtar açılmaz. */

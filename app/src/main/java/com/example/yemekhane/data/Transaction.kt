@@ -1,10 +1,12 @@
 package com.example.yemekhane.data
 
-/**
- * Bakiye hareketi. amount pozitifse "bakiye yükleme", negatifse "harcama" anlamına gelir.
- */
+import java.time.LocalDate
+
+/** Bakiye hareketi: yükleme (pozitif tutar) ya da öğle yemeği (negatif). Metin ve tarih ekranda arayüz dilinde yazılır. */
 data class Transaction(
-    val date: String,
-    val description: String,
+    val date: LocalDate,
+    val kind: Kind,
     val amount: Double
-)
+) {
+    enum class Kind { TOP_UP, MEAL }
+}

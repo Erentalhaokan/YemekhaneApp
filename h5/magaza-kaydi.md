@@ -7,7 +7,7 @@ Play Console'a girilecek bütün metinler ve form cevapları bu belgede. Kod blo
 | Uygulama adı (mağaza) | Aşağıdaki "Başlık" bloğu |
 | Paket adı | `com.erentalhaokan.yemekhane` |
 | Sürüm | 0.4-beta (versionCode 3) |
-| Varsayılan dil | Türkçe (tr-TR) |
+| Varsayılan dil | Türkçe (tr-TR); uygulama arayüzü İngilizce de kullanılabilir |
 | Uygulama / oyun | Uygulama |
 | Ücretli / ücretsiz | Ücretsiz |
 | Kategori | Yeme ve İçme |
@@ -72,6 +72,10 @@ BİLDİRİMLER
 ANA EKRAN WIDGET'I
 • Uygulamayı açmadan bugünün menüsünü, toplam ücreti ve o anki dilimin tahmini doluluğunu gör
 • Açık ve koyu temaya uyum
+
+TÜRKÇE VE İNGİLİZCE
+• Arayüz dilini Ayarlar'dan seç: Sistem, Türkçe ya da English
+• Widget ve bildirimler de seçtiğin dilde; yemek adları menüdeki gibi Türkçe kalır
 
 GİZLİLİĞE SAYGILI
 • İnternet bağlantısı gerektirmez, internet izni istemez

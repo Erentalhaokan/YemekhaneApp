@@ -25,6 +25,7 @@ import com.example.yemekhane.ui.common.showMessage
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
+import com.example.yemekhane.data.uiLocale
 
 class WeeklyMenuFragment : Fragment() {
 
@@ -57,7 +58,7 @@ class WeeklyMenuFragment : Fragment() {
         val today = Campus.today()
         val monday = today.with(DayOfWeek.MONDAY)
         adapter.weekStart = monday
-        val range = DateTimeFormatter.ofPattern("d MMMM", Campus.locale)
+        val range = DateTimeFormatter.ofPattern("d MMMM", requireContext().uiLocale)
         binding.weeklyRange.text = "${monday.format(range)} – ${monday.plusDays(4).format(range)}"
 
         val owner = viewLifecycleOwner

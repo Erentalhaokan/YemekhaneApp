@@ -6,6 +6,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.yemekhane.data.MenuDatabase
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.ServiceHours
+import com.example.yemekhane.inLanguage
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -33,7 +34,7 @@ class MenuShareTest {
                 Toplam 740 kcal · Öğrenci 21,00 ₺ · Personel 39,00 ₺
                 En sakin saat: 13:40–14:00 (tahmini %20)
                 """.trimIndent().replace(" ₺", "\u00A0₺"),
-                MenuShare.text(context, monday, menu, ServiceHours.DEFAULT_PERCENTS)
+                MenuShare.text(context.inLanguage("tr"), monday, menu, ServiceHours.DEFAULT_PERCENTS)
             )
         } finally {
             database.close()

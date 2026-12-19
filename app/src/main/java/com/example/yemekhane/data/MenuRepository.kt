@@ -5,9 +5,14 @@ import androidx.room.withTransaction
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
+import java.util.Locale
 
-internal class MenuRepository(private val database: MenuDatabase) {
-    constructor(context: Context) : this(MenuDatabase.get(context))
+internal class MenuRepository(
+    private val database: MenuDatabase,
+    private val dayLocale: Locale = Campus.locale
+) {
+    /** Gün adları bağlamın arayüz dilinde gelir (Pazartesi / Monday). */
+    constructor(context: Context) : this(MenuDatabase.get(context), context.uiLocale)
 
     private val dao = database.menuDao()
 
@@ -40,7 +45,7 @@ internal class MenuRepository(private val database: MenuDatabase) {
         val meals = dao.getMeals(date.toString()).ifEmpty {
             dao.getMeals("weekday:${date.dayOfWeek.value}")
         }
-        return DayMenu(date.dayOfWeek.getDisplayName(TextStyle.FULL, Campus.locale), meals.map { it.toMeal() })
+        return DayMenu(date.dayOfWeek.getDisplayName(TextStyle.FULL, dayLocale), meals.map { it.toMeal() })
     }
 
     private suspend fun seedIfNeeded() {

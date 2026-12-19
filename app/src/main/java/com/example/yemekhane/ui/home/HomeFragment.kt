@@ -36,6 +36,7 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import com.example.yemekhane.data.uiLocale
 
 class HomeFragment : Fragment() {
 
@@ -82,7 +83,7 @@ class HomeFragment : Fragment() {
     }
 
     private suspend fun loadMenu(date: LocalDate) {
-        binding.homeDate.text = date.format(DateTimeFormatter.ofPattern("d MMMM uuuu", Campus.locale))
+        binding.homeDate.text = date.format(DateTimeFormatter.ofPattern("d MMMM uuuu", requireContext().uiLocale))
         try {
             renderMenu(date, repository.getDayMenu(date))
         } catch (_: SQLException) {
@@ -96,7 +97,7 @@ class HomeFragment : Fragment() {
         binding.totalsRow.isVisible = menu != null
         shownMenu = menu?.takeIf { it.meals.isNotEmpty() }?.let { date to it }
         binding.shareMenu.isVisible = shownMenu != null
-        binding.dayTitle.text = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Campus.locale)
+        binding.dayTitle.text = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, requireContext().uiLocale)
 
         if (menu == null) {
             binding.homeState.showMessage(
@@ -111,8 +112,8 @@ class HomeFragment : Fragment() {
 
         MealRows.fill(binding.mealsContainer, menu.meals, prefs) { renderOccupancy(Instant.now()) }
         binding.totalCalorie.text = getString(R.string.calorie_format, menu.totalCalorie)
-        binding.totalStudent.text = String.format(Campus.locale, getString(R.string.widget_price_format), menu.totalStudentPrice)
-        binding.totalStaff.text = String.format(Campus.locale, getString(R.string.widget_price_format), menu.totalStaffPrice)
+        binding.totalStudent.text = String.format(requireContext().uiLocale, getString(R.string.widget_price_format), menu.totalStudentPrice)
+        binding.totalStaff.text = String.format(requireContext().uiLocale, getString(R.string.widget_price_format), menu.totalStaffPrice)
         showAllergenWarning(menu, prefs.allergens)
     }
 

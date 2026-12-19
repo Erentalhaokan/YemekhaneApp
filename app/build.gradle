@@ -48,6 +48,13 @@ android {
         }
     }
 
+    // Dil uygulama içinden değişebildiği için Play tüm dilleri (tr, en) birlikte göndermeli.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     compileOptions {
         coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_1_8

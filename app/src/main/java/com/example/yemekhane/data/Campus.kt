@@ -1,5 +1,6 @@
 package com.example.yemekhane.data
 
+import android.content.Context
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
@@ -12,4 +13,14 @@ internal object Campus {
     fun today(): LocalDate = LocalDate.now(timeZone)
 
     fun servesOn(date: LocalDate): Boolean = date.dayOfWeek < DayOfWeek.SATURDAY
+
+    /**
+     * Tarih, sayı ve büyük harf biçimi için arayüz dili: İngilizce arayüzde İngilizce, diğer her durumda
+     * Türkçe (uygulamanın yalnızca bu iki dilde metni var). Saat dilimi her zaman İstanbul kalır.
+     */
+    fun uiLocaleFor(locale: Locale): Locale = if (locale.language == "en") Locale.ENGLISH else this.locale
 }
+
+/** Bu bağlamın arayüz diline göre biçim yerel ayarı; bkz. [Campus.uiLocaleFor]. */
+internal val Context.uiLocale: Locale
+    get() = Campus.uiLocaleFor(resources.configuration.locales[0])

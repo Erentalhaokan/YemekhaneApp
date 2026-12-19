@@ -71,6 +71,11 @@ internal class UserPreferences(context: Context) {
         get() = parseSlotPercents(prefs.getString(KEY_SLOT_PERCENTS, null))
         set(value) = prefs.edit().putString(KEY_SLOT_PERCENTS, formatSlotPercents(value)).apply()
 
+    /** Uygulama içinden seçilen dil etiketi ("tr", "en"); telefonun dili için null. */
+    var language: String?
+        get() = prefs.getString(KEY_LANGUAGE, null)
+        set(value) = prefs.edit().putString(KEY_LANGUAGE, value).apply()
+
     companion object {
         const val FILE = "user_prefs"
         const val KEY_FAVORITES = "favorites"
@@ -82,5 +87,6 @@ internal class UserPreferences(context: Context) {
         private const val KEY_MENU_MINUTES = "menu_minutes"
         private const val KEY_QUIET_THRESHOLD = "quiet_threshold"
         private const val KEY_SLOT_PERCENTS = "slot_percents"
+        private const val KEY_LANGUAGE = "app_language"
     }
 }

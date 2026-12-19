@@ -12,6 +12,7 @@ Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgi
 - **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.
 - **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (tahmini doluluğun eşiğin altına indiği dilimin başında), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için favori bildirimi verinin değiştirildiği cihazda (Menü Yönetimi), sakin bildirimi o cihazdaki tahminlerden üretilir.
 - **Widget "Bugünün Menüsü":** Menü, toplamlar ve o anki dilimin tahmini yoğunluğu; her dilim sınırında yenilenir; açık/koyu tema.
+- **Dil:** Türkçe ve İngilizce. Ayarlar → Dil'den Sistem / Türkçe / English seçilir; widget ve bildirimler de seçilen dilde. Yemek adları ve kategoriler girildiği gibi Türkçe kalır.
 - **Tema:** "Sofra" paleti (terrakota, zeytin, krem), Material 3, açık/koyu, uyarlanabilir simge.
 
 ## Çalıştırma ve test

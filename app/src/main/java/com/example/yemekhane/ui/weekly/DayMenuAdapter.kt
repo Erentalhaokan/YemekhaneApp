@@ -15,6 +15,7 @@ import com.example.yemekhane.databinding.ItemDayMenuBinding
 import com.example.yemekhane.ui.common.MealRows
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import com.example.yemekhane.data.uiLocale
 
 internal class DayMenuAdapter(
     private val prefs: UserPreferences,
@@ -37,14 +38,14 @@ internal class DayMenuAdapter(
         val isToday = date == Campus.today()
 
         binding.dayName.text = day.dayName
-        binding.dayDate.text = date.format(DateTimeFormatter.ofPattern("d MMMM", Campus.locale))
+        binding.dayDate.text = date.format(DateTimeFormatter.ofPattern("d MMMM", context.uiLocale))
         binding.dayTodayChip.isVisible = isToday
         binding.dayCard.strokeColor = ContextCompat.getColor(context, if (isToday) R.color.primary else R.color.outline)
         binding.dayCard.strokeWidth = (if (isToday) 2 else 1) * context.resources.displayMetrics.density.toInt()
 
         MealRows.fill(binding.dayMeals, day.meals, prefs, onMealChanged)
         binding.totalCalorie.text = String.format(
-            Campus.locale, context.getString(R.string.today_total_format).replace("\n", " · "),
+            context.uiLocale, context.getString(R.string.today_total_format).replace("\n", " · "),
             day.totalCalorie, day.totalStudentPrice, day.totalStaffPrice
         )
     }

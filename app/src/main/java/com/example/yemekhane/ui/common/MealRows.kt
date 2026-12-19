@@ -16,6 +16,7 @@ import com.example.yemekhane.databinding.ItemMealBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
+import com.example.yemekhane.data.uiLocale
 
 /** Bugün ve haftalık ekranların ortak yemek satırı: fiyat, kalori, puan, favori kalbi ve alerjen bilgisi. */
 internal object MealRows {
@@ -36,7 +37,7 @@ internal object MealRows {
         row.mealCategory.text = meal.category
         row.mealName.text = meal.name
         row.mealPrices.text = String.format(
-            Campus.locale, context.getString(R.string.meal_price_format), meal.studentPrice, meal.staffPrice
+            context.uiLocale, context.getString(R.string.meal_price_format), meal.studentPrice, meal.staffPrice
         )
         row.mealCalorie.text = context.getString(R.string.calorie_format, meal.calorie)
 

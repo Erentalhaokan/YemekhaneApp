@@ -14,6 +14,8 @@ import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.matchedAllergens
+import com.example.yemekhane.data.uiLocale
+import com.example.yemekhane.ui.common.Languages
 
 /** Üç bildirim türünün kanalları ve gönderimi. Her tür sabit kimlik kullanır, bu yüzden bildirimler birikmez. */
 internal object Notifier {
@@ -24,8 +26,10 @@ internal object Notifier {
     private const val ID_QUIET = 2
     private const val ID_FAVORITE = 3
 
-    fun ensureChannels(context: Context) {
+    /** Kanal adları seçili dilde; dil değişince bir sonraki çağrıda güncellenir. */
+    fun ensureChannels(base: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val context = Languages.localized(base)
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannels(
             listOf(
@@ -39,7 +43,8 @@ internal object Notifier {
     /** Android 13+ izni ve uygulamanın bildirim ayarı birlikte denetlenir. */
     fun canPost(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 
-    fun postMenu(context: Context, menu: DayMenu) {
+    fun postMenu(base: Context, menu: DayMenu) {
+        val context = Languages.localized(base)
         val prefs = UserPreferences(context)
         val conflicts = menu.meals.mapNotNull { meal ->
             val matched = meal.matchedAllergens(prefs.allergens)
@@ -48,7 +53,7 @@ internal object Notifier {
         }
         val summary = menu.meals.joinToString(" · ") { it.name }
         val totals = String.format(
-            Campus.locale, context.getString(R.string.today_total_format).replace("\n", " · "),
+            context.uiLocale, context.getString(R.string.today_total_format).replace("\n", " · "),
             menu.totalCalorie, menu.totalStudentPrice, menu.totalStaffPrice
         )
         val details = buildString {
@@ -60,17 +65,17 @@ internal object Notifier {
         post(context, CHANNEL_MENU, ID_MENU, R.id.homeFragment, context.getString(R.string.notify_menu_title), summary, details)
     }
 
-    fun postQuiet(context: Context, slotLabel: String, percent: Int) = post(
+    fun postQuiet(base: Context, slotLabel: String, percent: Int) = Languages.localized(base).let { context -> post(
         context, CHANNEL_QUIET, ID_QUIET, R.id.homeFragment,
         context.getString(R.string.notify_quiet_title),
         context.getString(R.string.notify_quiet_text, slotLabel, percent)
-    )
+    ) }
 
-    fun postFavorite(context: Context, mealName: String, dayLabel: String) = post(
+    fun postFavorite(base: Context, mealName: String, dayLabel: String) = Languages.localized(base).let { context -> post(
         context, CHANNEL_FAVORITE, ID_FAVORITE, R.id.favoritesFragment,
         context.getString(R.string.notify_favorite_title),
         context.getString(R.string.notify_favorite_text, mealName, dayLabel)
-    )
+    ) }
 
     @SuppressLint("MissingPermission") // canPost() izni zaten denetler
     private fun post(

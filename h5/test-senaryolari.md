@@ -1,6 +1,6 @@
 # Test senaryoları (emülatör + gerçek cihaz)
 
-Bu belge, uygulamanın elle tekrarlanabilir 13 test senaryosunu ve sonuçlarını tutar. Her senaryo hem emülatörde hem **en az bir gerçek Android cihazda** çalıştırılır. Sonuç hücrelerine `✅ Geçti`, `❌ Kaldı (bulgu no.)` veya `— Uygulanamaz (neden)` yazılır; bulgular en alttaki tabloya eklenir.
+Bu belge, uygulamanın elle tekrarlanabilir 14 test senaryosunu ve sonuçlarını tutar. Her senaryo hem emülatörde hem **en az bir gerçek Android cihazda** çalıştırılır. Sonuç hücrelerine `✅ Geçti`, `❌ Kaldı (bulgu no.)` veya `— Uygulanamaz (neden)` yazılır; bulgular en alttaki tabloya eklenir.
 
 ## Test cihazları
 
@@ -29,6 +29,7 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 | S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | ✅ Geçti (18.12, sayaç sürümü). Dilim görünümü cihaz testleriyle doğrulandı; elle yeniden denenmeli | [doldur] |
 | S12 | Karanlık tema (uygulama + widget) | Düşük | ✅ Geçti | [doldur] |
 | S13 | Büyük yazı tipi ve TalkBack | Düşük | ◐ Kısmen: büyük yazı geçti (B2), TalkBack sesli denenmedi | [doldur] |
+| S14 | Uygulama dili (Sistem / Türkçe / English) | Orta | ✅ Geçti (19.12; widget ve bildirimin İngilizcesi cihaz testiyle) | [doldur] |
 
 ## Emülatör gözlemleri (18.12.2026)
 
@@ -60,6 +61,7 @@ Hocanın isteğiyle yoğunluk, giriş/çıkış sayacı yerine 11:00–14:00 ara
 | S3 | Tavuk Sote satırında "Puan ver" → "Tavuk Sote nasıldı?" penceresi, 5 yıldız seçilip Kaydet → satırda "★ 5/5" (ekran okuyucu: "Tavuk Sote için puanın 5 üzerinden 5. Değiştirmek için dokun."); Haftalık Menü'de "Bu hafta sevdiklerin: Tavuk Sote ★5 (Pazartesi)" |
 | S8 | Yoğunluk tahminleri bölümünde 9 dilim varsayılan değerlerle (25, 40, 65, 90, 95, 80, 60, 40, 20) geldi. 13:40–14:00'e 150 yazılınca alanda "0–100" hatası ve "Her dilim için 0 ile 100 arasında bir sayı girin." çıktı, kayıt yapılmadı. 30 yazılınca "Tahminler bu cihazda kaydedildi."; Bugün kartında en sakin dilim "11:00–11:20 (%25)" oldu |
 | S9 | Eşik %40, saat 10:55: alarm 11:00'e 10 dakikalık pencereyle kuruldu. Saat 11:09:50'ye alınınca "Yemekhane sakinleşiyor · 11:00–11:20 arası tahmini doluluk %25. Yemek için uygun bir zaman." geldi; sonraki alarm 13:40'a kuruldu |
+| S14 | Cihaz dili İngilizce. "Sistem" seçiliyken uygulama İngilizce açıldı ("Saturday", "19 DECEMBER 2026", "CAFETERIA OCCUPANCY", "Quietest: 13:40–14:00 (20%)"). Ayarlar → Dil → Türkçe: ekran hemen Türkçeye döndü ("DİL", "BİLDİRİMLER", "Eşik: %40"). English seçilip uygulama yeniden kurulunca seçim korundu. Pazartesi 12:05'te Bugün ve Haftalık'ta "Monday", "21 December", "Student 3.00 ₺ · Staff 6.00 ₺", "Today" rozeti, "Total · 740 kcal · Student: 21.00 ₺ / Staff: 39.00 ₺"; yemek adları ve kategoriler Türkçe ("Mercimek Çorbası", "ÇORBA"). Hesabım'da "Balance Top-up", "Lunch", "14 Nov 2026", "187.50 ₺". İlk denemede "Telefonun dili" düğmesi dar ekranda "Telefon…" diye kesildi; etiket "Sistem" yapıldı |
 
 ## Senaryo ayrıntıları
 
@@ -120,6 +122,10 @@ Hocanın isteğiyle yoğunluk, giriş/çıkış sayacı yerine 11:00–14:00 ara
 - **Adımlar:** **Ayarlar → Ekran → Yazı tipi boyutu**'nu en büyüğe al; uygulamayı ve widget'ı kontrol et. Sonra TalkBack'i açıp Bugün ekranında gezin.
 - **Beklenen:** Metinler kesilmez veya üst üste binmez; widget'ta başlık gizlenir, yemekler tek satıra iner. TalkBack kalp düğmesini "Favorilere ekle: …" olarak, widget'ı menü ve yoğunluk özetiyle okur.
 
+### S14 · Uygulama dili
+- **Adımlar:** Ayarlar → Dil'de sırayla English, Türkçe ve Sistem'i seç; her seçimden sonra Bugün, Haftalık Menü, Hesabım ve widget'a bak. Uygulamayı kapatıp yeniden aç. İngilizce seçiliyken bir bildirim (ör. günün menüsü) gelsin.
+- **Beklenen:** Seçim hemen uygulanır ve yeniden açılışta korunur. İngilizcede tarih ve gün adları İngilizce, ondalık ayırıcı nokta, yüzde "90%" biçiminde; Türkçede "3,00 ₺", "%90" ve "BİLDİRİMLER" gibi Türkçe büyük harf. Widget ve bildirim metinleri seçilen dilde. Yemek adları ve kategoriler iki dilde de Türkçe kalır. Sistem seçiliyken telefonun dili kullanılır (Türkçe ya da İngilizce değilse Türkçe).
+
 ## Bulgular
 
 | No | Senaryo | Cihaz | Bulgu | Öncelik | Düzeltme (commit) |
@@ -133,8 +139,8 @@ Elle yapılan senaryoların bir kısmı otomatik testlerle de güvence altındad
 
 | Komut | Sayı | Kapsam |
 |---|---|---|
-| `gradlew.bat testDebugUnitTest` | 22 birim testi (GitHub Actions her gönderimde de çalıştırır) | 9 dilim ve etiketleri, İstanbul saatine göre dilim sınırları, hafta sonu, düzey eşikleri, en sakin ve kalan en sakin dilim (S1, S11); bozuk ya da eksik tahminlerin varsayılana dönmesi (S8); widget'ın dilim sınırlarında ve gece yarısı yenilenmesi; "sakinleşiyor" bildiriminin yalnızca doluluğun eşiğin altına indiği dilimin başında gelmesi (S9); bildirim saati ve hafta sonu atlama (S6); alerjen eşleştirme (S4); favori günleri, puanların saklanması ve "bu hafta sevdiklerin" seçimi (S3) |
-| `gradlew.bat connectedDebugAndroidTest` | 19 cihaz testi | Başlıkların her cihaz dilinde Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2), paylaşım metni (S1), yemek satırındaki puan düğmesi (S3), Room verisi ile 1→2 ve 2→3 geçişleri (sayaç tablosunun kaldırılması), alerjenlerin kaydedilmesi (S8), tercihlerin ve tahminlerin kalıcılığı (S3, S4, S8); widget'ın o anki dilimi ve düzeyini göstermesi, hizmet saati dışı ve hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
+| `gradlew.bat testDebugUnitTest` | 24 birim testi (GitHub Actions her gönderimde de çalıştırır) | 9 dilim ve etiketleri, İstanbul saatine göre dilim sınırları, hafta sonu, düzey eşikleri, en sakin ve kalan en sakin dilim (S1, S11); bozuk ya da eksik tahminlerin varsayılana dönmesi (S8); widget'ın dilim sınırlarında ve gece yarısı yenilenmesi; "sakinleşiyor" bildiriminin yalnızca doluluğun eşiğin altına indiği dilimin başında gelmesi (S9); bildirim saati ve hafta sonu atlama (S6); alerjen eşleştirme (S4); favori günleri, puanların saklanması ve "bu hafta sevdiklerin" seçimi (S3); dil seçiminin okunması ve tarih/sayı biçiminin arayüz diline göre seçilmesi (S14) |
+| `gradlew.bat connectedDebugAndroidTest` | 23 cihaz testi | Türkçe arayüzde başlıkların cihaz dilinden bağımsız Türkçe büyük harfle gösterilmesi ve fiyatlarda bölünmeyen boşluk (B1, B2); İngilizce arayüzde İngilizce metin ve büyük harf, ondalık nokta ve "90%" biçimi, Ayarlar'da dil seçeneklerinin kendi dilinde görünmesi ve widget'ın bütün metinlerinin İngilizce olması (S14); paylaşım metni (S1), yemek satırındaki puan düğmesi (S3), Room verisi ile 1→2 ve 2→3 geçişleri (sayaç tablosunun kaldırılması), alerjenlerin kaydedilmesi (S8), tercihlerin ve tahminlerin kalıcılığı (S3, S4, S8); widget'ın o anki dilimi ve düzeyini göstermesi, hizmet saati dışı ve hafta sonu hâli, karanlık teması, büyük yazıda sığması ve dokununca uygulamayı açması (S11, S12 ve S13'ün widget kısmı). Uygulama ekranlarının karanlık teması ve TalkBack otomatik testle kapsanmaz; S12–S13'te elle kontrol edilir. |
 | `gradlew.bat lintDebug` | — | 0 hata (GitHub Actions her gönderimde de çalıştırır) |
 
 Bildirim izni, AlarmManager zamanlaması ve üretici pil tasarrufu gibi davranışlar emülatörde gerçeği tam yansıtmaz; bu yüzden S5–S7 ve S9–S10 gerçek cihazda mutlaka çalıştırılmalıdır.
