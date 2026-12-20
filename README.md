@@ -4,6 +4,12 @@
 
 Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, 11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini yoğunluğunu çevrimdışı gösterir. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
 
+## Problem
+
+Muş Alparslan Üniversitesi'nde öğrenciler ve personel, yemekhaneye gitmeden o günün menüsünü, kalorisini ve ücretini kolayca öğrenemiyor. Öğle arası kısa olduğu için en kalabalık 20 dakikaya denk gelen kişi sırada vakit kaybediyor. Alerjisi olanlar yemeğin neyi içerdiğini önceden bilemiyor.
+
+**Hedef kullanıcı:** öğle yemeğini kampüs yemekhanesinde yiyen öğrenciler (birincil), akademik ve idari personel, alerjisi ya da diyeti olanlar; menüyü ve yoğunluk tahminini giren yemekhane yetkilisi. Personalar: [h1/](h1/README.md#4-üç-persona).
+
 ## Kişisel kısıt: ana ekran widget'ı
 
 Hocanın atadığı kısıt: kullanıcı uygulamayı açmadan, ana ekrana eklediği bir widget'ta bugünün yemeğini, kalorisini, öğrenci/personel ücretini ve anlık yoğunluğu tek bakışta görecek. Widget veriyi doğrudan Room veritabanından okuyacak, dokununca uygulamanın Bugün ekranı açılacak, menü ya da yoğunluk değişince widget güncellenecek.
@@ -79,10 +85,17 @@ gradlew.bat assembleRelease bundleRelease
 
 **Paket adı:** Play'deki paket adı (`applicationId`) `com.erentalhaokan.yemekhane`'dir; yayımlandıktan sonra değiştirilemez. Kaynak kodun Kotlin paketi ve `namespace` hâlâ `com.example.yemekhane`'dir; bu yalnızca iç addır, Play'deki kimliği etkilemez.
 
-## Final (6. hafta) teslim paketi
+## Haftalık raporlar ve teslim belgeleri
 
-Kontrol listesi, kapanış raporu taslağı, savunma hazırlığı ve kanıtlar: [h6/](h6/).
+Her hafta kılavuzdaki rapor şablonuyla bir klasördedir. Depodan doğrulanabilen bilgiler doludur; `[doldur]` alanları geliştiricinin kişisel değerlendirmesi ve yalnızca onun elindeki kanıtlardır.
 
-## H5 teslim belgeleri
+| Hafta | Konu | Belge |
+|---|---|---|
+| 1 | Problem, kullanıcı, persona, fikir, kişisel kısıt | [h1/](h1/README.md) |
+| 2 | Ekran akışı, wireframe, rakip incelemesi, mimari, veri modeli | [h2/](h2/README.md) |
+| 3 | Çekirdek özellik 1, kısıt kanıtı, imzalama notu | [h3/](h3/README.md) |
+| 4 | Çekirdek özellik 2, AI kodunu sorgulama, hata yönetimi ve offline | [h4/](h4/README.md) |
+| 5 | Test planı, hata listesi, mağaza sayfası, gizlilik, ASO, tanıtım, testçi | [h5/rapor-5.md](h5/rapor-5.md), [h5/](h5/) |
+| 6 | Kod donması, final paketi, savunma, Rapor 6 | [h6/](h6/) |
 
-Test senaryoları (gerçek cihaz dahil), Play mağaza kaydı, ASO, tanıtım planı, testçi geri bildirimi ve AI kullanım günlüğü [h5/](h5/) klasöründedir. Mağaza ekran görüntüleri: [ekran-goruntuleri/](ekran-goruntuleri/).
+AI kullanım günlüğü ve "AI hataları": [h5/ai-gunlugu.md](h5/ai-gunlugu.md). Mağaza ekran görüntüleri: [ekran-goruntuleri/](ekran-goruntuleri/); simge ve öne çıkan grafik: [magaza-gorselleri/](magaza-gorselleri/).

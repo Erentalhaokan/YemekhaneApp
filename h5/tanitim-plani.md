@@ -11,6 +11,8 @@
 
 > **Önemli sınır:** Uygulama ağa bağlanmaz. Menü bu sürümde örnek veridir, yoğunluk ise 20 dakikalık dilimlerin tahminidir; ikisi de her telefonda ayrı tutulur. Tanıtım mesajları bu yüzden gerçek zamanlı doluluk ya da "güncel menü" vaat etmez; bu vaatler sunucu tarafı eklendikten sonraki sürüme bırakılır.
 
+**Personalar:** Takvim, 1. haftanın üç personasına göre kuruldu: Zeynep (öğrenci, kısa öğle arası, bütçe), Mehmet Bey (idari personel, menüyü grupla paylaşır), Elif (çölyak, alerjen uyarısı). Ayrıntı: [H1 · personalar](../h1/README.md#4-üç-persona).
+
 ## Ana mesaj
 
 > **"Bugün yemekhanede ne var? Telefonuna bak."**
@@ -40,6 +42,31 @@ Toplam bütçe: yalnızca afiş baskısı (öneri: en fazla 10 adet A4).
 | 4. Sürdürme | Her hafta | Pazartesi haftalık menü paylaşımı, yorumlara yanıt, ASO gözden geçirme | Aşağıdaki hedefler |
 
 Tarihler: kapalı testin başladığı gün [doldur]; sonraki aşamalar buna göre kayar.
+
+## 4 haftalık içerik takvimi
+
+Kılavuzun istediği biçim: her hafta bir persona, kanal, içerik ve ölçüm kriteri. Hafta 1, mağaza sayfasının (iç ya da kapalı test bağlantısının) paylaşılabildiği ilk haftadır [doldur: başlangıç tarihi].
+
+| Hafta | Persona | Kanal | İçerik | Ölçüm kriteri |
+|---|---|---|---|---|
+| 1 | Zeynep (öğrenci) | Bölüm ve sınıf WhatsApp/Telegram grupları, yemekhane girişindeki QR afiş | 15 saniyelik ekran kaydı: ana ekrandaki widget'a bakıp menüyü görmek, dokunup uygulamayı açmak. "Bugün yemekhanede ne var? Telefonuna bak." | Test bağlantısına katılan kişi sayısı (Play Console → Test kullanıcıları), afiş QR'ının okunma sayısı [doldur] |
+| 2 | Elif (alerjisi olan) | Sağlıklı yaşam topluluğu, Instagram hikâyesi | "Alerjenini seç, uyarı al": Ayarlar'da gluten seçilince yemek satırındaki uyarı; alerjen bilgisinin tıbbi garanti olmadığı notu | Testçi anketinde alerjen sorusuna (A5) verilen yanıtlar; 3+ testçi geri bildirimi |
+| 3 | Mehmet Bey (personel) | Bölüm/idari birim e-posta duyurusu, personel grupları | Haftalık menünün ekran görüntüsü, personel ücreti, uygulamadaki **Paylaş** düğmesiyle günün menüsünü gruba göndermek | Yükleme sayısı (Play Console → İstatistikler), personel testçi sayısı |
+| 4 | Üçü birden | Bilgisayar/yazılım topluluğu sunumu, ders içi demo, Instagram gönderisi | "En sakin 20 dakikayı gör (tahmini)": yoğunluk kartı ve grafik; ilk testçi yorumlarına yanıt; ilk hafta sonuçlarının paylaşımı | Mağaza ziyaretçisi → yükleme oranı, ortalama puan, 7 gün sonra hâlâ yüklü kullanıcı oranı ([hedefler](#hedefler-ve-ölçütler-öneri)) |
+
+Her hafta sonu ölçümler aşağıdaki "Gerçekleşen" sütununa yazılır; bir kanal hedefin yarısının altında kalırsa sonraki hafta o kanalın içeriği değiştirilir.
+
+## Gelir modeli
+
+**Seçim: ücretsiz ve reklamsız.**
+
+| Seçenek | Neden seçilmedi / seçildi |
+|---|---|
+| **Ücretsiz (seçilen)** | Hedef kitle öğrenci ve bütçesi sınırlı; kampüs uygulamasında ücret kullanıcıyı ilk anda kaybettirir. Uygulama sunucusuz olduğu için işletme maliyeti yok (yalnızca Play geliştirici hesabı) |
+| Reklam | Reklam SDK'sı INTERNET izni ve reklam kimliği ister; "internetsiz, veri toplamaz" vaadi ve Veri güvenliği formu bozulur. Küçük ekranlı widget'ta yer yok |
+| Abonelik | Uygulamanın sunduğu değer (menü, ücret, tahmini yoğunluk) aylık ödeme gerektirecek kadar büyük değil; öğrenci bunu ücretsiz kanallardan (pano, grup) öğrenebilir |
+
+Gelecek için olası gelir: üniversite ya da yemekhane işletmesiyle kurumsal iş birliği (menünün resmî olarak uygulamadan yayınlanması, sunucu masrafının kurumca karşılanması). Bu sürümde vaat edilmez.
 
 ## İçerik fikirleri
 

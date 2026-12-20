@@ -20,11 +20,11 @@ Sürüm **1.0 (versionCode 4)** ile kod dondu. 6. haftanın ilk gününden (21.1
 | Git deposu (commit geçmişiyle) | ✅ | https://github.com/Erentalhaokan/YemekhaneApp · her gönderimde GitHub Actions birim testleri ve lint'i çalıştırır |
 | README: kurulum, özellikler, kişisel kısıtın açıklaması | ✅ | [README](../README.md): "Kişisel kısıt: ana ekran widget'ı", "Kurulum", "Özellikler" |
 | Mimari diyagram (son hâli) | ✅ | [mimari.md](mimari.md) |
-| AI günlüğü ve "AI hataları" bölümü (en az 3 hata) | ✅ 23 satır, 5 hata · ⏳ 03.12–17.12 satırları geliştirici tarafından doldurulacak | [../h5/ai-gunlugu.md](../h5/ai-gunlugu.md) |
+| AI günlüğü ve "AI hataları" bölümü (en az 3 hata) | ✅ 25 satır, kılavuzdaki gibi Hafta sütunlu tek tablo; 5 hata · ⏳ 1–4. hafta satırları geliştirici tarafından doldurulacak ([haftalara göre sayım](../h5/ai-gunlugu.md#haftalara-göre-satır-sayısı)) | [../h5/ai-gunlugu.md](../h5/ai-gunlugu.md) |
 | İmzalı APK (demo) ve AAB (mağaza) | ⏳ Geliştirici üretecek (imza anahtarı bu bilgisayarda yok) | Aşağıdaki "Geliştiricinin yapacakları" 1 |
 | Play Console iç test (ve varsa kapalı test) ekran görüntüleri | ⏳ [doldur] | Play Console |
-| Mağaza sayfası ve pazarlama paketi | ✅ Metinler ve 1.0 sürüm notu hazır · ⏳ Play Console'a girilecek | [../h5/magaza-kaydi.md](../h5/magaza-kaydi.md), [../h5/aso.md](../h5/aso.md), [../h5/tanitim-plani.md](../h5/tanitim-plani.md), gizlilik politikası https://erentalhaokan.github.io/YemekhaneApp/ |
-| 6 haftalık raporların tamamı | ⏳ Geliştiricide; depoda değil | Rapor 6 taslağı: [rapor-6.md](rapor-6.md) |
+| Mağaza sayfası ve pazarlama paketi | ✅ Metinler, 1.0 sürüm notu, 512×512 simge, 1024×500 öne çıkan grafik, 1.0 ile yeniden çekilen 8 ekran görüntüsü, 4 haftalık içerik takvimi ve gelir modeli · ⏳ Play Console'a girilecek | [../h5/magaza-kaydi.md](../h5/magaza-kaydi.md), [../h5/aso.md](../h5/aso.md), [../h5/tanitim-plani.md](../h5/tanitim-plani.md), gizlilik politikası https://erentalhaokan.github.io/YemekhaneApp/ |
+| 6 haftalık raporların tamamı | ✅ Kılavuz şablonuyla 6 rapor belgesi; depodan doğrulanan kanıtlar bağlı · ⏳ kişisel alanlar ve geçmiş haftaların asıl içerikleri `[doldur]` | [Rapor 1](../h1/README.md), [Rapor 2](../h2/README.md), [Rapor 3](../h3/README.md), [Rapor 4](../h4/README.md), [Rapor 5](../h5/rapor-5.md), [Rapor 6](rapor-6.md) |
 
 ## Prova (6. hafta, madde 4)
 
@@ -47,4 +47,5 @@ Bunlar yalnızca senin yapabileceğin işler; belgelerde `[doldur]` ve `[teyit e
 4. **AI günlüğü.** 03.12–17.12 satırlarını kendi hatırladığınla doldur; başka AI aracı kullandıysan "Kullanılan araçlar" tablosuna ekle.
 5. **Rapor 6.** [rapor-6.md](rapor-6.md)'yi kendi cümlelerinle tamamla. Kişisel değerlendirme bölümleri bilerek boş bırakıldı.
 6. **Personel ücreti.** 80 ₺ tahmindir; gerçek tutarı öğrenirsen Menü Yönetimi'nden ve `MealPrices.DEFAULT`'tan düzelt.
-7. **Final oturumundan sonraki 24 saat içinde** Change Request sonuç notunu yaz ([savunma-hazirligi.md](savunma-hazirligi.md) sonundaki şablon).
+7. **Rapor 1–5'in `[doldur]` alanları.** O haftalarda teslim ettiğin raporlardaki içerik: kâğıt tasarımı fotoğrafı, persona düzeltmeleri, fikir tablosu, 2. haftanın wireframe'leri, Play Console ekran görüntüleri, o haftaların AI satırları. Rakip uygulamaların mağaza sayfalarını Play'de açıp [H2](../h2/README.md#4-rakip-incelemesi-2-uygulama) tablosunu teyit et.
+8. **Final oturumundan sonraki 24 saat içinde** Change Request sonuç notunu yaz ([savunma-hazirligi.md](savunma-hazirligi.md) sonundaki şablon).

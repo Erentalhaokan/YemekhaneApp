@@ -105,21 +105,22 @@ Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 
 | Öğe | Play şartı | Durum |
 |---|---|---|
-| Uygulama simgesi | 512×512 PNG, en fazla 1 MB | [doldur] (uyarlanabilir simgeden dışa aktarılır) |
-| Öne çıkan grafik | 1024×500 PNG/JPG | [doldur] |
-| Telefon ekran görüntüleri | 2–8 adet, 16:9 veya 9:16, kenarları 320–3840 px | ✅ 5 adet, 1080×1920 (9:16), `ekran-goruntuleri/` |
+| Uygulama simgesi | 512×512 PNG, en fazla 1 MB | ✅ [`magaza-gorselleri/ikon-512.png`](../magaza-gorselleri/ikon-512.png): uygulamanın uyarlanabilir simgesinin vektör çiziminden (`ic_launcher_foreground.xml`, terrakota #B8431F, krem #FFF4E8) üretildi; köşeleri Play yuvarlar |
+| Öne çıkan grafik | 1024×500 PNG/JPG | ✅ [`magaza-gorselleri/one-cikan-1024x500.png`](../magaza-gorselleri/one-cikan-1024x500.png): simge, "Bugün yemekhanede ne var?" sloganı, "İnternetsiz çalışır". Uygulamada olmayan bir özellik yazmaz; yoğunluk "tahmini" olarak geçer |
+| Telefon ekran görüntüleri | 2–8 adet, 16:9 veya 9:16, kenarları 320–3840 px | ✅ 8 adet, 1080×1920 (9:16), `ekran-goruntuleri/`, sürüm 1.0 (21.12.2026) |
 
-Ekran görüntüleri ve sırası:
+Ekran görüntüleri ve sırası (hepsi Türkçe arayüz, emülatör saati Pazartesi 21.12.2026 12:10, örnek veri):
 
-1. `1-bugun.png`: Bugünün menüsü, kalori ve ücretler
-2. `2-haftalik-menu.png`: Haftalık menü
-3. `3-favoriler.png`: Favoriler
-4. `4-ayarlar.png`: Bildirim ayarları
-5. `5-ayarlar-alerjen.png`: Alerjen tercihleri
+1. [`1-bugun.png`](../ekran-goruntuleri/1-bugun.png): Bugünün menüsü, kalori, favori kalbi ve puan (★ 5/5)
+2. [`2-yogunluk.png`](../ekran-goruntuleri/2-yogunluk.png): Toplam kalori ve tek menü ücreti (40 / 80 ₺), tahmini yoğunluk kartı, 20 dakikalık dilim grafiği, favoriye göre en sakin dilim önerisi
+3. [`3-haftalik-menu.png`](../ekran-goruntuleri/3-haftalik-menu.png): Haftalık menü, "Bu hafta sevdiklerin"
+4. [`4-favoriler.png`](../ekran-goruntuleri/4-favoriler.png): Favoriler
+5. [`5-hesabim-ogrenci.png`](../ekran-goruntuleri/5-hesabim-ogrenci.png): Öğrenci girişiyle bakiye ve son işlemler (deneme verisi)
+6. [`6-ayarlar.png`](../ekran-goruntuleri/6-ayarlar.png): Dil ve bildirim ayarları
+7. [`7-ayarlar-alerjen.png`](../ekran-goruntuleri/7-ayarlar-alerjen.png): Alerjen tercihleri (Gluten, Süt seçili)
+8. [`8-widget.png`](../ekran-goruntuleri/8-widget.png): Ana ekran widget'ı, hizmet saatinde
 
-Önerilen ek görüntü: ana ekran widget'ı (yoğunluk çubuğu görünür hâlde) ve koyu tema.
-
-Not: 3, 4 ve 5 numaralı görüntüler ilk çekimde Türkçe olmayan cihaz dili yüzünden "2 FAVORI", "BILDIRIMLER", "ALERJEN TERCIHLERIM" gibi yanlış büyük harf içeriyordu (bkz. [test-senaryolari.md](test-senaryolari.md) bulgu B1). 18.12.2026'da uygulama dili Türkçe yapılarak yeniden çekildi; artık "2 FAVORİ", "BİLDİRİMLER", "ALERJEN TERCİHLERİM" görünüyor.
+Not: 18.12.2026'da çekilen ilk 5 görüntü 1.0'dan önceki sürümü gösteriyordu: yemek başına fiyat (3,00 ₺, 12,00 ₺), "11:30–14:00" duyurusu, yoğunluk dilimleri, puanlama ve tek menü ücreti yoktu. Play'de yanıltıcı olacağı için 21.12.2026'da 1.0 ile yeniden çekildi. Play 2:1'den uzun görüntüleri kabul etmediğinden emülatör ekranı çekim sırasında 1080×1920'ye alındı; durum çubuğu Android'in demo kipiyle sabitlendi.
 
 ## Uygulama içeriği formları
 

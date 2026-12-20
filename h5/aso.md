@@ -43,7 +43,7 @@ Belirli bir uygulama adı yerine Play'de "yemekhane" aramasında çıkan uygulam
 | Yemek listesi paylaşan sayfalar / PDF'ler | Haftalık liste resim veya PDF olarak | Kalori, ücret toplamı, alerjen uyarısı ve favoriler |
 | Kalori takip uygulamaları | Genel besin veritabanı | Kampüse özel menü, doluluk bilgisi |
 
-[doldur] Play Store'da "yemekhane" ve "yemek listesi" aramalarını yapıp ilk 5 sonucu (ad, puan, yükleme sayısı) bu tabloya ekle.
+Adı belli iki rakip (Yemekhanemiz Ankara Üni., ÇÜ Yemekhane) ve farkımızın tek cümlesi: [H2 · Rakip incelemesi](../h2/README.md#4-rakip-incelemesi-2-uygulama). [doldur] Play Store'da "yemekhane" ve "yemek listesi" aramalarını yapıp ilk 5 sonucun puanını ve yükleme sayısını ekle.
 
 ## Ölçüm ve gözden geçirme
 

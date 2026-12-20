@@ -1,6 +1,6 @@
 # Test senaryoları (emülatör + gerçek cihaz)
 
-Bu belge, uygulamanın elle tekrarlanabilir 14 test senaryosunu ve sonuçlarını tutar. Her senaryo hem emülatörde hem **en az bir gerçek Android cihazda** çalıştırılır. Sonuç hücrelerine `✅ Geçti`, `❌ Kaldı (bulgu no.)` veya `— Uygulanamaz (neden)` yazılır; bulgular en alttaki tabloya eklenir.
+Bu belge, uygulamanın elle tekrarlanabilir 15 test senaryosunu ve sonuçlarını tutar. Her senaryo hem emülatörde hem **en az bir gerçek Android cihazda** çalıştırılır. Sonuç hücrelerine `✅ Geçti`, `❌ Kaldı (bulgu no.)` veya `— Uygulanamaz (neden)` yazılır; bulgular en alttaki tabloya eklenir.
 
 ## Test cihazları
 
@@ -26,10 +26,11 @@ Gerçek cihaza kurulum: telefonda **Geliştirici seçenekleri → USB hata ayık
 | S8 | Yetkili girişi ile menü, alerjen ve yoğunluk tahmini düzenleme | Yüksek | ✅ Geçti | [doldur] |
 | S9 | Tahmini doluluğu eşiğin altına inen dilimin başında "sakinleşiyor" bildirimi | Orta | ✅ Geçti (19.12, saat ileri alınarak) | [doldur] |
 | S10 | Favori yemek menüye eklenince bildirim | Orta | ✅ Geçti | [doldur] |
-| S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | ✅ Geçti (18.12, sayaç sürümü). Dilim görünümü cihaz testleriyle doğrulandı; elle yeniden denenmeli | [doldur] |
+| S11 | Ana ekran widget'ı ve dokununca uygulamanın açılması | Orta | ✅ Geçti (18.12, sayaç sürümü; 21.12 dilim sürümü elle: Pazartesi 12:10'da "Yoğun · %90 · 12:00–12:20", [8-widget.png](../ekran-goruntuleri/8-widget.png)) | [doldur] |
 | S12 | Karanlık tema (uygulama + widget) | Düşük | ✅ Geçti | [doldur] |
 | S13 | Büyük yazı tipi ve TalkBack | Düşük | ◐ Kısmen: büyük yazı geçti (B2), TalkBack sesli denenmedi | [doldur] |
 | S14 | Uygulama dili (Sistem / Türkçe / English) | Orta | ✅ Geçti (19.12; widget ve bildirimin İngilizcesi cihaz testiyle) | [doldur] |
+| S15 | Ekran döndürme: Menü Yönetimi'nde kaydedilmemiş değişiklik korunur | Orta | ✅ Geçti (21.12, [kanıt](../h4/kanit/dondurme-menu-yonetimi.png)) | [doldur] |
 
 ## Emülatör gözlemleri (18.12.2026)
 
@@ -132,12 +133,35 @@ Hocanın isteğiyle yoğunluk, giriş/çıkış sayacı yerine 11:00–14:00 ara
 - **Adımlar:** Ayarlar → Dil'de sırayla English, Türkçe ve Sistem'i seç; her seçimden sonra Bugün, Haftalık Menü, Hesabım ve widget'a bak. Uygulamayı kapatıp yeniden aç. İngilizce seçiliyken bir bildirim (ör. günün menüsü) gelsin.
 - **Beklenen:** Seçim hemen uygulanır ve yeniden açılışta korunur. İngilizcede tarih ve gün adları İngilizce, ondalık ayırıcı nokta, yüzde "90%" biçiminde; Türkçede "3,00 ₺", "%90" ve "BİLDİRİMLER" gibi Türkçe büyük harf. Widget ve bildirim metinleri seçilen dilde. Yemek adları ve kategoriler iki dilde de Türkçe kalır. Sistem seçiliyken telefonun dili kullanılır (Türkçe ya da İngilizce değilse Türkçe).
 
+### S15 · Ekran döndürme
+- **Adımlar:** Yetkili girişiyle Menü Yönetimi'ni aç, bir yemeğin kalorisini **kaydetmeden** değiştir (ör. 120 → 135). Ekranı yataya, sonra yeniden dikeye döndür. Ardından Geri ile kaydetmeden çık ve Bugün ekranına bak. Bugün, Haftalık ve Favoriler'de de döndürmeyi dene.
+- **Beklenen:** Döndürmede uygulama çökmez; tarih, seçili yemek ve yazılan 135 korunur (`onSaveInstanceState`). Kaydetmeden çıkınca menü değişmez (120). Diğer ekranlar veriyi Room'dan yeniden okuyup aynı içeriği gösterir.
+- **Emülatör (21.12.2026):** 135 iki döndürmeden sonra korundu; logcat çökme kaydı boş; çıkıştan sonra Bugün'de 120 kcal.
+
 ## Bulgular
 
 | No | Senaryo | Cihaz | Bulgu | Öncelik | Düzeltme (commit) |
 |---|---|---|---|---|---|
 | B1 | S3, S8, Ayarlar | Emülatör (cihaz dili İngilizce) | Büyük harfe çevrilen başlıklarda Türkçe "i" yanlış: "BAKIYENIZ", "KALORI", "ÖĞRENCI", "1 FAVORI · 1 TANESI…", "ALERJEN TERCIHLERIM". Büyük harf dönüşümü cihaz diline göre yapılıyor (`textAllCaps`). Uygulama dili Türkçe yapılınca doğru görünüyor ("BAKİYENİZ", "KALORİ", "ÖĞRENCİ"); yani yalnızca telefon dili Türkçe olmayan kullanıcılarda görülüyor. Hatalı mağaza ekran görüntüleri (3–5) Türkçe dille yeniden çekildi; uygulamada düzeltildi: başlıklar artık cihaz dilinden bağımsız olarak tr-TR kuralıyla büyük harfe çevriliyor (`OverlineTextView`); İngilizce dilli emülatörde "BAKİYENİZ" görüldü, `TurkishTextTest` ile güvence altında | Düşük | ✅ Düzeltildi (ekran görüntüleri ve kod) |
 | B2 | S13 | Emülatör | En büyük yazı tipinde fiyat satırı tutar ile "₺" arasından bölünüyor ("3,00 / ₺"); okunabilir, görünüm sorunu | Düşük | ✅ Düzeltildi: tutar ile "₺" arasında bölünmeyen boşluk (U+00A0); büyük yazıda tekrar denendi |
+
+## Hata listesi (önem sırasına göre)
+
+Senaryolarda, geliştiricinin kullanımında ve AI incelemelerinde bulunan bütün hatalar. Önem: **Yüksek** = özellik ya da kişisel kısıt çalışmıyor; **Orta** = yanlış ya da yanıltıcı bilgi; **Düşük** = görünüm. Kılavuz en az 3 düzeltme istiyor: 9 hata düzeltildi.
+
+| Sıra | Hata | Önem | Nerede | Durum | Commit |
+|---|---|---|---|---|---|
+| 1 | Hafta sonu Bugün ekranı boş: menü ve yoğunluk yok | Yüksek | `HomeFragment` | ✅ Düzeltildi: sıradaki iş günü gösterilir | [`3b48358`](https://github.com/Erentalhaokan/YemekhaneApp/commit/3b48358) |
+| 2 | Widget hafta sonu menü ve yoğunluğu gizliyor; kişisel kısıt karşılanmıyor | Yüksek | `TodayWidgetProvider.buildViews` | ✅ Düzeltildi | [`a6457f2`](https://github.com/Erentalhaokan/YemekhaneApp/commit/a6457f2) |
+| 3 | Menü Yönetimi hafta sonu kilitli, yetkili hiçbir şeyi değiştiremiyor | Yüksek | `MenuManagementFragment.selectedDate` | ✅ Düzeltildi | [`d4b2237`](https://github.com/Erentalhaokan/YemekhaneApp/commit/d4b2237) |
+| 4 | Öğrenci girişi işlevsiz: bakiye ve işlemler girişsiz de görünüyor | Orta | `AccountFragment.renderSession` | ✅ Düzeltildi | [`787a178`](https://github.com/Erentalhaokan/YemekhaneApp/commit/787a178) |
+| 5 | Mağaza ekran görüntüleri eski sürümü gösteriyor (yemek başına 3,00 ₺, "11:30–14:00"); Play'de yanıltıcı olur | Orta | `ekran-goruntuleri/` | ✅ 1.0 ile yeniden çekildi (21.12) | 6. hafta belge commit'i |
+| 6 | Ayarlar düğmesi hem Bugün'de hem Hesabım'da | Düşük | `fragment_account.xml` | ✅ Düzeltildi | [`fc4c491`](https://github.com/Erentalhaokan/YemekhaneApp/commit/fc4c491) |
+| 7 | B1: Türkçe olmayan cihazda büyük harfli başlıklarda "I" | Düşük | `OverlineTextView` | ✅ Düzeltildi | [`56e20f9`](https://github.com/Erentalhaokan/YemekhaneApp/commit/56e20f9) |
+| 8 | B2: büyük yazıda fiyat "₺" işaretinden bölünüyor | Düşük | fiyat biçimleri | ✅ Düzeltildi | [`56e20f9`](https://github.com/Erentalhaokan/YemekhaneApp/commit/56e20f9) |
+| 9 | Dil düğmesinde "Telefonun dili" metni kesiliyor | Düşük | Ayarlar → Dil | ✅ Düzeltildi: "Sistem" | [`14e777a`](https://github.com/Erentalhaokan/YemekhaneApp/commit/14e777a) |
+| 10 | S7: yeniden başlatmadan sonra bildirimin gelişi beklenmedi | — | `ReminderReceiver` | ⏳ Gerçek cihazda denenecek | — |
+| 11 | S13: TalkBack sesli denenmedi | — | Erişilebilirlik | ⏳ Gerçek cihazda denenecek | — |
 
 ## Otomatik testlerle ilişki
 

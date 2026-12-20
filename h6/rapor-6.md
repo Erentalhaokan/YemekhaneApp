@@ -15,6 +15,7 @@ Kodu 1.0 (versionCode 4) sürümünde dondurmak, final teslim paketini tamamlama
 - README'ye kurulum ve kişisel kısıt bölümü: [README](../README.md)
 - AI günlüğüne "AI hataları" bölümü (5 hata, önce/sonra kod, commit ve test): [ai-gunlugu.md](../h5/ai-gunlugu.md#ai-hataları)
 - Prova: uçak modunda uygulama ve release sürümü denendi: [kanıtlar](kanit/)
+- Kılavuza göre 1–6. haftaların eksik kontrolü: Rapor 1–5 belgeleri ([h1](../h1/README.md)–[h4](../h4/README.md), [rapor-5](../h5/rapor-5.md)), 1.0 ile yeniden çekilen mağaza görüntüleri, simge ve öne çıkan grafik, önem sıralı hata listesi, ekran döndürme senaryosu (S15), gelir modeli ve 4 haftalık içerik takvimi; gizlilik politikası 1.0'a göre güncellendi
 - Son imzalı AAB'nin Play iç testine yüklenmesi: [doldur: tarih ve ekran görüntüsü]
 - Commit bağlantıları: [doldur: bu haftanın commit'leri, `git log --since=2026-12-21`]
 
@@ -39,7 +40,7 @@ Dürüst not: Git deposu ilk gün değil 3. haftada açıldı (ilk commit 03.12.
 
 ## 5. AI kullanım özeti
 
-- **Toplam günlük satırı:** 23 (03.12–17.12 arasındaki 5 satır `[teyit et]`; geliştirici dolduracak). Kaynak: [ai-gunlugu.md](../h5/ai-gunlugu.md)
+- **Toplam günlük satırı:** 25 (5. haftada 21, 6. haftada 2; 3. ve 4. haftada birer satır ve içerikleri `[teyit et]`; 1–2. haftalar boş). Kaynak: [ai-gunlugu.md](../h5/ai-gunlugu.md#haftalara-göre-satır-sayısı)
 - **AI'nin yanlış olduğu 3 durum** (tamamı ve önce/sonra kodu günlükte):
   1. Hafta sonu düzeltmesini yalnızca Bugün ekranına uyguladı; widget hafta sonu menüyü ve yoğunluğu gizledi (`TodayWidgetProvider.buildViews`, `a6457f2`).
   2. Aynı eksik Menü Yönetimi'nde: yetkili hafta sonu hiçbir şeyi değiştiremiyordu (`MenuManagementFragment.selectedDate`, `d4b2237`).
