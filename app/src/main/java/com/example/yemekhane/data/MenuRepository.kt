@@ -2,7 +2,6 @@ package com.example.yemekhane.data
 
 import android.content.Context
 import androidx.room.withTransaction
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
@@ -18,7 +17,7 @@ internal class MenuRepository(
 
     suspend fun getWeeklyMenu(today: LocalDate = Campus.today()): List<DayMenu> = database.withTransaction {
         seedIfNeeded()
-        val monday = today.with(DayOfWeek.MONDAY)
+        val monday = Campus.menuWeekStart(today)
         (0L..4L).map { offset -> readDay(monday.plusDays(offset)) }
     }
 

@@ -27,6 +27,8 @@ Final sürümü. Bundan sonra yalnızca hata düzeltmesi yapılır.
 - Menü Yönetimi hafta sonu açılınca bütün alanlar boş ve kilitli geliyordu (tarih bugüne, yani cumartesiye ayarlıydı). Artık sıradaki iş günüyle açılır; hafta sonu bir gün elle seçilirse eskisi gibi uyarı çıkar.
 - Bölüm başlıkları, telefon dili Türkçe değilken "BAKIYENIZ" gibi noktasız büyük harfle görünüyordu; artık her zaman Türkçe kuralıyla büyük harfe çevriliyor ("BAKİYENİZ").
 - Büyük yazı tipinde fiyatlar tutar ile "₺" arasından bölünmüyor.
+- Haftalık Menü hafta sonu geçen haftayı gösteriyordu (cumartesi "21–25 Aralık"); Bugün ekranı ve widget ise sıradaki pazartesiyi. Yetkilinin hafta sonu pazartesi için yaptığı değişiklik de bu yüzden haftalıkta görünmüyordu. Artık hafta sonu sıradaki hafta açılır; Favoriler ve sekme rozeti de aynı haftayı sayar (21.12).
+- Bildirim izni verilmediğinde çıkan uyarıdaki "Ayarları aç", Android 7'de (API 24–25) yalnızca Android 8'de gelen bir sistem ekranını açmaya çalışıyordu; bazı cihazlarda uygulama çökebilirdi. Android 7'de uygulama bilgileri ekranı açılır; ekran bulunamazsa uygulama çökmez (21.12).
 
 ## 0.4-beta (versionCode 3)
 

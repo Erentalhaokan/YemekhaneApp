@@ -62,7 +62,7 @@ GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)
 
 Demo girişleri: öğrenci `2026001` / `1234` (bakiye ve işlemler), yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen, menü ücreti ve yoğunluk tahmini düzenleme).
 
-Test sayısı: 35 birim testi (JVM) ve 24 cihaz testi. `connectedDebugAndroidTest` bitince uygulamayı kaldırır, bu da ana ekrandaki widget'ı siler; widget'ı korumak için `installDebug installDebugAndroidTest` ve ardından `adb shell am instrument -w com.erentalhaokan.yemekhane.test/androidx.test.runner.AndroidJUnitRunner` kullanın.
+Test sayısı: 38 birim testi (JVM) ve 25 cihaz testi. `connectedDebugAndroidTest` bitince uygulamayı kaldırır, bu da ana ekrandaki widget'ı siler; widget'ı korumak için `installDebug installDebugAndroidTest` ve ardından `adb shell am instrument -w com.erentalhaokan.yemekhane.test/androidx.test.runner.AndroidJUnitRunner` kullanın.
 
 Veri Room (sürüm 3; `1→2` geçişi `meals.allergens` ekler, `2→3` eski sayaç tablosunu siler) ve SharedPreferences (tercihler, yoğunluk tahminleri) ile cihazda tutulur; ağ gerekmez. Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
 

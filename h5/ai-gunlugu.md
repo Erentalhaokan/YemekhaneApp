@@ -22,8 +22,8 @@ Kılavuz her raporda o haftanın en az belirli sayıda günlük satırını isti
 | 3 | 30.11–06.12 | 6 | 1 | ⏳ [doldur]: o haftanın AI kullanımı geliştiricide |
 | 4 | 07.12–13.12 | 6 | 1 | ⏳ [doldur]: o haftanın AI kullanımı geliştiricide |
 | 5 | 14.12–20.12 | 5 | 21 | ✅ |
-| 6 | 21.12–27.12 | — | 2 | — |
-| **Toplam** | | | **25** | |
+| 6 | 21.12–27.12 | — | 3 | — |
+| **Toplam** | | | **26** | |
 
 ## Günlük
 
@@ -53,7 +53,8 @@ Kılavuz her raporda o haftanın en az belirli sayıda günlük satırını isti
 | 5 | 2026-12-19 | Ayarlar iki yerde | Geliştirici Ayarlar'ın hem Bugün'de hem Hesabım'da olmasını sorguladı; AI Hesabım'daki düğmeyi kaldırdı, Bugün'deki dişli simgesi kaldı | Hesabım'ın yalnızca hesap işlerini içermesi; emülatörde üç oturum hâli kontrol edildi | `fc4c491` |
 | 5 | 2026-12-20 | 6. hafta final paketi | Kılavuzu (PDF) depoyla karşılaştırdı; sürümü 1.0 (versionCode 4) yaptı; README'ye kurulum ve kişisel kısıt bölümünü, `h6/` klasörüne mimari diyagramı, kontrol listesini, kapanış raporu taslağını ve savunma hazırlığını ekledi; uçak modunda prova ve geçici bir test anahtarıyla imzalanmış release sürümünde çökme kontrolü yaptı | Kişisel kısıtın metnini geliştirici verdi (AI depoda bulamayıp sordu). Gerçek imzalı AAB/APK, Play Console ekran görüntüsü ve rapordaki kişisel değerlendirmeler geliştiriciye bırakıldı | `6c3499a` |
 | 6 | 2026-12-21 | Emülatör "closed unexpectedly" uyarısı | Geliştirici Android Studio'daki çökme uyarısını gösterdi. AI çökme dökümünü ve AVD klasörünü inceledi: emülatör 20.12 04:41'de hızlı açılış görüntüsünü yazarken çökmüş, `snapshot.pb` 12 bayt kalmıştı ve her açılış bu bozuk görüntüyü yükleyip çöküyordu. Bozuk görüntüyü silip emülatörü bir kez sıfırdan açtı | Uygulama verisi ve widget korundu; geliştiriciye emülatörü pencereden kapatması söylendi | Bu oturum |
-| 6 | 2026-12-21 | Kılavuza göre 1–6. haftaların eksik kontrolü | Geliştirici kılavuzdaki her haftanın istediklerinin projede olmasını istedi. AI kılavuzu depoyla hafta hafta karşılaştırdı ve eksikleri buldu: 1–4. haftaların rapor belgeleri yoktu; mağaza ekran görüntüleri 1.0'dan önceki sürümü gösteriyordu (yemek başına fiyat); simge, öne çıkan grafik, gelir modeli, 4 haftalık içerik takvimi, önem sıralı hata listesi ve ekran döndürme senaryosu eksikti; README'de problem tanımı yoktu; gizlilik politikası puan ve dil tercihini saymıyordu. `h1/`–`h4/` belgelerini ve `h5/rapor-5.md`'yi kılavuz şablonuyla yazdı; 8 ekran görüntüsünü emülatörde yeniden çekti; döndürmeyi denedi (S15); Play'de iki rakip uygulama buldu ama mağaza sayfalarını okuyamadı (404) | Geçmiş haftaların asıl içerikleri (kâğıt tasarımı, fikir tablosu, o haftaların AI kullanımı, Play ekran görüntüleri) AI tarafından **doldurulmadı**; `[doldur]` olarak bırakıldı. AI'nin hatası: ekran otomasyonunda uygulama beklenenden farklı ekranda (Ayarlar) açıldı, dokunuşlardan biri sakin bildirimi eşiğini %40'tan %35'e kaydırdı; ekran ağacından fark edilip %40'a geri alındı | Bu commit |
+| 6 | 2026-12-21 | Kılavuza göre 1–6. haftaların eksik kontrolü | Geliştirici kılavuzdaki her haftanın istediklerinin projede olmasını istedi. AI kılavuzu depoyla hafta hafta karşılaştırdı ve eksikleri buldu: 1–4. haftaların rapor belgeleri yoktu; mağaza ekran görüntüleri 1.0'dan önceki sürümü gösteriyordu (yemek başına fiyat); simge, öne çıkan grafik, gelir modeli, 4 haftalık içerik takvimi, önem sıralı hata listesi ve ekran döndürme senaryosu eksikti; README'de problem tanımı yoktu; gizlilik politikası puan ve dil tercihini saymıyordu. `h1/`–`h4/` belgelerini ve `h5/rapor-5.md`'yi kılavuz şablonuyla yazdı; 8 ekran görüntüsünü emülatörde yeniden çekti; döndürmeyi denedi (S15); Play'de iki rakip uygulama buldu ama mağaza sayfalarını okuyamadı (404) | Geçmiş haftaların asıl içerikleri (kâğıt tasarımı, fikir tablosu, o haftaların AI kullanımı, Play ekran görüntüleri) AI tarafından **doldurulmadı**; `[doldur]` olarak bırakıldı. AI'nin hatası: ekran otomasyonunda uygulama beklenenden farklı ekranda (Ayarlar) açıldı, dokunuşlardan biri sakin bildirimi eşiğini %40'tan %35'e kaydırdı; ekran ağacından fark edilip %40'a geri alındı | `3e3bd9b` |
+| 6 | 2026-12-21 | Son kontrol: iki hata düzeltmesi (kod donmasından sonra) | Geliştirici projedeki eksiklerin titizlikle düzeltilmesini istedi. AI birim testlerini, lint'i ve release derlemesini temiz kurulumla çalıştırdı, lint uyarılarını tek tek inceledi ve emülatörün saatini cumartesiye alıp ekranları gezdi. İki hata buldu: (1) Haftalık Menü hafta sonu geçen haftayı gösteriyordu, Bugün ekranı ise sıradaki pazartesiyi; (2) bildirim izni uyarısındaki "Ayarları aç" Android 7'de var olmayan bir ekranı açmaya çalışıyordu (lint `InlinedApi`). Önce başarısız olan testleri yazdı (`MenuRepositoryTest.onTheWeekendTheWeeklyMenuIsNextWeek`: `expected:<…Hafta Sonu Provası…> but was:<…Mercimek Çorbası…>`; `menuWeekIsTheWeekOfTheNextServiceDay` ve `NotificationSettingsTest` fonksiyon yokken derlenmedi), sonra `Campus.menuWeekStart` ve API düzeyine göre ayar ekranı ekledi | (1), 1. ve 2. AI hatasıyla aynı kökten: AI hata 6. 38 birim + 25 cihaz testi geçti, lint 0 hata; emülatörde cumartesi "28 Aralık – 1 Ocak" ve Android 16'da "Ayarları aç" → Yemekhane bildirim ayarları gözlendi. Android 7 yolu gerçek cihazda **denenmedi** (emülatörde API 24 imajı yok) | Bu commit |
 
 ## AI hataları
 
@@ -66,6 +67,7 @@ AI'nin yanlış ya da eksik çıktısının fark edilip düzeltildiği durumlar.
 | 3 | Test süreci (`connectedDebugAndroidTest`) | Fiyat değişikliğini doğrulamak için bu komutu çalıştırıp "hepsi geçti" dedi; komutun bitince uygulamayı kaldırdığını hesaba katmadı | Ana ekrandaki widget silindi; geliştirici uygulamanın bozulduğunu düşündü | Geliştirici: "simge kayboldu" | Cihaz testleri `installDebugAndroidTest` + `adb shell am instrument` ile çalıştırılır; README'ye yazıldı | `a6457f2` (README: bu commit) |
 | 4 | `AccountFragment.renderSession` | Önceki "kısıtlar tamam mı" incelemelerinde öğrenci girişinin işlevsiz olduğunu bulmadı | Giriş yalnızca bir yazıyı değiştiriyordu; bakiye ve işlemler girişsiz de görünüyordu | Geliştirici: "öğrenci girişinin bir farkı var mı?" | Bakiye ve işlemler yalnızca öğrenciye, Menü Yönetimi yalnızca yetkiliye | `787a178` |
 | 5 | Ayarlar → Dil düğmeleri | İlk etiketi "Telefonun dili" yaptı | Üç düğme yan yana sığmadı, metin kesildi | Emülatör ekran görüntüsü | Etiket "Sistem" yapıldı | `14e777a` |
+| 6 | `MenuRepository.getWeeklyMenu`, `WeeklyMenuFragment` | 1. ve 2. hatadan sonra bile hafta sonu düzeltmesini haftalık menüye uygulamadı: hafta `today.with(MONDAY)` ile hesaplanıyordu | Cumartesi Bugün ekranı "Sıradaki menü · 28 Aralık" derken Haftalık Menü "21–25 Aralık"ı gösteriyordu; yetkilinin pazartesi için yaptığı değişiklik haftalıkta görünmüyordu | AI'nin son kontrolünde emülatör saati cumartesiye alınınca | Hafta, sıradaki iş gününün haftası (`Campus.menuWeekStart`) | Bu commit |
 
 ### 1 · Widget (önce → sonra)
 
@@ -95,6 +97,17 @@ private var selectedDate = Campus.nextServiceDay(Campus.today())
 ```
 
 Ders: bir varsayımı (burada "bugün = menü günü") değiştirirken onu kullanan bütün yerler aranmalı. 1 ve 2 aynı kökten geliyor; `grep "Campus.today()"` ilk düzeltmede bu iki yeri de gösterirdi.
+
+### 6 · Haftalık menü (önce → sonra)
+
+```kotlin
+// önce: cumartesi geçen haftanın pazartesisi
+val monday = today.with(DayOfWeek.MONDAY)
+// sonra: sıradaki iş gününün haftası (Bugün ekranı ve widget ile aynı kural)
+val monday = Campus.menuWeekStart(today) // = nextServiceDay(today).with(MONDAY)
+```
+
+Test: `MenuRepositoryTest.onTheWeekendTheWeeklyMenuIsNextWeek` önce `expected:<Meal(name=Hafta Sonu Provası…)> but was:<Meal(name=Mercimek Çorbası…)>` ile başarısız oldu, düzeltmeden sonra geçti. Ders yine aynı: 2. hatadan sonra yalnızca `Campus.today()` değil, haftayı hesaplayan `with(DayOfWeek.MONDAY)` da aranmalıydı.
 
 ### 4 · Öğrenci girişi (önce → sonra)
 

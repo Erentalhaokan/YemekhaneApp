@@ -20,7 +20,7 @@ Sürüm **1.0 (versionCode 4)** ile kod dondu. 6. haftanın ilk gününden (21.1
 | Git deposu (commit geçmişiyle) | ✅ | https://github.com/Erentalhaokan/YemekhaneApp · her gönderimde GitHub Actions birim testleri ve lint'i çalıştırır |
 | README: kurulum, özellikler, kişisel kısıtın açıklaması | ✅ | [README](../README.md): "Kişisel kısıt: ana ekran widget'ı", "Kurulum", "Özellikler" |
 | Mimari diyagram (son hâli) | ✅ | [mimari.md](mimari.md) |
-| AI günlüğü ve "AI hataları" bölümü (en az 3 hata) | ✅ 25 satır, kılavuzdaki gibi Hafta sütunlu tek tablo; 5 hata · ⏳ 1–4. hafta satırları geliştirici tarafından doldurulacak ([haftalara göre sayım](../h5/ai-gunlugu.md#haftalara-göre-satır-sayısı)) | [../h5/ai-gunlugu.md](../h5/ai-gunlugu.md) |
+| AI günlüğü ve "AI hataları" bölümü (en az 3 hata) | ✅ 26 satır, kılavuzdaki gibi Hafta sütunlu tek tablo; 6 hata · ⏳ 1–4. hafta satırları geliştirici tarafından doldurulacak ([haftalara göre sayım](../h5/ai-gunlugu.md#haftalara-göre-satır-sayısı)) | [../h5/ai-gunlugu.md](../h5/ai-gunlugu.md) |
 | İmzalı APK (demo) ve AAB (mağaza) | ⏳ Geliştirici üretecek (imza anahtarı bu bilgisayarda yok) | Aşağıdaki "Geliştiricinin yapacakları" 1 |
 | Play Console iç test (ve varsa kapalı test) ekran görüntüleri | ⏳ [doldur] | Play Console |
 | Mağaza sayfası ve pazarlama paketi | ✅ Metinler, 1.0 sürüm notu, 512×512 simge, 1024×500 öne çıkan grafik, 1.0 ile yeniden çekilen 8 ekran görüntüsü, 4 haftalık içerik takvimi ve gelir modeli · ⏳ Play Console'a girilecek | [../h5/magaza-kaydi.md](../h5/magaza-kaydi.md), [../h5/aso.md](../h5/aso.md), [../h5/tanitim-plani.md](../h5/tanitim-plani.md), gizlilik politikası https://erentalhaokan.github.io/YemekhaneApp/ |
@@ -35,7 +35,7 @@ Sürüm **1.0 (versionCode 4)** ile kod dondu. 6. haftanın ilk gününden (21.1
 | Gerçek cihazda imzalı APK | ⏳ [doldur] | Final günü demo gerçek cihazda yapılır |
 | "Bu kodu ben nasıl değiştiririm?" | Alıştırmalar | [savunma-hazirligi.md](savunma-hazirligi.md) "Prova alıştırmaları" |
 
-Otomatik testler (20.12.2026): 35 birim testi ve 24 cihaz testi geçti, `lintDebug` 0 hata.
+Otomatik testler (21.12.2026, son düzeltmelerden sonra): 38 birim testi ve 25 cihaz testi geçti, `lintDebug` 0 hata.
 
 ## Geliştiricinin yapacakları
 

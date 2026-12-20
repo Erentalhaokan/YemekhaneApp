@@ -26,7 +26,7 @@
 
 ## 4. "AI hataları": bulunan sorunlar, neden sorun, düzeltme (önce/sonra)
 
-AI'nin yazdığı kodda bulunan 5 sorun; her biri dosya ve fonksiyon, neden sorun olduğu, önce/sonra kodu, commit ve mümkünse önce başarısız olan bir testle: [ai-gunlugu.md "AI hataları"](../h5/ai-gunlugu.md#ai-hataları).
+AI'nin yazdığı kodda bulunan 6 sorun; her biri dosya ve fonksiyon, neden sorun olduğu, önce/sonra kodu, commit ve mümkünse önce başarısız olan bir testle: [ai-gunlugu.md "AI hataları"](../h5/ai-gunlugu.md#ai-hataları).
 
 Not: Bu 5 hata 19.12.2026'da (5. hafta) bulundu ve düzeltildi. [doldur: 4. haftada kendi Rapor 4'ünde yazdığın 3 sorun farklıysa onları buraya ekle.]
 

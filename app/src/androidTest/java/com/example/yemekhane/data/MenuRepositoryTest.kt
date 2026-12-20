@@ -44,4 +44,21 @@ class MenuRepositoryTest {
             context.deleteDatabase(name)
         }
     }
+
+    @Test
+    fun onTheWeekendTheWeeklyMenuIsNextWeek() = runBlocking {
+        val database = Room.inMemoryDatabaseBuilder(
+            InstrumentationRegistry.getInstrumentation().targetContext, MenuDatabase::class.java
+        ).build()
+        try {
+            val repository = MenuRepository(database)
+            val saturday = LocalDate.of(2026, 12, 26)
+            val nextMonday = LocalDate.of(2026, 12, 28)
+            val changed = Meal("Hafta Sonu Provası", "Çorba", 150)
+            assertTrue(repository.saveMeal(nextMonday, 0, changed))
+            assertEquals(changed, repository.getWeeklyMenu(saturday).first().meals.first())
+        } finally {
+            database.close()
+        }
+    }
 }

@@ -1,7 +1,10 @@
 package com.example.yemekhane.ui.settings
 
 import android.Manifest
+import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -120,12 +123,24 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
     private fun showPermissionDenied() {
         val root = binding?.root ?: return
         Snackbar.make(root, R.string.notify_permission_denied, Snackbar.LENGTH_LONG)
-            .setAction(R.string.notify_open_settings) {
-                startActivity(
-                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                        .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().packageName)
-                )
-            }.show()
+            .setAction(R.string.notify_open_settings) { openNotificationSettings() }
+            .show()
+    }
+
+    @SuppressLint("InlinedApi") // EXTRA_APP_PACKAGE yalnızca API 26+ eyleminde kullanılır
+    private fun openNotificationSettings() {
+        val packageName = requireContext().packageName
+        val action = notificationSettingsAction(Build.VERSION.SDK_INT)
+        val intent = if (action == Settings.ACTION_APP_NOTIFICATION_SETTINGS) {
+            Intent(action).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        } else {
+            Intent(action, Uri.fromParts("package", packageName, null))
+        }
+        try {
+            startActivity(intent)
+        } catch (_: ActivityNotFoundException) {
+            // Ayarlar ekranı olmayan cihazda uygulama çökmesin; uyarı zaten gösterildi.
+        }
     }
 
     private fun showMenuTime(form: FragmentSettingsBinding) {
@@ -175,3 +190,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         super.onDestroyView()
     }
 }
+
+/** Uygulamanın bildirim ayarları ekranı API 26'da geldi; minSdk 24'te uygulama bilgileri ekranı açılır. */
+@SuppressLint("InlinedApi")
+internal fun notificationSettingsAction(sdkInt: Int): String =
+    if (sdkInt >= Build.VERSION_CODES.O) Settings.ACTION_APP_NOTIFICATION_SETTINGS
+    else Settings.ACTION_APPLICATION_DETAILS_SETTINGS

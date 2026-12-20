@@ -29,6 +29,15 @@ class OccupancyScheduleTest {
     }
 
     @Test
+    fun menuWeekIsTheWeekOfTheNextServiceDay() {
+        val monday = LocalDate.of(2026, 12, 21)
+        assertEquals(monday, Campus.menuWeekStart(monday))
+        assertEquals(monday, Campus.menuWeekStart(LocalDate.of(2026, 12, 25)))
+        assertEquals(monday.plusWeeks(1), Campus.menuWeekStart(LocalDate.of(2026, 12, 26)))
+        assertEquals(monday.plusWeeks(1), Campus.menuWeekStart(LocalDate.of(2026, 12, 27)))
+    }
+
+    @Test
     fun levelThresholdsMatchTheReport() {
         assertEquals(OccupancyLevel.QUIET, levelOf(49))
         assertEquals(OccupancyLevel.MODERATE, levelOf(50))
