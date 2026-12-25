@@ -20,7 +20,7 @@ Bu klasör, 5. hafta (H5) değerlendirmesinde istenen test, mağaza ve pazarlama
 | 4. ve 5. hafta işlerinin GitHub'a gönderilmesi | ✅ | `dbd2985` (widget, 07.12), PR #1 (`c91a75f`, 15.12), `4052512`, `c75638b` |
 | İmzalı AAB (R8) | ✅ 0.4-beta, versionCode 3 | README "İmzalı release" bölümü |
 | Gizlilik politikası | ✅ Yayında | https://erentalhaokan.github.io/YemekhaneApp/ (`docs/index.html`) |
-| Play'e yükleme | [doldur] Dahili / kapalı test durumu | Play Console ekran görüntüsü |
+| Play'e yükleme | ✅ Kapalı test (Alpha): 1.0 (versionCode 4), 22.12.2026'dan beri etkin | [../h6/kanit/play-kapali-test-1.0.png](../h6/kanit/play-kapali-test-1.0.png) |
 | Emülatörde test | ✅ 15 senaryo çalıştırıldı: 13 geçti, 2 kısmen (S7, S13). Yoğunluk dilimleri için S1, S8, S9 19.12'de yeniden denendi; S14 (dil seçimi) 19.12'de, S15 (ekran döndürme) 21.12'de eklendi. Hata listesi: 11 kayıt, 9'u düzeltildi | [test-senaryolari.md](test-senaryolari.md) |
 | Ek istek: yoğunluk 11:00–14:00 arası 20 dakikalık dilimlere göre % | ✅ Bugün kartı, grafik, widget, bildirim ve personel düzenlemesi | [CHANGELOG](../CHANGELOG.md), [test-senaryolari.md](test-senaryolari.md) S1, S8, S9, S11 |
 | Gerçek cihazda test | ⏳ Senaryolar hazır, gerçek cihaz sütunu bekleniyor | [test-senaryolari.md](test-senaryolari.md) |

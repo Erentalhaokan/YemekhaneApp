@@ -176,5 +176,5 @@ Uygulamanın istediği izinler ve gerekçeleri:
 | Kanal | Durum |
 |---|---|
 | Dahili test | [doldur] |
-| Kapalı test (Alpha) | [doldur] (testçi listesi ve opt-in bağlantısı için bkz. [testci-geri-bildirimi.md](testci-geri-bildirimi.md)) |
+| Kapalı test (Alpha) | ✅ 1.0 (versionCode 4), 22.12.2026 01:13'ten beri test kullanıcılarına açık, kanal etkin ([ekran görüntüsü](../h6/kanit/play-kapali-test-1.0.png)); önceki sürüm 0.4-beta (versionCode 3) (testçi listesi ve opt-in bağlantısı için bkz. [testci-geri-bildirimi.md](testci-geri-bildirimi.md)) |
 | Üretim | Kapalı test tamamlandıktan sonra |
