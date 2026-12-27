@@ -15,6 +15,7 @@ import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.MealPrices
 import com.example.yemekhane.data.MenuDatabase
 import com.example.yemekhane.data.MenuRepository
+import com.example.yemekhane.data.withMeal
 import com.example.yemekhane.data.ServiceHours
 import com.example.yemekhane.inLanguage
 import kotlinx.coroutines.runBlocking
@@ -83,7 +84,10 @@ class TodayWidgetProviderTest {
 
     @Test
     fun savedMealChangesNamesAndCaloriesButNotTheMenuPrice() {
-        runBlocking { repository.saveMeal(monday, 1, Meal("Izgara Somon", "Ana Yemek", 400)) }
+        runBlocking {
+            val menu = requireNotNull(repository.getDayMenu(monday)).meals
+            repository.saveMenu(monday, requireNotNull(menu.withMeal(1, Meal("Izgara Somon", "Ana Yemek", 400))))
+        }
         val widget = render()
 
         assertEquals("Mercimek Çorbası · Izgara Somon · Bulgur Pilavı · Ayran", widget.text(R.id.widget_meals))

@@ -2,41 +2,49 @@ package com.example.yemekhane.ui.account
 
 import android.app.DatePickerDialog
 import android.database.SQLException
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.TextView
+import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.yemekhane.R
 import androidx.core.view.isVisible
+import com.example.yemekhane.data.AccountRepository
 import com.example.yemekhane.data.Allergen
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.Campus
-import com.example.yemekhane.data.DemoRole
-import com.example.yemekhane.data.DemoSession
 import com.example.yemekhane.data.Meal
 import com.example.yemekhane.data.MealPrices
+import com.example.yemekhane.data.MAX_MEALS_PER_DAY
 import com.example.yemekhane.data.MenuRepository
+import com.example.yemekhane.data.Role
+import com.example.yemekhane.data.ServerException
 import com.example.yemekhane.data.ServiceHours
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.parsePrice
-import com.example.yemekhane.notify.MenuReminder
-import com.example.yemekhane.notify.Notifier
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 import com.example.yemekhane.databinding.FragmentMenuManagementBinding
 import com.example.yemekhane.databinding.ItemSlotEstimateBinding
-import com.example.yemekhane.ui.widget.TodayWidgetProvider
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import com.example.yemekhane.data.uiLocale
 
+/**
+ * Yetkilinin menü, ücret ve yoğunluk tahmini düzenlediği ekran. Kayıtlar önce sunucuda kabul edilir, sonra yerele yazılır;
+ * yetkisi olmayan bir hesap bu ekranı açsa bile sunucu kuralları yazmasına izin vermez.
+ */
 class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private var binding: FragmentMenuManagementBinding? = null
     private lateinit var repository: MenuRepository
+    private lateinit var sync: CafeteriaSync
     // Hafta sonu menü olmadığından ekran sıradaki iş günüyle açılır; aksi halde bütün alanlar kilitli gelirdi.
     private var selectedDate = Campus.nextServiceDay(Campus.today())
     private var meals = emptyList<Meal>()
@@ -47,13 +55,10 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
     private val dateFormat get() = DateTimeFormatter.ofPattern("d MMMM uuuu", requireContext().uiLocale)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        if (DemoSession(requireContext()).role != DemoRole.STAFF) {
-            findNavController().popBackStack()
-            return
-        }
-
+        leaveIfNotStaff()
         val form = FragmentMenuManagementBinding.bind(view).also { binding = it }
         repository = MenuRepository(requireContext())
+        sync = CafeteriaSync(requireContext())
         selectedDate = savedInstanceState?.getString("date")?.let(LocalDate::parse) ?: Campus.nextServiceDay(Campus.today())
         form.backButton.setOnClickListener { findNavController().popBackStack() }
         form.selectDate.setOnClickListener { pickDate(form) }
@@ -74,12 +79,22 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         buildSlotFields(form)
         form.saveSlots.setOnClickListener { saveSlots(form) }
         form.resetSlots.setOnClickListener {
-            showSlots(ServiceHours.DEFAULT_PERCENTS)
             storeSlots(form, ServiceHours.DEFAULT_PERCENTS, R.string.slot_estimates_reset_done)
         }
 
         loadMenu(form, savedInstanceState?.getInt("mealIndex") ?: 0, savedInstanceState?.getStringArrayList("draft"))
         showSlots(savedInstanceState?.getIntegerArrayList("slots") ?: UserPreferences(requireContext()).slotPercents)
+    }
+
+    private fun leaveIfNotStaff() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val role = try {
+                AccountRepository(requireContext()).cached()?.role
+            } catch (_: SQLException) {
+                null
+            }
+            if (role != Role.STAFF) findNavController().popBackStack()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -216,28 +231,44 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
             return
         }
 
+        if (selectedMealIndex >= MAX_MEALS_PER_DAY) {
+            form.menuMessage.text = getString(R.string.menu_full, MAX_MEALS_PER_DAY)
+            return
+        }
+
         val index = selectedMealIndex
         val date = selectedDate
         val meal = Meal(name, category, calorie, selectedAllergens(form))
         setEditorEnabled(form, false)
         form.selectDate.isEnabled = false
+        form.menuMessage.setText(R.string.saving)
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val before = repository.getDayMenu(date)?.meals.orEmpty()
-                if (repository.saveMeal(date, index, meal)) {
-                    TodayWidgetProvider.requestUpdate(requireContext())
-                    notifyIfFavoriteAdded(before.getOrNull(index)?.name, meal.name, date)
+                if (sync.saveMeal(date, meals, index, meal)) {
                     bindMeals(form, repository.getDayMenu(date)?.meals.orEmpty(), index)
-                    form.menuMessage.setText(R.string.menu_saved)
+                    showResult(form.menuMessage, R.string.menu_saved)
                 } else {
-                    form.menuMessage.setText(R.string.menu_save_failed)
+                    showResult(form.menuMessage, R.string.menu_save_failed)
                 }
+            } catch (error: ServerException) {
+                showResult(form.menuMessage, error.userMessage)
+                if (error.reason == ServerException.Reason.CHANGED) showPublishedMenu(form, date, index)
             } catch (_: SQLException) {
-                form.menuMessage.setText(R.string.menu_save_failed)
+                showResult(form.menuMessage, R.string.menu_save_failed)
             } finally {
                 setEditorEnabled(form, true)
                 form.selectDate.isEnabled = true
             }
+        }
+    }
+
+    /** Menüyü bu arada başka bir yetkili değiştirdiyse onun kaydının üstüne yazılmaz; güncel hâli yüklenir. */
+    private suspend fun showPublishedMenu(form: FragmentMenuManagementBinding, date: LocalDate, index: Int) {
+        try {
+            sync.pull()
+            bindMeals(form, repository.getDayMenu(date)?.meals.orEmpty(), index)
+        } catch (error: ServerException) {
+            form.menuMessage.setText(error.userMessage)
         }
     }
 
@@ -246,7 +277,7 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         form.staffPrice.setText(priceText(prices.staff))
     }
 
-    /** Menü tek fiyattır; yalnızca bu cihazda saklanır, widget yeni fiyatla yenilenir. */
+    /** Menü tek fiyattır; sunucu kabul edince widget yeni fiyatla yenilenir. */
     private fun savePrices(form: FragmentMenuManagementBinding) {
         val student = parsePrice(form.studentPrice.text.toString())
         val staff = parsePrice(form.staffPrice.text.toString())
@@ -254,19 +285,29 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
             form.priceMessage.setText(R.string.menu_price_invalid)
             return
         }
-        val context = requireContext()
-        UserPreferences(context).mealPrices = MealPrices(student, staff)
-        TodayWidgetProvider.requestUpdate(context)
-        form.priceMessage.setText(R.string.menu_price_saved)
+        publish(form.priceMessage, listOf(form.savePrices), R.string.menu_price_saved) { sync.savePrices(MealPrices(student, staff)) }
     }
 
-    /** Yeni yemek favorilerdeyse ve menü bugün ya da ileri bir güne aitse bildirim gönderir. */
-    private fun notifyIfFavoriteAdded(oldName: String?, newName: String, date: LocalDate) {
-        val context = requireContext()
-        val prefs = UserPreferences(context)
-        if (!prefs.favoriteNotification || !prefs.isFavorite(newName)) return
-        if (newName.equals(oldName, ignoreCase = true) || date.isBefore(Campus.today())) return
-        Notifier.postFavorite(context, newName, date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", context.uiLocale)))
+    /** Mesajlar kaydet düğmesinin altındadır; ekranın dışında kalmasın diye sayfa mesaja kaydırılır. */
+    private fun showResult(message: TextView, @StringRes text: Int) {
+        message.setText(text)
+        message.post { message.requestRectangleOnScreen(Rect(0, 0, message.width, message.height)) }
+    }
+
+    /** Sunucuya kaydeder ve sonucu [message]'a yazar; cevap gelene kadar düğmeler kapalıdır. */
+    private fun publish(message: TextView, buttons: List<View>, @StringRes done: Int, save: suspend () -> Unit) {
+        buttons.forEach { it.isEnabled = false }
+        message.setText(R.string.saving)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = try {
+                save()
+                done
+            } catch (error: ServerException) {
+                error.userMessage
+            }
+            showResult(message, result)
+            buttons.forEach { it.isEnabled = true }
+        }
     }
 
     /** Her dilim için etiketli bir yüzde alanı; etiket ekran okuyucuya alanın adını söyler. */
@@ -301,12 +342,11 @@ class MenuManagementFragment : Fragment(R.layout.fragment_menu_management) {
         storeSlots(form, values.filterNotNull(), R.string.slot_estimates_saved)
     }
 
-    /** Tahminler yalnızca bu cihazda saklanır; widget ve "sakinleşince" alarmı yeni değerlerle kurulur. */
-    private fun storeSlots(form: FragmentMenuManagementBinding, percents: List<Int>, message: Int) {
-        val context = requireContext()
-        UserPreferences(context).slotPercents = percents
-        TodayWidgetProvider.requestUpdate(context)
-        MenuReminder.schedule(context)
-        form.slotMessage.setText(message)
+    /** Sunucu kabul edince widget ve "sakinleşince" alarmı yeni değerlerle kurulur. */
+    private fun storeSlots(form: FragmentMenuManagementBinding, percents: List<Int>, @StringRes done: Int) {
+        publish(form.slotMessage, listOf(form.saveSlots, form.resetSlots), done) {
+            sync.saveSlotPercents(percents)
+            showSlots(percents)
+        }
     }
 }

@@ -6,6 +6,9 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
+/** Eşitlemeyle değişen bir gün. */
+internal data class MenuChange(val date: LocalDate, val before: List<Meal>, val after: List<Meal>)
+
 internal class MenuRepository(
     private val database: MenuDatabase,
     private val dayLocale: Locale = Campus.locale
@@ -26,18 +29,30 @@ internal class MenuRepository(
         if (Campus.servesOn(date)) readDay(date) else null
     }
 
-    suspend fun saveMeal(date: LocalDate, index: Int, meal: Meal): Boolean =
+    /** Sunucunun kabul ettiği günlük menüyü saklar; hafta sonu ya da boş menü kaydedilmez. */
+    suspend fun saveMenu(date: LocalDate, meals: List<Meal>): Boolean = database.withTransaction {
+        if (!Campus.servesOn(date) || meals.isEmpty()) return@withTransaction false
+        seedIfNeeded()
+        putMenu(date.toString(), meals)
+        true
+    }
+
+    /**
+     * [from] ve sonrası için sunucudaki menüleri geçerli kılar: farklı olanlar yazılır, sunucuda olmayan yerel
+     * değişiklikler silinir ve o gün örnek haftaya döner. Değişen günlerin eski ve yeni yemeklerini döndürür.
+     */
+    suspend fun replaceMenus(from: LocalDate, published: Map<LocalDate, List<Meal>>): List<MenuChange> =
         database.withTransaction {
-            if (!Campus.servesOn(date)) return@withTransaction false
             seedIfNeeded()
-            val meals = readDay(date).meals.toMutableList()
-            when (index) {
-                meals.size -> meals.add(meal)
-                in meals.indices -> meals[index] = meal
-                else -> return@withTransaction false
-            }
-            putMenu(date.toString(), meals)
-            true
+            val stored = dao.getDatedMeals(from.toString()).groupBy({ it.menuKey }, { it.toMeal() })
+            val wanted = published.filterKeys { it >= from && Campus.servesOn(it) }.mapKeys { it.key.toString() }
+            (stored.keys + wanted.keys).filter { stored[it] != wanted[it] }.map { key ->
+                val date = LocalDate.parse(key)
+                val before = readDay(date).meals
+                dao.deleteMenu(key)
+                wanted[key]?.let { putMenu(key, it) }
+                MenuChange(date, before, readDay(date).meals)
+            }.filter { it.before != it.after }
         }
 
     private suspend fun readDay(date: LocalDate): DayMenu {
@@ -54,6 +69,7 @@ internal class MenuRepository(
     }
 
     private suspend fun putMenu(key: String, meals: List<Meal>) {
+        dao.deleteMenu(key)
         dao.putMeals(meals.mapIndexed { index, meal ->
             MenuMeal(
                 // Eski sürümlerden kalan yemek başı fiyat sütunları artık kullanılmaz (menü tek fiyat).

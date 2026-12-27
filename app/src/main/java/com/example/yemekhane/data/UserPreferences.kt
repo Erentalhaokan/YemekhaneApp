@@ -3,7 +3,10 @@ package com.example.yemekhane.data
 import android.content.Context
 import android.content.SharedPreferences
 
-/** Favoriler, yemek puanları, alerjen seçimi ve bildirim ayarları; yalnızca bu cihazda saklanır. */
+/**
+ * Favoriler, yemek puanları, alerjen seçimi ve bildirim ayarları yalnızca bu cihazda saklanır.
+ * Menü ücreti ve yoğunluk tahminleri sunucudaki değerlerin son eşitlenen kopyasıdır.
+ */
 internal class UserPreferences(context: Context) {
     val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -64,7 +67,7 @@ internal class UserPreferences(context: Context) {
         set(value) = prefs.edit().putInt(KEY_QUIET_THRESHOLD, value.coerceIn(5, 100)).apply()
 
     /**
-     * 11:00–14:00 arasındaki 9 dilimin tahmini doluluk yüzdeleri. Personel Menü Yönetimi'nden düzeltir;
+     * 11:00–14:00 arasındaki 9 dilimin tahmini doluluk yüzdeleri. Yetkili Menü Yönetimi'nden düzeltir;
      * kayıt yoksa ya da bozuksa varsayılan tahminler kullanılır.
      */
     var slotPercents: List<Int>

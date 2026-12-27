@@ -78,10 +78,11 @@ TÜRKÇE VE İNGİLİZCE
 • Widget ve bildirimler de seçtiğin dilde; yemek adları menüdeki gibi Türkçe kalır
 
 GİZLİLİĞE SAYGILI
-• İnternet bağlantısı gerektirmez, internet izni istemez
-• Hesap açma, reklam ve veri toplama yoktur; tercihlerin geliştiriciye gönderilmez
+• Menü, favoriler ve widget internetsiz de çalışır
+• Menü için hesap gerekmez; reklam ve analiz yoktur
+• Bakiye sunucuda doğrulanır, telefondaki veritabanı şifrelidir
 
-Bu beta sürümünde menü örnek veridir, yoğunluk yüzdeleri tahminidir. Öğrenci menü ücreti 2026 için 40 ₺, personel ücreti tahminidir. Hesabım'daki bakiye ve yüklemeler denemedir, gerçek ödeme alınmaz. Uygulamada bir yetkili ekranı bulunur; ancak sunucu bağlantısı olmadığından burada yapılan menü ve yoğunluk tahmini değişiklikleri yalnızca o cihazda görünür, sakin yemekhane ve favori yemek bildirimleri de yalnızca o cihazda üretilir. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
+Bu beta sürümünde menü örnek veridir, yoğunluk yüzdeleri tahminidir. Öğrenci menü ücreti 2026 için 40 ₺, personel ücreti tahminidir. Hesabım'daki bakiye denemedir: yükleme bir taleptir, yetkili onaylayınca eklenir ve gerçek ödeme alınmaz. Öğrenci ve yetkili hesaplarını yönetici açar. Alerjen bilgileri tıbbi güvenlik garantisi vermez; ciddi bir alerjin varsa yemekhane görevlisine danış.
 
 Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 ```
@@ -89,6 +90,17 @@ Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 **Sürüm notları** (en fazla 500 karakter):
 
 <!-- surum-notu -->
+```text
+1.1
+• Giriş ve yetki artık sunucuda doğrulanır
+• Bakiye sunucuda; yükleme talebi yetkili onayıyla eklenir
+• Menü ve ücret değişiklikleri bütün telefonlara ulaşır
+• Telefondaki veritabanı şifrelendi
+• Menü ve widget internetsiz çalışmaya devam eder
+```
+
+1.0 notu (önceki sürüm):
+
 ```text
 1.0
 • Yoğunluk: 11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluğu ve en sakin dilim
@@ -106,7 +118,7 @@ Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 | Öğe | Play şartı | Durum |
 |---|---|---|
 | Uygulama simgesi | 512×512 PNG, en fazla 1 MB | ✅ [`magaza-gorselleri/ikon-512.png`](../magaza-gorselleri/ikon-512.png): uygulamanın uyarlanabilir simgesinin vektör çiziminden (`ic_launcher_foreground.xml`, terrakota #B8431F, krem #FFF4E8) üretildi; köşeleri Play yuvarlar |
-| Öne çıkan grafik | 1024×500 PNG/JPG | ✅ [`magaza-gorselleri/one-cikan-1024x500.png`](../magaza-gorselleri/one-cikan-1024x500.png): simge, "Bugün yemekhanede ne var?" sloganı, "İnternetsiz çalışır". Uygulamada olmayan bir özellik yazmaz; yoğunluk "tahmini" olarak geçer |
+| Öne çıkan grafik | 1024×500 PNG/JPG | ✅ [`magaza-gorselleri/one-cikan-1024x500.png`](../magaza-gorselleri/one-cikan-1024x500.png): simge, "Bugün yemekhanede ne var?" sloganı, "İnternetsiz çalışır" (menü ve widget için 1.1'de de doğru). Uygulamada olmayan bir özellik yazmaz; yoğunluk "tahmini" olarak geçer |
 | Telefon ekran görüntüleri | 2–8 adet, 16:9 veya 9:16, kenarları 320–3840 px | ✅ 8 adet, 1080×1920 (9:16), `ekran-goruntuleri/`, sürüm 1.0 (21.12.2026) |
 
 Ekran görüntüleri ve sırası (hepsi Türkçe arayüz, emülatör saati Pazartesi 21.12.2026 12:10, örnek veri):
@@ -115,7 +127,7 @@ Ekran görüntüleri ve sırası (hepsi Türkçe arayüz, emülatör saati Pazar
 2. [`2-yogunluk.png`](../ekran-goruntuleri/2-yogunluk.png): Toplam kalori ve tek menü ücreti (40 / 80 ₺), tahmini yoğunluk kartı, 20 dakikalık dilim grafiği, favoriye göre en sakin dilim önerisi
 3. [`3-haftalik-menu.png`](../ekran-goruntuleri/3-haftalik-menu.png): Haftalık menü, "Bu hafta sevdiklerin"
 4. [`4-favoriler.png`](../ekran-goruntuleri/4-favoriler.png): Favoriler
-5. [`5-hesabim-ogrenci.png`](../ekran-goruntuleri/5-hesabim-ogrenci.png): Öğrenci girişiyle bakiye ve son işlemler (deneme verisi)
+5. [`5-hesabim-ogrenci.png`](../ekran-goruntuleri/5-hesabim-ogrenci.png): Öğrenci girişiyle bakiye ve son işlemler (deneme verisi). ⚠️ 1.0'ın ekranı; 1.1 yüklenmeden yeniden çekilmeli
 6. [`6-ayarlar.png`](../ekran-goruntuleri/6-ayarlar.png): Dil ve bildirim ayarları
 7. [`7-ayarlar-alerjen.png`](../ekran-goruntuleri/7-ayarlar-alerjen.png): Alerjen tercihleri (Gluten, Süt seçili)
 8. [`8-widget.png`](../ekran-goruntuleri/8-widget.png): Ana ekran widget'ı, hizmet saatinde
@@ -133,9 +145,9 @@ URL: https://erentalhaokan.github.io/YemekhaneApp/
 | Alan | Değer |
 |---|---|
 | Talimat adı | Yetkili (personel) ekranı |
-| Kullanıcı adı | `1001` |
-| Şifre | `4321` |
-| Açıklama | Hesabım → Yetkili Girişi. Menü Yönetimi ekranında menü, alerjen ve 20 dakikalık dilimlerin yoğunluk tahminleri düzenlenir. Öğrenci girişi: `2026001` / `1234`. Bunlar uygulamaya gömülü deneme hesaplarıdır; gerçek kullanıcı verisi yoktur. |
+| Kullanıcı adı | Yönetici betiğiyle açtığınız yetkili numarası |
+| Şifre | Yalnızca Play Console'a yazın; bu depo herkese açıktır |
+| Açıklama | Hesabım → Yetkili Girişi. Menü Yönetimi ekranında menü, alerjen ve 20 dakikalık dilimlerin yoğunluk tahminleri düzenlenir. Yükleme Talepleri ekranında öğrenci talepleri onaylanır. Öğrenci girişi için ikinci bir talimat ekleyin. Hesaplar inceleme için açılmış deneme hesaplarıdır. |
 
 ### Reklamlar
 Uygulama reklam içermiyor: **Hayır**.
@@ -148,18 +160,23 @@ Beklenen sonuç: **PEGI 3 / Herkes**.
 Hedef yaş grubu: **18 ve üzeri** (üniversite öğrencileri ve personel). Uygulama çocuklara yönelik değildir ve çocukların ilgisini çekecek biçimde tasarlanmamıştır.
 
 ### Veri güvenliği
-Uygulama `INTERNET` izni istemez; Room veritabanı ve SharedPreferences yalnızca cihazda kullanılır. Bu yüzden form cevapları:
+1.1 ile **değişti**: giriş ve bakiye sunucuya (Firebase) gittiği için 1.0'daki "Hayır" cevabı artık doğru değildir. Form, 1.1 yayımlanmadan önce güncellenmelidir:
 
 | Soru | Cevap |
 |---|---|
-| Uygulama, gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Hayır** |
-| Tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | Veri aktarılmadığı için uygulanamaz (form "Hayır" seçildiğinde bu soru sorulmaz) |
-| Kullanıcılar verilerinin silinmesini isteyebilir mi? | Veriler yalnızca cihazdadır; uygulama kaldırılınca silinir |
+| Uygulama, gerekli kullanıcı veri türlerinden herhangi birini topluyor veya paylaşıyor mu? | **Evet** (toplanıyor; paylaşılmıyor. Firebase hizmet sağlayıcıdır, paylaşım sayılmaz) |
+| Tüm kullanıcı verileri aktarım sırasında şifreleniyor mu? | **Evet** (HTTPS) |
+| Hesap oluşturma yöntemi | Uygulama içinden hesap oluşturulmaz; hesabı yönetici açar |
+| Kullanıcılar verilerinin silinmesini isteyebilir mi? | **Evet**, gizlilik politikasındaki iletişim adresinden |
+| Kişisel bilgiler → Kullanıcı kimlikleri | Toplanır (öğrenci/personel numarası) · isteğe bağlı · Hesap yönetimi, Uygulama işlevselliği |
+| Finansal bilgiler → Diğer finansal bilgiler | Toplanır (yemekhane bakiyesi ve hareketleri) · isteğe bağlı · Uygulama işlevselliği |
+| Diğer türler (konum, kişiler, fotoğraf, analiz…) | Toplanmaz |
 
 Uygulamanın istediği izinler ve gerekçeleri:
 
 | İzin | Neden |
 |---|---|
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Güncel menüyü almak, giriş ve bakiye işlemleri |
 | `POST_NOTIFICATIONS` | Günün menüsü, sakin yemekhane ve favori yemek bildirimleri (Android 13+ çalışma zamanında sorulur) |
 | `RECEIVE_BOOT_COMPLETED` | Telefon yeniden başlayınca günlük menü bildirim alarmını yeniden kurmak |
 
@@ -167,7 +184,7 @@ Uygulamanın istediği izinler ve gerekçeleri:
 | Beyan | Cevap |
 |---|---|
 | Kamu kurumu uygulaması | Hayır |
-| Finansal özellikler | Uygulama finansal hizmet sunmaz (Hesabım'daki bakiye ve işlemler örnek verilerdir; "Bakiye Yükle" yalnızca deneme tutarı ekler, ödeme alınmaz) |
+| Finansal özellikler | Uygulama finansal hizmet sunmaz (Hesabım'daki bakiye yemekhane kartının deneme kaydıdır; "Bakiye Yükle" yalnızca yetkiliye talep gönderir, ödeme alınmaz) |
 | Sağlık uygulaması | [teyit et] Kalori ve alerjen bilgisi gösterir; tanı veya tedavi sunmaz. Play'in listesinde "Beslenme" seçeneğinin işaretlenip işaretlenmeyeceği formda kontrol edilir. |
 | Haber uygulaması | Hayır |
 

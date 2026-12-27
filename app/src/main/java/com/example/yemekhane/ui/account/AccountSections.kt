@@ -1,23 +1,22 @@
 package com.example.yemekhane.ui.account
 
-import com.example.yemekhane.data.DemoRole
+import com.example.yemekhane.data.Role
 
 /**
  * Hesabım'da kimin neyi gördüğü. Menü, yoğunluk, favoriler ve puanlama herkese açıktır; bakiye ve işlemler
- * kişisel olduğu için yalnızca öğrenci girişinden sonra, Menü Yönetimi yalnızca yetkiliye görünür.
+ * kişisel olduğu için yalnızca öğrenci girişinden sonra, yönetim ekranları yalnızca yetkiliye görünür.
+ * Bu yalnızca ekran düzenidir: yetkiyi her işlemde sunucu denetler (firebase/firestore.rules).
  */
 internal data class AccountSections(
     val loginPrompt: Boolean,
     val wallet: Boolean,
-    val studentNumber: String?,
-    val menuManagement: Boolean,
+    val management: Boolean,
     val signOut: Boolean
 )
 
-internal fun accountSections(role: DemoRole?) = AccountSections(
+internal fun accountSections(role: Role?) = AccountSections(
     loginPrompt = role == null,
-    wallet = role == DemoRole.STUDENT,
-    studentNumber = DemoRole.STUDENT.number.takeIf { role == DemoRole.STUDENT },
-    menuManagement = role == DemoRole.STAFF,
+    wallet = role == Role.STUDENT,
+    management = role == Role.STAFF,
     signOut = role != null
 )

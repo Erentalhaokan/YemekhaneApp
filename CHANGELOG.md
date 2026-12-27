@@ -1,5 +1,27 @@
 # Değişiklikler
 
+## 1.1 (versionCode 5) · 27.12.2026, güvenlik
+
+Ders hocasının üç güvenlik notu için hazırlandı. Kod donmasından sonraki tek kapsam değişikliğidir. Ayrıntı: [h6/guvenlik.md](h6/guvenlik.md).
+
+### Güvenlik
+- Yetkili ve öğrenci girişi sunucuda (Firebase Authentication) doğrulanır. Uygulamadaki sabit deneme numaraları ve parolaları kaldırıldı.
+- Rol ve yazma izni her istekte sunucu kurallarıyla denetlenir; uygulamadaki kontroller yalnızca ekranı düzenler.
+- Bakiye ve hareketler sunucuda tutulur. Cihazdaki kopya yalnızca çevrimdışı gösterim içindir.
+- Room veritabanı SQLCipher (AES-256) ile şifrelenir; anahtar Android Keystore ile korunur. Eski sürümden gelen veritabanı ilk açılışta, veri kaybetmeden şifrelenir.
+- Android yedeğine yalnızca kişisel tercihler girer; veritabanı, anahtarı ve oturum girmez.
+
+### Eklendi
+- Yetkili için "Yükleme Talepleri" ekranı: bekleyen talepler, onay ve ret.
+- Hesabım'da son güncelleme saati, talep durumu ve "Yenile" düğmesi; internet yokken son bilinen bakiye.
+- Menü, ücret ve yoğunluk tahminleri sunucudan eşitlenir: yetkilinin kaydı bütün cihazlara ve widget'a ulaşır. İnternet yoksa son eşitlenen veri kullanılır.
+
+### Değişti
+- "Bakiye Yükle" artık bakiyeyi doğrudan artırmaz; 100 ₺ ya da 200 ₺ için talep açar, yetkili onaylayınca bakiyeye eklenir.
+- Menü Yönetimi'nde kaydetmek internet ister. İki yetkili aynı günü düzenlerse sonraki kayıt öncekinin üstüne yazmaz; güncel menü yüklenir.
+- Uygulama `INTERNET` iznini ister. Menü, haftalık menü, favoriler ve widget internetsiz çalışmaya devam eder.
+- 1.0'da yalnızca bir telefonda yapılmış menü değişiklikleri, sunucuyla ilk eşitlemede yayımlanmış menüyle değişir.
+
 ## 1.0 (versionCode 4) · 20.12.2026, kod donması
 
 Final sürümü. Bundan sonra yalnızca hata düzeltmesi yapılır.

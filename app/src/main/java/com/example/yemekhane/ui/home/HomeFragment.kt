@@ -14,6 +14,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.yemekhane.R
 import com.example.yemekhane.data.Allergen
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
 import com.example.yemekhane.data.MenuRepository
@@ -33,6 +34,7 @@ import com.example.yemekhane.ui.common.hide
 import com.example.yemekhane.ui.common.showLoading
 import com.example.yemekhane.ui.common.showMessage
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -69,15 +71,18 @@ class HomeFragment : Fragment() {
         val owner = viewLifecycleOwner
         owner.lifecycleScope.launch {
             owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                var lastMenuDate: LocalDate? = null
-                while (true) {
-                    val date = Campus.today()
-                    if (date != lastMenuDate) {
-                        loadMenu(date)
-                        lastMenuDate = date
+                // Sunucudan yeni menü ya da ayar gelince (version) bekleme baştan başlar ve ekran hemen yenilenir.
+                CafeteriaSync.version.collectLatest {
+                    var lastMenuDate: LocalDate? = null
+                    while (true) {
+                        val date = Campus.today()
+                        if (date != lastMenuDate) {
+                            loadMenu(date)
+                            lastMenuDate = date
+                        }
+                        renderOccupancy(Instant.now())
+                        delay(30_000)
                     }
-                    renderOccupancy(Instant.now())
-                    delay(30_000)
                 }
             }
         }
@@ -141,7 +146,7 @@ class HomeFragment : Fragment() {
 
     /**
      * Yoğunluk kartı: o anki 20 dakikalık dilimin tahmini yüzdesi, günün en sakin dilimi ve 9 çubuklu grafik.
-     * Değerler ölçüm değil tahmindir; Menü Yönetimi'nden bu cihazda düzeltilebilir.
+     * Değerler ölçüm değil tahmindir; yetkili Menü Yönetimi'nden düzeltir.
      */
     private fun renderOccupancy(now: Instant) {
         val card = binding.occupancyCard

@@ -7,9 +7,9 @@
 | Öğrenciler (birincil) | Bugün ne var, ne kadar? | Bugün ekranı, ücret toplamı, haftalık menü, widget |
 | Alerjisi veya diyeti olanlar | Yemeğin neyi içerdiğini bilmek | 14 alerjen grubu, kişisel uyarı |
 | Akademik ve idari personel | Personel ücreti, öğle arası planı | Personel ücreti, haftalık menü |
-| Yemekhane yönetimi | Menü ve doluluğu duyurmak | Bu sürümde karşılığı yok: yetkili ekranı yalnızca kendi cihazına kaydeder. Personelin girdiği bilginin öğrencilere ulaşması için sunucu ve eşitleme gerekir (yol haritası) |
+| Yemekhane yönetimi | Menü ve doluluğu duyurmak | 1.1'den itibaren: yetkilinin girdiği menü, ücret ve tahminler sunucu üzerinden bütün telefonlara ulaşır. Yemekhane yönetimiyle henüz bir anlaşma yok |
 
-> **Önemli sınır:** Uygulama ağa bağlanmaz. Menü bu sürümde örnek veridir, yoğunluk ise 20 dakikalık dilimlerin tahminidir; ikisi de her telefonda ayrı tutulur. Tanıtım mesajları bu yüzden gerçek zamanlı doluluk ya da "güncel menü" vaat etmez; bu vaatler sunucu tarafı eklendikten sonraki sürüme bırakılır.
+> **Önemli sınır:** 1.0 ağa bağlanmıyordu; 1.1 menüyü sunucudan eşitler, ancak yemekhane yönetimi menüyü girmediği sürece görünen menü örnek veridir. Yoğunluk 20 dakikalık dilimlerin tahminidir. Tanıtım mesajları bu yüzden gerçek zamanlı doluluk ya da "resmî menü" vaat etmez.
 
 **Personalar:** Takvim, 1. haftanın üç personasına göre kuruldu: Zeynep (öğrenci, kısa öğle arası, bütçe), Mehmet Bey (idari personel, menüyü grupla paylaşır), Elif (çölyak, alerjen uyarısı). Ayrıntı: [H1 · personalar](../h1/README.md#4-üç-persona).
 
@@ -17,7 +17,7 @@
 
 > **"Bugün yemekhanede ne var? Telefonuna bak."**
 
-Destekleyen mesajlar: "Kalorisi ve fiyatı hazır", "Alerjenini seç, uyarı al", "Sıraya girmeden en sakin 20 dakikayı gör (tahmini)", "İnternetsiz çalışır, veri toplamaz".
+Destekleyen mesajlar: "Kalorisi ve fiyatı hazır", "Alerjenini seç, uyarı al", "Sıraya girmeden en sakin 20 dakikayı gör (tahmini)", "Menü ve widget internetsiz de açılır; menü için hesap gerekmez".
 
 ## Kanallar
 
@@ -28,7 +28,7 @@ Destekleyen mesajlar: "Kalorisi ve fiyatı hazır", "Alerjenini seç, uyarı al"
 | Bölüm ve sınıf WhatsApp/Telegram grupları | Kısa mesaj + 15 saniyelik ekran kaydı (Bugün ekranı → widget). Uygulamadaki **Paylaş** düğmesi günün menüsünü metin olarak gruba gönderir; her paylaşım uygulamayı tanıtır | 0 ₺ |
 | Sosyal medya (Instagram hikâye/gönderi) | Haftalık menüyü uygulama ekran görüntüsüyle paylaşmak; her gönderide indirme bağlantısı | 0 ₺ |
 | Ders ve proje sunumu | Sınıf içi demo; kapalı test bağlantısının paylaşılması | 0 ₺ |
-| Yemekhane yönetimi | Haftalık menüyü düzenli paylaşmaları için iş birliği; sunucu tarafı eklendiğinde menüyü uygulamadan girmeleri | 0 ₺ |
+| Yemekhane yönetimi | Haftalık menüyü düzenli paylaşmaları için iş birliği; yetkili hesabıyla menüyü uygulamadan girmeleri | 0 ₺ |
 
 Toplam bütçe: yalnızca afiş baskısı (öneri: en fazla 10 adet A4).
 
@@ -62,8 +62,8 @@ Her hafta sonu ölçümler aşağıdaki "Gerçekleşen" sütununa yazılır; bir
 
 | Seçenek | Neden seçilmedi / seçildi |
 |---|---|
-| **Ücretsiz (seçilen)** | Hedef kitle öğrenci ve bütçesi sınırlı; kampüs uygulamasında ücret kullanıcıyı ilk anda kaybettirir. Uygulama sunucusuz olduğu için işletme maliyeti yok (yalnızca Play geliştirici hesabı) |
-| Reklam | Reklam SDK'sı INTERNET izni ve reklam kimliği ister; "internetsiz, veri toplamaz" vaadi ve Veri güvenliği formu bozulur. Küçük ekranlı widget'ta yer yok |
+| **Ücretsiz (seçilen)** | Hedef kitle öğrenci ve bütçesi sınırlı; kampüs uygulamasında ücret kullanıcıyı ilk anda kaybettirir. Sunucu Firebase'in ücretsiz katmanında (Spark) çalışır; tek sabit gider Play geliştirici hesabıdır |
+| Reklam | Reklam SDK'sı reklam kimliği toplar; gizlilik politikası ve Veri güvenliği formundaki "reklam için veri kullanılmaz" beyanı bozulur. Küçük ekranlı widget'ta yer yok |
 | Abonelik | Uygulamanın sunduğu değer (menü, ücret, tahmini yoğunluk) aylık ödeme gerektirecek kadar büyük değil; öğrenci bunu ücretsiz kanallardan (pano, grup) öğrenebilir |
 
 Gelecek için olası gelir: üniversite ya da yemekhane işletmesiyle kurumsal iş birliği (menünün resmî olarak uygulamadan yayınlanması, sunucu masrafının kurumca karşılanması). Bu sürümde vaat edilmez.
@@ -72,7 +72,7 @@ Gelecek için olası gelir: üniversite ya da yemekhane işletmesiyle kurumsal i
 
 - **Pazartesi gönderisi:** "Bu haftanın menüsü" (haftalık ekran görüntüsü) + bağlantı.
 - **Kısa video:** Telefonun ana ekranındaki widget'a bakıp menüyü görmek, sonra widget'a dokunup uygulamayı açmak.
-- **"Biliyor muydun?":** Alerjen uyarısının nasıl çalıştığı; uygulamanın internet izni olmadığı.
+- **"Biliyor muydun?":** Alerjen uyarısının nasıl çalıştığı; menünün ve widget'ın internetsiz de açıldığı.
 - **Afiş metni:** "Yemeğe gitmeden önce bak · Yemekhane uygulaması · QR'ı okut".
 
 ## Hedefler ve ölçütler (öneri)
@@ -92,7 +92,7 @@ Aşağıdaki sayılar ilk yayın için **öneri** niteliğindedir; gerçek değe
 
 | Risk | Etkisi | Önlem |
 |---|---|---|
-| Menü verisi örnek, yoğunluk tahmini; uygulama ağa bağlanmadığı için personelin girdiği bilgi öğrencilere ulaşmıyor | Kullanıcı gerçek menüyü göremez, kötü yorum | Mağaza metninde açıkça belirtildi; üretim yayınından önce menüyü dağıtacak bir sunucu/eşitleme katmanı (ör. Firebase) eklenmesi yol haritasında ilk madde |
+| Yemekhane yönetimi menüyü girmezse menü örnek veri olarak kalır; yoğunluk tahminidir | Kullanıcı gerçek menüyü göremez, kötü yorum | Mağaza metninde açıkça belirtildi; menüyü dağıtan sunucu 1.1'de eklendi (Firebase); üretim yayınından önce menüyü girecek yetkilinin belirlenmesi gerekir |
 | Kapalı testte yeterli testçi bulunamaması | Üretime çıkış gecikir | Testçileri birkaç farklı gruptan toplamak, hatırlatma mesajı |
 | Bildirimlerin bazı telefonlarda gecikmesi (pil tasarrufu) | "Bildirim gelmiyor" yorumları | Gerçek cihaz testleri (S6, S7), SSS notu |
 | Yalnızca Android | iPhone kullanıcıları kapsam dışı | Widget ekran görüntüsüyle haftalık menü paylaşımı herkese ulaşır |

@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.yemekhane.R
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.favoriteDays
@@ -48,7 +49,7 @@ class FavoritesFragment : Fragment() {
 
         val owner = viewLifecycleOwner
         owner.lifecycleScope.launch {
-            owner.repeatOnLifecycle(Lifecycle.State.STARTED) { load() }
+            owner.repeatOnLifecycle(Lifecycle.State.STARTED) { CafeteriaSync.version.collect { load() } }
         }
     }
 

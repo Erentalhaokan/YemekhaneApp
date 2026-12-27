@@ -100,12 +100,46 @@
                     android:textStyle="bold"
                     tools:text="187.50 ₺" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/top_up_button"
+                <TextView
+                    android:id="@+id/balance_status"
+                    style="@style/TextAppearance.Material3.BodySmall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:textColor="@color/on_primary_container"
+                    tools:text="Güncellendi: 27 Ara 12:40" />
+
+                <TextView
+                    android:id="@+id/top_up_status"
+                    style="@style/TextAppearance.Material3.BodyMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/on_primary_container"
+                    android:visibility="gone"
+                    tools:text="100,00 ₺ yükleme talebin yetkili onayı bekliyor."
+                    tools:visibility="visible" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/topup_button" />
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/top_up_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/topup_button" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/refresh_balance"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/refresh" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -124,6 +158,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="@string/menu_management"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/top_up_requests"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/topup_requests"
             android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton

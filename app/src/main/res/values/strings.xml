@@ -23,14 +23,12 @@
     <string name="login_password">Şifre</string>
     <string name="sign_in">Giriş Yap</string>
     <string name="sign_out">Çıkış Yap</string>
-    <string name="demo_credentials">Deneme hesabı · Numara: %1$s · Şifre: %2$s</string>
     <string name="login_missing">Bu alanı doldurun.</string>
     <string name="login_incorrect">Numara veya şifre yanlış.</string>
-    <string name="student_session">Öğrenci deneme oturumu açık.</string>
     <string name="student_number_format">Öğrenci No: %1$s</string>
     <string name="login_prompt_title">Bakiyen ve harcamaların</string>
-    <string name="login_prompt_body">Bakiyeni görmek, yükleme yapmak ve son harcamalarını izlemek için öğrenci girişi yap. Menü ve yoğunluk girişsiz de açık.</string>
-    <string name="staff_session">Yetkili deneme oturumu açık.</string>
+    <string name="login_prompt_body">Bakiyeni görmek, yükleme talebi açmak ve son harcamalarını izlemek için öğrenci girişi yap. Menü ve yoğunluk girişsiz de açık.</string>
+    <string name="staff_session">Yetkili oturumu açık · No: %1$s</string>
     <string name="menu_management">Menü Yönetimi</string>
     <string name="select_date">Tarih seç</string>
     <string name="selected_date">Tarih: %1$s</string>
@@ -44,12 +42,12 @@
     <string name="staff_price">Personel ücreti (₺)</string>
     <string name="meal_invalid">Yemek adı ve kategoriyi doldurun. Kalori için geçerli, sıfır veya pozitif bir değer girin.</string>
     <string name="menu_price_title">Menü ücreti</string>
-    <string name="menu_price_desc">Menü tek fiyattır; kart okutulunca bakiyeden bu tutar düşer. Değerler yalnızca bu cihazda saklanır.</string>
+    <string name="menu_price_desc">Menü tek fiyattır; kart okutulunca bakiyeden bu tutar düşer. Kaydedince herkesin uygulamasında güncellenir.</string>
     <string name="menu_price_save">Ücreti kaydet</string>
-    <string name="menu_price_saved">Menü ücreti bu cihazda kaydedildi.</string>
+    <string name="menu_price_saved">Menü ücreti kaydedildi.</string>
     <string name="menu_price_invalid">İki ücret için de sıfırdan büyük bir tutar girin (ör. 40 ya da 42,50).</string>
     <string name="save">Kaydet</string>
-    <string name="menu_saved">Menü bu cihazda kaydedildi.</string>
+    <string name="menu_saved">Menü kaydedildi ve yayımlandı.</string>
     <string name="menu_loading">Menü yükleniyor…</string>
     <string name="menu_unavailable">Menü açılamadı.</string>
     <string name="menu_save_failed">Menü kaydedilemedi. Tekrar deneyin.</string>
@@ -78,10 +76,10 @@
     <string name="occupancy_no_percent">–</string>
     <string name="widget_occupancy_summary">%1$s, %2$s arası tahmini</string>
     <string name="slot_estimates_title">Yoğunluk tahminleri</string>
-    <string name="slot_estimates_desc">11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini doluluk yüzdeleri. Değerler yalnızca bu cihazda saklanır.</string>
+    <string name="slot_estimates_desc">11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini doluluk yüzdeleri. Kaydedince herkesin uygulamasında güncellenir.</string>
     <string name="slot_estimates_save">Tahminleri kaydet</string>
     <string name="slot_estimates_reset">Varsayılan tahminlere dön</string>
-    <string name="slot_estimates_saved">Tahminler bu cihazda kaydedildi.</string>
+    <string name="slot_estimates_saved">Tahminler kaydedildi.</string>
     <string name="slot_estimates_reset_done">Varsayılan tahminler geri yüklendi.</string>
     <string name="slot_estimates_invalid">Her dilim için 0 ile 100 arasında bir sayı girin.</string>
     <string name="slot_estimates_invalid_field">0–100</string>
@@ -175,13 +173,13 @@
     <string name="notify_threshold">Eşik: %%%1$d</string>
     <string name="notify_favorite_label">Favori yemek menüye eklenince</string>
     <string name="notify_favorite_desc">Favorin bugün ya da sonraki günlerin menüsüne girerse haber verir.</string>
-    <string name="notify_scope_note">Yoğunluk ve menü değişikliği bildirimleri bu cihazdaki kayıtlara göre çalışır; sunucu bağlantısı yoktur.</string>
+    <string name="notify_scope_note">Menü ve yoğunluk tahminleri internet varken sunucudan yenilenir. Çevrimdışıyken bildirimler bu cihazdaki son bilgilere göre çalışır.</string>
     <string name="notify_permission_denied">Bildirim izni verilmedi. Bildirim almak için sistem ayarlarından izin ver.</string>
     <string name="notify_open_settings">Ayarları aç</string>
     <string name="settings_allergens">Alerjen tercihlerim</string>
     <string name="settings_allergens_desc">Seçtiğin alerjenleri içeren yemeklerde uyarı gösterilir.</string>
     <string name="settings_about">Hakkında</string>
-    <string name="settings_about_text">Yemekhane %1$s · Çevrimdışı çalışır; menü, tercihler ve yoğunluk tahminleri bu cihazda saklanır.</string>
+    <string name="settings_about_text">Yemekhane %1$s · Menü internet varken sunucudan yenilenir, çevrimdışıyken son hâliyle açılır. Bu cihazdaki veritabanı şifrelidir.</string>
 
     <string name="channel_menu">Günün menüsü</string>
     <string name="channel_quiet">Sakin yemekhane</string>
@@ -199,6 +197,38 @@
     <string name="undo">Geri al</string>
     <string name="tx_top_up">Bakiye Yükleme</string>
     <string name="tx_meal">Öğlen Yemeği</string>
-    <string name="topup_title">Bakiye yükle (deneme)</string>
-    <string name="topup_done">%1$s yüklendi. Deneme sürümü: gerçek ödeme alınmadı.</string>
+    <string name="topup_title">Yükleme talebi (gerçek ödeme alınmaz)</string>
+
+    <!-- Sunucu, oturum ve bakiye talepleri -->
+    <string name="login_wrong_role">Bu hesap bu giriş türü için yetkili değil.</string>
+    <string name="login_too_many">Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.</string>
+    <string name="server_not_configured">Bu sürüm bir sunucuya bağlı değil; giriş ve kayıt işlemleri kapalı.</string>
+    <string name="server_offline">Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.</string>
+    <string name="server_denied">Sunucu bu işlemi reddetti. Hesabınızın yetkisi yok ya da kayıt değişmiş.</string>
+    <string name="server_changed">Bu kayıt az önce başka biri tarafından değiştirildi. Güncel hâli yüklendi.</string>
+    <string name="server_failed">İşlem tamamlanamadı. Tekrar deneyin.</string>
+    <string name="saving">Kaydediliyor…</string>
+    <string name="refresh">Yenile</string>
+    <string name="menu_full">Bir günde en çok %1$d yemek olabilir.</string>
+    <string name="updated_at_pattern" translatable="false">d MMM HH:mm</string>
+    <string name="balance_updated">Güncellendi: %1$s</string>
+    <string name="balance_stale">%1$s Son bilinen bakiye: %2$s</string>
+    <string name="topup_pending">%1$s yükleme talebin yetkili onayı bekliyor.</string>
+    <string name="topup_approved">%1$s yükleme talebin onaylandı.</string>
+    <string name="topup_rejected">%1$s yükleme talebin reddedildi.</string>
+    <string name="topup_sent">%1$s için talep gönderildi. Yetkili onaylayınca bakiyene eklenir.</string>
+    <string name="topup_requests">Yükleme Talepleri</string>
+    <string name="requests_desc">Tutarı ödeme noktasında teslim aldıktan sonra onayla. Onay, öğrencinin bakiyesini sunucuda artırır.</string>
+    <string name="requests_empty_title">Bekleyen talep yok</string>
+    <string name="requests_empty_text">Öğrenciler yükleme talebi açınca burada görünür.</string>
+    <string name="request_approve">Onayla</string>
+    <string name="request_reject">Reddet</string>
+    <string name="request_approve_cd">%1$s numaralı öğrencinin %2$s talebini onayla</string>
+    <string name="request_reject_cd">%1$s numaralı öğrencinin %2$s talebini reddet</string>
+    <string name="request_approve_title">Talebi onayla?</string>
+    <string name="request_reject_title">Talebi reddet?</string>
+    <string name="request_approve_text">%1$s numaralı öğrencinin bakiyesine %2$s eklenecek.</string>
+    <string name="request_reject_text">%1$s numaralı öğrencinin %2$s talebi reddedilecek; bakiyesi değişmez.</string>
+    <string name="request_approved">Talep onaylandı, bakiye güncellendi.</string>
+    <string name="request_rejected">Talep reddedildi.</string>
 </resources>

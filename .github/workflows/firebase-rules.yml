@@ -1,0 +1,38 @@
+name: Sunucu kuralları
+
+# Firestore güvenlik kuralları yerel emülatörde sınanır; gerçek projeye bağlanmaz, gizli anahtar gerekmez.
+on:
+  push:
+    branches: [main]
+    paths: ['firebase/**', '.github/workflows/firebase-rules.yml']
+  pull_request:
+    paths: ['firebase/**', '.github/workflows/firebase-rules.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: firebase
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: firebase/package-lock.json
+
+      - run: npm ci
+
+      - name: Yetki, bakiye ve veri doğrulama testleri
+        run: npm test

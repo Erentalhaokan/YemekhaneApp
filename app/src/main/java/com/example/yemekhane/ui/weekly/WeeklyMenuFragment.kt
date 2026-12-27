@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.yemekhane.R
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.bestRatedThisWeek
@@ -61,7 +62,7 @@ class WeeklyMenuFragment : Fragment() {
 
         val owner = viewLifecycleOwner
         owner.lifecycleScope.launch {
-            owner.repeatOnLifecycle(Lifecycle.State.STARTED) { load() }
+            owner.repeatOnLifecycle(Lifecycle.State.STARTED) { CafeteriaSync.version.collect { load() } }
         }
     }
 

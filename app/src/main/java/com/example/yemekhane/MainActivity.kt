@@ -11,9 +11,12 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.UserPreferences
 import com.example.yemekhane.data.favoriteDays
@@ -56,6 +59,9 @@ class MainActivity : AppCompatActivity() {
             WindowInsetsCompat.CONSUMED
         }
         ViewCompat.requestApplyInsets(binding.root)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { CafeteriaSync.version.collect { refreshFavoritesBadge() } }
+        }
 
         val host = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = host.navController
@@ -70,6 +76,7 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         UserPreferences(this).prefs.registerOnSharedPreferenceChangeListener(favoritesListener)
         refreshFavoritesBadge()
+        lifecycleScope.launch { CafeteriaSync.onForeground(this@MainActivity) }
     }
 
     override fun onStop() {
@@ -115,6 +122,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
-        val hiddenNavDestinations = setOf(R.id.studentLoginFragment, R.id.menuManagementFragment, R.id.settingsFragment)
+        val hiddenNavDestinations = setOf(
+            R.id.studentLoginFragment, R.id.menuManagementFragment, R.id.topUpRequestsFragment, R.id.settingsFragment
+        )
     }
 }

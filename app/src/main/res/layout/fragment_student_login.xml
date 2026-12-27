@@ -26,12 +26,6 @@
             android:accessibilityHeading="true"
             android:text="@string/student_login" />
 
-        <TextView
-            android:id="@+id/demo_hint"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
-
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/login_number_layout"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -61,8 +55,9 @@
                 android:id="@+id/login_password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="numberPassword"
-                android:maxLength="12"
+                android:importantForAutofill="no"
+                android:inputType="textPassword"
+                android:maxLength="64"
                 android:saveEnabled="false" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -72,5 +67,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/sign_in" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/login_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/primary" />
     </LinearLayout>
 </ScrollView>

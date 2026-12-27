@@ -13,6 +13,7 @@ import android.widget.RemoteViews
 import androidx.navigation.NavDeepLinkBuilder
 import com.example.yemekhane.MainActivity
 import com.example.yemekhane.R
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.DayMenu
 import com.example.yemekhane.data.MealPrices
@@ -47,6 +48,8 @@ class TodayWidgetProvider : AppWidgetProvider() {
                 val repository = MenuRepository(appContext)
                 manager.updateAppWidget(ids, buildViews(appContext, repository))
                 scheduleRefresh(appContext, nextWidgetRefresh(Instant.now()))
+                // Widget Room'u hemen gösterdi; sunucuda yeni menü varsa eşitleme widget'ı yeniden çizdirir.
+                CafeteriaSync.inBackground(appContext)
             } finally {
                 pending.finish()
             }

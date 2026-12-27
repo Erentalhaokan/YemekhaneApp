@@ -62,14 +62,31 @@ class MigrationAndPrefsTest {
     }
 
     @Test
+    fun migrationToVersionFourAddsAnEmptyAccountCopyAndKeepsMeals() {
+        val name = "migration4-${System.nanoTime()}.db"
+        helper.createDatabase(name, 3).apply {
+            execSQL("INSERT INTO meals (menuKey, position, name, category, calorie, studentPrice, staffPrice, allergens) VALUES ('2026-12-07', 0, 'Pilav', 'Ana', 300, 0, 0, NULL)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(name, 4, true, MIGRATION_3_4)
+        db.query("SELECT name FROM meals").use {
+            assertTrue(it.moveToFirst())
+            assertEquals("Pilav", it.getString(0))
+        }
+        db.query("SELECT * FROM account").use { assertFalse(it.moveToFirst()) }
+        db.close()
+    }
+
+    @Test
     fun verifiedAllergensSurviveASaveAndStayUnknownWhenNotEntered() = runBlocking {
         val database = Room.databaseBuilder(context, MenuDatabase::class.java, "allergen-${System.nanoTime()}.db").build()
         try {
             val repository = MenuRepository(database)
             val date = LocalDate.of(2026, 12, 2)
-            assertTrue(repository.saveMeal(date, 0, Meal("A", "Ana", 1, setOf(Allergen.MILK, Allergen.EGG))))
-            assertTrue(repository.saveMeal(date, 1, Meal("B", "Ana", 1, emptySet())))
-            assertTrue(repository.saveMeal(date, 2, Meal("C", "Ana", 1, null)))
+            val saved = listOf(
+                Meal("A", "Ana", 1, setOf(Allergen.MILK, Allergen.EGG)), Meal("B", "Ana", 1, emptySet()), Meal("C", "Ana", 1, null)
+            )
+            assertTrue(repository.saveMenu(date, saved))
             val meals = requireNotNull(repository.getDayMenu(date)).meals
             assertEquals(setOf(Allergen.MILK, Allergen.EGG), meals[0].allergens)
             assertEquals(emptySet<Allergen>(), meals[1].allergens)

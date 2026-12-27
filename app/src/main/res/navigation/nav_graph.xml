@@ -54,4 +54,9 @@
         android:name="com.example.yemekhane.ui.account.MenuManagementFragment"
         android:label="@string/menu_management" />
 
+    <fragment
+        android:id="@+id/topUpRequestsFragment"
+        android:name="com.example.yemekhane.ui.account.TopUpRequestsFragment"
+        android:label="@string/topup_requests" />
+
 </navigation>

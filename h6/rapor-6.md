@@ -1,6 +1,6 @@
 # Haftalık Rapor – Hafta 6 (kapanış raporu)
 
-> Hocaya gönderilen PDF sürümü öğrenci numarasını da içerir; bu dosya aynı içeriğin depodaki hâlidir.
+> Hocaya gönderilen PDF sürümü öğrenci numarasını da içerir; bu dosya aynı içeriğin depodaki hâlidir. Rapor 1.0'ı anlatır; teslimden sonra hocanın güvenlik notları için hazırlanan 1.1: [guvenlik.md](guvenlik.md).
 
 **Öğrenci:** Eren Talha Okan **Proje:** YemekhaneApp (Muş Alparslan Üniversitesi yemekhanesi) **Tarih:** 25.12.2026
 

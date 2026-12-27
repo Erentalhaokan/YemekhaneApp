@@ -1,44 +1,32 @@
 package com.example.yemekhane.ui.account
 
-import com.example.yemekhane.data.DemoRole
+import com.example.yemekhane.data.Role
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AccountSectionsTest {
 
     @Test
     fun signedOutSeesOnlyTheLoginPromptNotTheBalance() {
-        val sections = accountSections(null)
-
-        assertTrue(sections.loginPrompt)
-        assertFalse(sections.wallet)
-        assertFalse(sections.menuManagement)
-        assertFalse(sections.signOut)
-        assertNull(sections.studentNumber)
+        assertEquals(
+            AccountSections(loginPrompt = true, wallet = false, management = false, signOut = false),
+            accountSections(null)
+        )
     }
 
     @Test
-    fun studentSeesTheirNumberBalanceAndTransactions() {
-        val sections = accountSections(DemoRole.STUDENT)
-
-        assertTrue(sections.wallet)
-        assertEquals("2026001", sections.studentNumber)
-        assertTrue(sections.signOut)
-        assertFalse(sections.loginPrompt)
-        assertFalse(sections.menuManagement)
+    fun studentSeesBalanceAndTransactionsButNoManagement() {
+        assertEquals(
+            AccountSections(loginPrompt = false, wallet = true, management = false, signOut = true),
+            accountSections(Role.STUDENT)
+        )
     }
 
     @Test
-    fun staffSeesMenuManagementButNoStudentBalance() {
-        val sections = accountSections(DemoRole.STAFF)
-
-        assertTrue(sections.menuManagement)
-        assertTrue(sections.signOut)
-        assertFalse(sections.wallet)
-        assertFalse(sections.loginPrompt)
-        assertNull(sections.studentNumber)
+    fun staffSeesManagementButNoStudentBalance() {
+        assertEquals(
+            AccountSections(loginPrompt = false, wallet = false, management = true, signOut = true),
+            accountSections(Role.STAFF)
+        )
     }
 }

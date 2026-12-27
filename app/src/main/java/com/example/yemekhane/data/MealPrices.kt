@@ -3,7 +3,7 @@ package com.example.yemekhane.data
 /**
  * Yemekhanede menü tek fiyattır: kart okutulunca bakiyeden bu tutar düşer, yemeklerin ayrı fiyatı yoktur.
  * 2026 için öğrenci ücreti 40 ₺ (Muş Alparslan Üniversitesi); personel ücreti doğrulanmamış bir tahmindir.
- * Yetkili Menü Yönetimi'nden değiştirebilir; değerler yalnızca bu cihazda saklanır.
+ * Yetkili Menü Yönetimi'nden değiştirir; sunucudaki değer her cihaza eşitlenir, bu cihazda son hâli saklanır.
  */
 internal data class MealPrices(val student: Double, val staff: Double) {
     companion object {

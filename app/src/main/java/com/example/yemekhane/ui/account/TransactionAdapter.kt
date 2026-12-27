@@ -1,43 +1,41 @@
 package com.example.yemekhane.ui.account
 
-import com.example.yemekhane.R
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.yemekhane.R
 import com.example.yemekhane.data.Transaction
 import com.example.yemekhane.data.uiLocale
-import java.time.format.DateTimeFormatter
 import com.example.yemekhane.databinding.ItemTransactionBinding
+import java.time.format.DateTimeFormatter
 
-class TransactionAdapter(
-    private val transactions: List<Transaction>
-) : RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder>() {
+internal class TransactionAdapter : ListAdapter<Transaction, TransactionAdapter.Holder>(diff) {
 
-    inner class TransactionViewHolder(val binding: ItemTransactionBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    class Holder(val binding: ItemTransactionBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionViewHolder {
-        val binding = ItemTransactionBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return TransactionViewHolder(binding)
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+        Holder(ItemTransactionBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
-    override fun onBindViewHolder(holder: TransactionViewHolder, position: Int) {
-        val tx = transactions[position]
-        val context = holder.itemView.context
-        holder.binding.txDescription.setText(
-            if (tx.kind == Transaction.Kind.TOP_UP) R.string.tx_top_up else R.string.tx_meal
-        )
+    override fun onBindViewHolder(holder: Holder, position: Int) {
+        val tx = getItem(position)
+        val context = holder.binding.root.context
+        holder.binding.txDescription.setText(if (tx.kind == Transaction.Kind.TOP_UP) R.string.tx_top_up else R.string.tx_meal)
         holder.binding.txDate.text = tx.date.format(DateTimeFormatter.ofPattern("d MMM uuuu", context.uiLocale))
 
-        val sign = if (tx.amount >= 0) "+" else ""
-        holder.binding.txAmount.text = sign + String.format(context.uiLocale, context.getString(R.string.widget_price_format), tx.amount)
+        val incoming = tx.amountKurus >= 0
+        holder.binding.txAmount.text = (if (incoming) "+" else "") + context.formatLira(tx.amountKurus)
         holder.binding.txAmount.setTextColor(
-            if (tx.amount >= 0) androidx.core.content.ContextCompat.getColor(holder.itemView.context, R.color.occupancy_quiet)
-            else androidx.core.content.ContextCompat.getColor(holder.itemView.context, R.color.occupancy_busy)
+            ContextCompat.getColor(context, if (incoming) R.color.occupancy_quiet else R.color.occupancy_busy)
         )
     }
 
-    override fun getItemCount(): Int = transactions.size
+    private companion object {
+        val diff = object : DiffUtil.ItemCallback<Transaction>() {
+            override fun areItemsTheSame(a: Transaction, b: Transaction) = a.id == b.id
+            override fun areContentsTheSame(a: Transaction, b: Transaction) = a == b
+        }
+    }
 }

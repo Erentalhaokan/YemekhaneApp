@@ -6,6 +6,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.database.SQLException
+import com.example.yemekhane.data.CafeteriaSync
 import com.example.yemekhane.data.Campus
 import com.example.yemekhane.data.MenuRepository
 import com.example.yemekhane.data.UserPreferences
@@ -21,7 +22,7 @@ import java.time.Instant
 /**
  * İki inexact alarm: günün menüsü (hafta içi, ayarlı saatte) ve "yemekhane sakinleşince"
  * (tahmini doluluğu eşiğin altına inen ilk 20 dakikalık dilimin başında).
- * Alarmlar her tetiklenişte kendini yeniden kurar; sunucu isteği ya da sürekli çalışan servis yoktur.
+ * Alarmlar her tetiklenişte kendini yeniden kurar; sürekli çalışan servis yoktur.
  */
 internal object MenuReminder {
     const val ACTION = "com.example.yemekhane.MENU_REMINDER"
@@ -50,6 +51,7 @@ internal object MenuReminder {
     suspend fun fire(context: Context) {
         schedule(context) // yarının alarmı önce kurulur, bildirim başarısız olsa bile zincir kopmaz
         if (!UserPreferences(context).menuNotification) return
+        CafeteriaSync.inBackground(context) // bildirim, ulaşılabiliyorsa sunucudaki güncel menüyü yazsın
         try {
             MenuRepository(context).getDayMenu(Campus.today())?.takeIf { it.meals.isNotEmpty() }
                 ?.let { Notifier.postMenu(context, it) }

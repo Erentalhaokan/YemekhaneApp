@@ -1,0 +1,203 @@
+rules_version = '2';
+
+// YemekhaneApp sunucu kuralları. Yetki ve bakiye kararı burada verilir; uygulamadaki kontroller
+// yalnızca ekranı düzenler. Uygulama değiştirilse de bu kurallar Google sunucusunda çalışır.
+// Varsayılan kapalıdır: burada açıkça izin verilmeyen her okuma ve yazma reddedilir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- Kimlik ve rol ------------------------------------------------------
+    // Rol istemciden ya da jetondan değil, istemcinin yazamadığı accounts belgesinden okunur.
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/accounts/$(request.auth.uid))
+        && get(/databases/$(database)/documents/accounts/$(request.auth.uid)).data.role == role;
+    }
+
+    function isStaff() {
+      return hasRole('staff');
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Hesapları ve rolleri yalnızca yönetici betiği (Admin SDK) yazar.
+    match /accounts/{uid} {
+      allow get: if isOwner(uid);
+    }
+
+    // --- Bakiye -------------------------------------------------------------
+    // Bakiye tek yoldan değişir: yetkili, bekleyen bir talebi onaylar. Onay; talep, bakiye ve
+    // işlem kaydını aynı anda yazar. Üç kural birbirini denetler, biri eksikse hepsi reddedilir.
+
+    function requestPath(uid) {
+      return /databases/$(database)/documents/topUpRequests/$(uid);
+    }
+
+    function balancePath(uid) {
+      return /databases/$(database)/documents/balances/$(uid);
+    }
+
+    function transactionPath(uid, id) {
+      return /databases/$(database)/documents/balances/$(uid)/transactions/$(id);
+    }
+
+    // Bu yazma, uid'nin bekleyen talebini id'li işlemle tam talep tutarı kadar mı karşılıyor?
+    function isApproval(uid, id) {
+      let asked = get(requestPath(uid)).data;
+      let decided = getAfter(requestPath(uid)).data;
+      let before = get(balancePath(uid)).data;
+      let after = getAfter(balancePath(uid)).data;
+      return isStaff()
+        && asked.status == 'pending'
+        && decided.status == 'approved'
+        && decided.transactionId == id
+        && after.lastTransactionId == id
+        && after.amountKurus == before.amountKurus + asked.amountKurus
+        && !exists(transactionPath(uid, id))
+        && getAfter(transactionPath(uid, id)).data.amountKurus == asked.amountKurus;
+    }
+
+    match /balances/{uid} {
+      allow get: if isOwner(uid);
+      allow update: if request.resource.data.keys().hasOnly(['amountKurus', 'lastTransactionId', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && isApproval(uid, request.resource.data.lastTransactionId);
+
+      match /transactions/{id} {
+        allow get: if isOwner(uid);
+        allow list: if isOwner(uid) && request.query.limit <= 50;
+        // Hareketler silinmez ve değişmez; onayı veren yetkili burada kalıcı olarak yazılır.
+        allow create: if request.resource.data.keys().hasOnly(['kind', 'amountKurus', 'approvedBy', 'createdAt'])
+          && request.resource.data.kind == 'TOP_UP'
+          && request.resource.data.approvedBy == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && isApproval(uid, id);
+      }
+    }
+
+    // Öğrenci başına tek talep belgesi vardır: bekleyen talep varken yenisi açılamaz.
+    match /topUpRequests/{uid} {
+      function isNewRequest() {
+        let data = request.resource.data;
+        return isOwner(uid)
+          && hasRole('student')
+          && data.keys().hasOnly(['number', 'amountKurus', 'status', 'createdAt'])
+          && data.number == get(/databases/$(database)/documents/accounts/$(uid)).data.number
+          && data.amountKurus in [10000, 20000]
+          && data.status == 'pending'
+          && data.createdAt == request.time;
+      }
+
+      function changesOnly(fields) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+      }
+
+      function isDecision() {
+        return isStaff()
+          && resource.data.status == 'pending'
+          && request.resource.data.decidedBy == request.auth.uid
+          && request.resource.data.decidedAt == request.time;
+      }
+
+      allow get: if isOwner(uid) || isStaff();
+      allow list: if isStaff() && request.query.limit <= 50;
+      allow create: if isNewRequest();
+      allow update: if (resource.data.status != 'pending' && isNewRequest())
+        || (isDecision()
+          && request.resource.data.status == 'rejected'
+          && changesOnly(['status', 'decidedBy', 'decidedAt']))
+        || (isDecision()
+          && changesOnly(['status', 'transactionId', 'decidedBy', 'decidedAt'])
+          && isApproval(uid, request.resource.data.transactionId));
+    }
+
+    // --- Menü ve ayarlar ----------------------------------------------------
+    // Herkes okur (menü için giriş gerekmez), yalnızca yetkili ve yalnızca geçerli veriyi yazar.
+
+    function isServiceDay(date) {
+      let day = timestamp.date(int(date[0:4]), int(date[5:7]), int(date[8:10]));
+      return date.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && day.month() == int(date[5:7])
+        && day.dayOfWeek() <= 5;
+    }
+
+    // Alerjenler uygulamadaki gibi yazılır: null = bilgi yok, '' = alerjen yok, yoksa virgülle ayrılmış kimlikler.
+    // Olmayan alana erişmek kuralı geçersiz kılar, yani dört alan da zorunludur.
+    // Bir istekte en çok 1000 ifade değerlendirilebildiği için denetim bilerek kısa tutulur.
+    function isMeal(meal) {
+      return meal.keys().hasOnly(['name', 'category', 'calorie', 'allergens'])
+        && meal.name.matches('^.{1,70}$')
+        && meal.category.matches('^.{1,35}$')
+        && meal.calorie is int && meal.calorie >= 0 && meal.calorie <= 9999
+        && (meal.allergens == null
+          || meal.allergens.matches('^((^|,)(gluten|sut|yumurta|soya|yer_fistigi|kabuklu_yemis|balik|kabuklu_deniz|yumusakca|kereviz|hardal|susam|sulfit|aci_bakla))*$'));
+    }
+
+    // Kural dilinde döngü yoktur; en çok 10 yemek tek tek denetlenir.
+    function isMealOrAbsent(meals, index) {
+      return meals.size() <= index || isMeal(meals[index]);
+    }
+
+    match /menus/{date} {
+      allow get: if true;
+      allow list: if request.query.limit <= 60;
+      allow create, update: if isStaff()
+        && isServiceDay(date)
+        && request.resource.data.keys().hasOnly(['meals', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.meals is list
+        && request.resource.data.meals.size() >= 1
+        && request.resource.data.meals.size() <= 10
+        && isMealOrAbsent(request.resource.data.meals, 0)
+        && isMealOrAbsent(request.resource.data.meals, 1)
+        && isMealOrAbsent(request.resource.data.meals, 2)
+        && isMealOrAbsent(request.resource.data.meals, 3)
+        && isMealOrAbsent(request.resource.data.meals, 4)
+        && isMealOrAbsent(request.resource.data.meals, 5)
+        && isMealOrAbsent(request.resource.data.meals, 6)
+        && isMealOrAbsent(request.resource.data.meals, 7)
+        && isMealOrAbsent(request.resource.data.meals, 8)
+        && isMealOrAbsent(request.resource.data.meals, 9);
+    }
+
+    match /settings/prices {
+      function isPrice(value) {
+        return value is int && value > 0 && value <= 99999999;
+      }
+      allow get: if true;
+      allow create, update: if isStaff()
+        && request.resource.data.keys().hasOnly(['studentKurus', 'staffKurus', 'updatedAt'])
+        && isPrice(request.resource.data.studentKurus)
+        && isPrice(request.resource.data.staffKurus)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /settings/occupancy {
+      function isPercent(value) {
+        return value is int && value >= 0 && value <= 100;
+      }
+      allow get: if true;
+      allow create, update: if isStaff()
+        && request.resource.data.keys().hasOnly(['percents', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.percents is list
+        && request.resource.data.percents.size() == 9
+        && isPercent(request.resource.data.percents[0])
+        && isPercent(request.resource.data.percents[1])
+        && isPercent(request.resource.data.percents[2])
+        && isPercent(request.resource.data.percents[3])
+        && isPercent(request.resource.data.percents[4])
+        && isPercent(request.resource.data.percents[5])
+        && isPercent(request.resource.data.percents[6])
+        && isPercent(request.resource.data.percents[7])
+        && isPercent(request.resource.data.percents[8]);
+    }
+  }
+}

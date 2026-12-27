@@ -1,8 +1,8 @@
-# YemekhaneApp · v1.0 (versionCode 4)
+# YemekhaneApp · v1.1 (versionCode 5)
 
 [![Android CI](https://github.com/Erentalhaokan/YemekhaneApp/actions/workflows/android.yml/badge.svg)](https://github.com/Erentalhaokan/YemekhaneApp/actions/workflows/android.yml)
 
-Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, 11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini yoğunluğunu çevrimdışı gösterir. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
+Kampüs yemekhanesinin günlük ve haftalık menüsünü, kalori ve ücret bilgilerini, 11:00–14:00 arasındaki 20 dakikalık dilimlerin tahmini yoğunluğunu gösterir. Menü sunucudan yenilenir, internet yokken son hâliyle açılır. Ana ekran widget'ı, favoriler, alerjen uyarıları ve yerel bildirimler içerir.
 
 ## Problem
 
@@ -25,14 +25,22 @@ Uygulamadaki karşılığı ("Bugünün Menüsü", 4×2):
 
 Widget 11 cihaz testiyle sınanır ([`TodayWidgetProviderTest`](app/src/androidTest/java/com/example/yemekhane/ui/widget/TodayWidgetProviderTest.kt)): görünüm bellek içi veritabanıyla gerçekten çizilir; dilim, hafta sonu, karanlık tema, büyük yazı, İngilizce ve dokunma kontrol edilir. İmzalı release sürümünde uçak modunda çalıştığı da görüldü ([kanıt](h6/kanit/release-widget-ucak-modu.png)).
 
+## Güvenlik
+
+Ders hocasının üç güvenlik notu 1.1'de uygulandı; ayrıntı, testler ve sınırlar: [h6/guvenlik.md](h6/guvenlik.md).
+
+- **Yetki:** rol ve yazma izni sunucuda denetlenir ([`firebase/firestore.rules`](firebase/firestore.rules)); uygulamada kayıtlı parola yoktur.
+- **Bakiye:** sunucuda tutulur. Öğrenci talep açar, bakiye yalnızca yetkili onayıyla ve talep tutarı kadar artar.
+- **Yerel veri:** Room veritabanı SQLCipher ile şifrelidir; anahtar her cihazda rastgele üretilir ve Android Keystore ile korunur.
+
 ## Özellikler
 
 - **Bugün / Haftalık Menü:** Günün menüsü, öğrenci/personel toplamı, yoğunluk kartı (11:00–14:00 arası 20 dakikalık dilimlerin tahmini doluluk yüzdesi, en sakin dilim ve çubuk grafik), bu haftanın tarih aralığı. Favori yemeğin bugün menüdeyse kartta en sakin kalan dilim önerilir; günün menüsü tek dokunuşla WhatsApp/Telegram'a metin olarak paylaşılır. Haftalıkta bugün vurgulanır, favori yemek sayısı özetlenir.
-- **Ücret ve bakiye:** Menü tek fiyattır (2026: öğrenci 40 ₺, personel 80 ₺ tahmini); yetkili Menü Yönetimi'nden değiştirir. Bakiye yalnızca öğrenci girişinden sonra görünür; Hesabım'da 100/200 ₺ deneme yüklemesi ve her öğünde -40 ₺ düşen örnek geçmiş.
+- **Ücret ve bakiye:** Menü tek fiyattır (2026: öğrenci 40 ₺, personel 80 ₺ tahmini); yetkili Menü Yönetimi'nden değiştirir. Bakiye yalnızca öğrenci girişinden sonra görünür. Öğrenci 100/200 ₺ için talep açar, yetkili Yükleme Talepleri ekranında onaylar ya da reddeder (gerçek ödeme alınmaz).
 - **Yemek puanlama:** Her yemeğe 1–5 yıldız verilir (cihazda saklanır). Haftalık menüde bu hafta menüde olan ve 4+ puan verdiğin yemekler "Bu hafta sevdiklerin" satırında günleriyle listelenir.
 - **Favoriler:** Kalp ile ekle/çıkar, Favoriler sekmesinde liste (bu hafta hangi günlerde menüde olduğu), geri alma, sekmede rozet. Cihazda saklanır.
 - **Alerjenler:** 14 alerjen grubu. Alerjen bilgisi yalnızca yetkili tarafından doğrulanarak girilir; girilmemişse "Alerjen bilgisi mevcut değil" gösterilir (tahmin edilmez). Ayarlar'da seçtiğin alerjeni içeren yemekler uyarıyla işaretlenir. Uygulama tıbbi güvenlik garantisi vermez; ambalaj/yemekhane bilgisini esas al.
-- **Bildirimler (yerel, sunucusuz):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (tahmini doluluğun eşiğin altına indiği dilimin başında), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. FCM yoktur: sunucu/Firebase projesi olmadığı için favori bildirimi verinin değiştirildiği cihazda (Menü Yönetimi), sakin bildirimi o cihazdaki tahminlerden üretilir.
+- **Bildirimler (yerel):** Günün menüsü (hafta içi, ayarlı saatte), yemekhane sakinleşince (tahmini doluluğun eşiğin altına indiği dilimin başında), favori yemek menüye eklenince. Ayarlar'dan türe göre açılıp kapanır; Android 13+ izni anahtar açılırken istenir. Bildirime dokunmak ilgili ekranı açar. Anlık bildirim (FCM) kullanılmaz: menü eşitlenince (uygulama ya da widget yenilenirken) değişiklik cihazda fark edilir ve bildirim orada üretilir.
 - **Widget "Bugünün Menüsü":** Kişisel kısıt; yukarıdaki bölüme bakın.
 - **Dil:** Türkçe ve İngilizce. Ayarlar → Dil'den Sistem / Türkçe / English seçilir; widget ve bildirimler de seçilen dilde. Yemek adları ve kategoriler girildiği gibi Türkçe kalır.
 - **Tema:** "Sofra" paleti (terrakota, zeytin, krem), Material 3, açık/koyu, uyarlanabilir simge.
@@ -41,9 +49,9 @@ Widget 11 cihaz testiyle sınanır ([`TodayWidgetProviderTest`](app/src/androidT
 
 **Telefona (demo):** İmzalı `app-release.apk` dosyasını telefona kopyalayıp açın; Android "bilinmeyen kaynaklardan yükleme" iznini sorarsa o uygulama için izin verin. Bilgisayardan: `adb install app-release.apk`. Play iç test daveti varsa Play Store bağlantısından kurun.
 
-**İlk kullanım:** Uygulama internet istemez. Ana ekrana uzun basın → Widget'lar → Yemekhane → Bugünün Menüsü. Bakiyeyi görmek için Hesabım → Öğrenci Girişi (`2026001` / `1234`); menüyü düzenlemek için Yetkili Girişi (`1001` / `4321`).
+**İlk kullanım:** Menü girişsiz ve internetsiz de açılır. Ana ekrana uzun basın → Widget'lar → Yemekhane → Bugünün Menüsü. Bakiye için Hesabım → Öğrenci Girişi, menüyü düzenlemek ve talepleri onaylamak için Yetkili Girişi; ikisi de internet ve yöneticinin açtığı bir hesap ister.
 
-**Kaynaktan derleme:** Android Studio (JDK 17+), Android SDK 36. Depoyu açın, Gradle eşitlemesi bitince aşağıdaki komutları kullanın. Gradle sürümü bilerek 8.14.3'tür (AGP 8.13 Gradle 9 ile çalışmaz).
+**Kaynaktan derleme:** Android Studio (JDK 17+), Android SDK 36. Depoyu açın, Gradle eşitlemesi bitince aşağıdaki komutları kullanın. Gradle sürümü bilerek 8.14.3'tür (AGP 8.13 Gradle 9 ile çalışmaz). Giriş ve eşitleme için `app/google-services.json` gerekir; dosya olmadan da derlenir, menü örnek veriyle çalışır. Sunucuyu kurma ve bilgisayardaki emülatörle deneme: [firebase/README.md](firebase/README.md).
 
 ## Mimari
 
@@ -58,13 +66,13 @@ gradlew.bat connectedDebugAndroidTest   # açık emülatör/cihaz gerekir
 gradlew.bat lintDebug
 ```
 
-GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) her gönderimde birim testlerini ve lint'i Linux üzerinde çalıştırır; sonuç üstteki rozette görünür. Cihaz testleri emülatör gerektirdiği için yerelde çalıştırılır.
+GitHub Actions ([`.github/workflows/android.yml`](.github/workflows/android.yml)) her gönderimde birim testlerini ve lint'i, [`firebase-rules.yml`](.github/workflows/firebase-rules.yml) ise `firebase/` değişince sunucu kurallarını Linux üzerinde çalıştırır; sonuç üstteki rozette görünür. Cihaz testleri emülatör gerektirdiği için yerelde çalıştırılır.
 
-Demo girişleri: öğrenci `2026001` / `1234` (bakiye ve işlemler), yetkili `1001` / `4321` (Hesabım → Yetkili Girişi → Menü Yönetimi; menü, alerjen, menü ücreti ve yoğunluk tahmini düzenleme).
+Sunucu kuralları ayrı sınanır: `cd firebase`, `npm ci`, `npm test`. Hesap parolaları depoda yazmaz; yalnızca bilgisayardaki emülatörde geçerli deneme hesapları [firebase/README.md](firebase/README.md) içindedir.
 
-Test sayısı: 38 birim testi (JVM) ve 25 cihaz testi. `connectedDebugAndroidTest` bitince uygulamayı kaldırır, bu da ana ekrandaki widget'ı siler; widget'ı korumak için `installDebug installDebugAndroidTest` ve ardından `adb shell am instrument -w com.erentalhaokan.yemekhane.test/androidx.test.runner.AndroidJUnitRunner` kullanın.
+Test sayısı: 40 birim testi (JVM), 58 cihaz testi ve 22 sunucu kuralı testi. `FirebaseServerTest` emülatör sunucusu açık değilse atlanır. `connectedDebugAndroidTest` bitince uygulamayı kaldırır, bu da ana ekrandaki widget'ı siler; widget'ı korumak için `installDebug installDebugAndroidTest` ve ardından `adb shell am instrument -w com.erentalhaokan.yemekhane.test/androidx.test.runner.AndroidJUnitRunner` kullanın.
 
-Veri Room (sürüm 3; `1→2` geçişi `meals.allergens` ekler, `2→3` eski sayaç tablosunu siler) ve SharedPreferences (tercihler, yoğunluk tahminleri) ile cihazda tutulur; ağ gerekmez. Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
+Cihazdaki veri şifreli Room'da (sürüm 4; `1→2` `meals.allergens` ekler, `2→3` eski sayaç tablosunu siler, `3→4` hesabın çevrimdışı kopyasını ekler) ve SharedPreferences'tadır (tercihler, ücret, yoğunluk tahminleri). Saat ve yerel ayar her zaman İstanbul / tr-TR'dir.
 
 ## İmzalı release (AAB / APK)
 

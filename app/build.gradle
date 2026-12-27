@@ -4,6 +4,9 @@ plugins {
     id 'org.jetbrains.kotlin.kapt'
 }
 
+// Firebase projesinin adresi. Dosya yoksa (ör. CI) uygulama yine derlenir; giriş ve sunucu özellikleri kapalı kalır.
+if (file('google-services.json').exists()) apply plugin: 'com.google.gms.google-services'
+
 // Yükleme anahtarı proje dışında tutulur: YEMEKHANE_KEYSTORE_PROPERTIES ya da ~/.yemekhane-signing/keystore.properties.
 def signingFile = file(System.getenv("YEMEKHANE_KEYSTORE_PROPERTIES") ?: "${System.properties['user.home']}/.yemekhane-signing/keystore.properties")
 def signingProps = new Properties()
@@ -22,8 +25,8 @@ android {
         applicationId "com.erentalhaokan.yemekhane"
         minSdk 24
         targetSdk 36
-        versionCode 4
-        versionName "1.0"
+        versionCode 5
+        versionName "1.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,7 +43,12 @@ android {
     }
 
     buildTypes {
+        // -PfirebaseEmulator=10.0.2.2 ile hata ayıklama sürümü bilgisayardaki Firebase emülatörüne bağlanır.
+        debug {
+            buildConfigField "String", "FIREBASE_EMULATOR_HOST", "\"${project.findProperty('firebaseEmulator') ?: ''}\""
+        }
         release {
+            buildConfigField "String", "FIREBASE_EMULATOR_HOST", "\"\""
             minifyEnabled true
             shrinkResources true
             if (signingProps.containsKey("storeFile")) signingConfig signingConfigs.release
@@ -67,6 +75,7 @@ android {
 
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 
     sourceSets {
@@ -83,6 +92,15 @@ kapt {
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     implementation 'androidx.room:room-runtime:2.8.4'
+    // Room dosyasını AES-256 ile şifreler; anahtar Android Keystore'da korunur.
+    implementation 'net.zetetic:sqlcipher-android:4.19.1'
+    implementation 'androidx.sqlite:sqlite:2.6.2'
+    // BoM 35, Kotlin 2.4 ister; proje Kotlin 2.2'de olduğu için 34 serisinin sonu kullanılır.
+    // Giriş (Auth) ve yetki/bakiye/menü sunucusu (Firestore).
+    implementation platform('com.google.firebase:firebase-bom:34.19.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2'
     kapt 'androidx.room:room-compiler:2.8.4'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.7'
     implementation 'androidx.core:core-ktx:1.12.0'

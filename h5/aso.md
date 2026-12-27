@@ -18,7 +18,7 @@ Google Play'de ayrı bir anahtar kelime alanı yoktur. Arama sonuçları başlı
 | üniversite | Kendi üniversitesinin yemekhanesi | Uzun açıklama (ilk cümle) | 2 |
 | öğrenci / personel ücreti | Fiyat öğrenmek | Uzun açıklama | 3 |
 | widget | Ana ekranda menü | Uzun açıklama | 3 |
-| internetsiz / çevrimdışı | Bağlantı sorunu yaşayanlar | Uzun açıklama ("İnternet bağlantısı gerektirmez") | 3 |
+| internetsiz / çevrimdışı | Bağlantı sorunu yaşayanlar | Uzun açıklama ("Menü, favoriler ve widget internetsiz de çalışır") | 3 |
 
 ## Metin kararları
 

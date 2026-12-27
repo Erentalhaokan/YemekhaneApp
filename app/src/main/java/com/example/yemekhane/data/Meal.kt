@@ -22,3 +22,13 @@ data class DayMenu(
     val totalCalorie: Int
         get() = meals.sumOf { it.calorie }
 }
+
+/** Sunucu kuralları bir günde en çok bu kadar yemek kabul eder. */
+internal const val MAX_MEALS_PER_DAY = 10
+
+/** [index]'teki yemeği değiştirir, sıradaki boş yerse ekler; geçersiz yer ya da dolu menü için null. */
+internal fun List<Meal>.withMeal(index: Int, meal: Meal): List<Meal>? = when (index) {
+    in indices -> toMutableList().also { it[index] = meal }
+    size -> if (size < MAX_MEALS_PER_DAY) this + meal else null
+    else -> null
+}

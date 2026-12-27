@@ -1,40 +1,104 @@
 package com.example.yemekhane.data
 
+import android.content.Context
+import androidx.room.withTransaction
+import com.example.yemekhane.data.ServerException.Reason
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import java.time.Instant
 import java.time.LocalDate
 
 /**
- * Beta sürüm için öğrencinin yemekhane bakiyesi ve işlem geçmişi sabit (mock) veridir.
- * İleride bu veri bir öğrenci hesabı / backend servisi ile değiştirilecek.
+ * Oturum ve bakiye. Doğru değer her zaman sunucudadır; şifreli Room'daki kopya internet yokken son bilinen
+ * bakiyeyi göstermek içindir ve sunucuya hiçbir zaman geri yazılmaz.
  */
-object AccountRepository {
+internal class AccountRepository(private val server: CafeteriaServer, private val database: MenuDatabase) {
+    constructor(context: Context) : this(FirebaseServer.of(context), MenuDatabase.get(context))
 
-    /** Öğrencilerin genelde yüklediği tutarlar; "Bakiye Yükle" bunları sunar. */
-    val TOP_UP_OPTIONS = listOf(100.0, 200.0)
+    private val dao = database.accountDao()
 
-    private val meal = -MealPrices.DEFAULT.student
+    /** Son bilinen hesap; giriş yapılmamışsa null. */
+    suspend fun cached(): Account? = database.withTransaction { dao.getAccount()?.toAccount(dao.getTransactions()) }
 
-    // Her okutmada menü ücreti (40 ₺) düşer. Örnek geçmiş: 20 ₺ kalan bakiyeye 100 ve 200 ₺ yükleme, 5 öğün.
-    var currentBalance: Double = 120.0
-        private set
+    /** Parolayı ve rolü sunucu doğrular; yanlış giriş türünde oturum açık bırakılmaz. */
+    suspend fun signIn(role: Role, number: String, password: String): Account {
+        server.signIn(number, password)
+        val account = try {
+            server.account()
+        } catch (error: ServerException) {
+            signOut()
+            throw error
+        }
+        if (account?.role != role) {
+            signOut()
+            throw ServerException(Reason.WRONG_ROLE)
+        }
+        store(account)
+        return account
+    }
 
-    private val transactions: MutableList<Transaction> = mutableListOf(
-        Transaction(LocalDate.of(2026, 12, 18), Transaction.Kind.MEAL, meal),
-        Transaction(LocalDate.of(2026, 12, 17), Transaction.Kind.MEAL, meal),
-        Transaction(LocalDate.of(2026, 12, 16), Transaction.Kind.MEAL, meal),
-        Transaction(LocalDate.of(2026, 12, 15), Transaction.Kind.TOP_UP, 200.0),
-        Transaction(LocalDate.of(2026, 12, 14), Transaction.Kind.MEAL, meal),
-        Transaction(LocalDate.of(2026, 12, 11), Transaction.Kind.MEAL, meal),
-        Transaction(LocalDate.of(2026, 12, 10), Transaction.Kind.TOP_UP, 100.0)
-    )
+    suspend fun signOut() = mutex.withLock {
+        server.signOut()
+        store(null)
+    }
 
-    fun getTransactions(): List<Transaction> = transactions
+    /** Hesabı sunucudan yeniler. Oturum ya da rol artık yoksa yerel kopyayı siler ve null döndürür. */
+    suspend fun refresh(): Account? {
+        val uid = server.uid
+        val account = if (uid == null) null else server.account()
+        if (account == null) {
+            signOut()
+            return null
+        }
+        mutex.withLock {
+            // Yanıt beklenirken çıkış yapıldıysa önceki hesabın bilgisi geri yazılmaz.
+            if (server.uid == uid) store(account)
+        }
+        return cached()
+    }
 
-    /**
-     * Beta sürümde gerçek bir ödeme altyapısı yok; bu fonksiyon sadece
-     * arayüzün nasıl davranacağını göstermek için örnek bir ekleme yapar.
-     */
-    fun addTopUp(amount: Double) {
-        currentBalance += amount
-        transactions.add(0, Transaction(Campus.today(), Transaction.Kind.TOP_UP, amount))
+    suspend fun requestTopUp(amountKurus: Long): Account? {
+        val account = cached() ?: return null
+        try {
+            server.requestTopUp(account.number, amountKurus)
+        } catch (error: ServerException) {
+            // Reddin olağan nedeni başka bir cihazdan açılmış bekleyen taleptir; ekran güncel durumu göstersin.
+            if (error.reason == Reason.DENIED) refresh()
+            throw error
+        }
+        return refresh()
+    }
+
+    private suspend fun store(account: Account?) = database.withTransaction {
+        dao.deleteAccount()
+        dao.deleteTransactions()
+        if (account == null) return@withTransaction
+        dao.putAccount(
+            AccountRow(
+                account.uid, account.number, account.role.id, account.balanceKurus,
+                account.topUp?.amountKurus, account.topUp?.status?.id, account.updatedAt.toEpochMilli()
+            )
+        )
+        dao.putTransactions(account.transactions.mapIndexed { index, it ->
+            AccountTransactionRow(it.id, index, it.date.toString(), it.kind.name, it.amountKurus)
+        })
+    }
+
+    private fun AccountRow.toAccount(rows: List<AccountTransactionRow>): Account? {
+        val status = TopUpStatus.of(topUpStatus)
+        return Account(
+            uid, number, Role.of(role) ?: return null, balanceKurus,
+            if (topUpKurus != null && status != null) TopUp(topUpKurus, status) else null,
+            rows.mapNotNull { row ->
+                val kind = Transaction.Kind.entries.firstOrNull { it.name == row.kind } ?: return@mapNotNull null
+                Transaction(row.id, LocalDate.parse(row.date), kind, row.amountKurus)
+            },
+            Instant.ofEpochMilli(updatedAtMillis)
+        )
+    }
+
+    private companion object {
+        /** Her ekran kendi deposunu kurar; çıkış ile yenileme yine de aynı anda yazmamalı. */
+        val mutex = Mutex()
     }
 }

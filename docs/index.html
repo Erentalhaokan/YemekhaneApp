@@ -11,27 +11,35 @@ h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6rem}
 </head>
 <body>
 <h1>YemekhaneApp Gizlilik Politikası</h1>
-<p>Son güncelleme: 21 Aralık 2026</p>
+<p>Son güncelleme: 27 Aralık 2026 (sürüm 1.1)</p>
 
 <p>YemekhaneApp (paket adı: <code>com.erentalhaokan.yemekhane</code>), kampüs yemekhanesinin günlük ve haftalık menüsünü, ücretini, kalori bilgisini ve tahmini doluluk durumunu gösteren bir Android uygulamasıdır. Geliştirici: Eren Talha Okan.</p>
 
 <h2>Toplanan veriler</h2>
-<p>Uygulama sizden ad, e-posta, telefon, konum, kimlik gibi kişisel bir bilgi toplamaz. Uygulamada reklam, analiz (analytics) veya çökme raporlama hizmeti yoktur.</p>
+<p>Menüyü görmek, favori, puan, alerjen ve bildirim özelliklerini kullanmak için hesap gerekmez ve kişisel bilgi istenmez. Uygulamada reklam, analiz (analytics) veya çökme raporlama hizmeti yoktur.</p>
+<p>Öğrenci ya da yetkili girişi yaparsanız şu bilgiler, yetkinizi ve bakiyenizi güvenilir bir sunucuda doğrulamak için Google'ın Firebase hizmetinde (Authentication ve Cloud Firestore) işlenir:</p>
+<ul>
+<li>Öğrenci veya personel numaranız ve parolanız (parola Firebase tarafından geri çevrilemez biçimde saklanır; geliştirici göremez)</li>
+<li>Yemekhane bakiyeniz, bakiye hareketleriniz ve yükleme talepleriniz</li>
+<li>Yetkiliyseniz yayımladığınız menü, ücret ve yoğunluk tahminleri ile verdiğiniz onay veya ret kararları</li>
+</ul>
+<p>Google, bağlantıyı kurmak ve kötüye kullanımı önlemek için IP adresi gibi teknik bilgileri işleyebilir. Menü sunucudan indirilirken de (girişsiz) bu teknik bilgiler Google'a ulaşır. Aktarım şifrelidir (HTTPS). Uygulama gerçek ödeme almaz, kart bilgisi istemez.</p>
 
 <h2>Verilerin cihazda saklanması</h2>
-<p>Aşağıdaki bilgiler yalnızca cihazınızda saklanır ve geliştiriciye veya herhangi bir üçüncü tarafa gönderilmez:</p>
+<p>Aşağıdaki bilgiler yalnızca cihazınızda saklanır ve geliştiriciye gönderilmez:</p>
 <ul>
 <li>Favori yemekleriniz</li>
 <li>Seçtiğiniz alerjen tercihleriniz</li>
 <li>Yemeklere verdiğiniz puanlar (1–5 yıldız)</li>
 <li>Uygulama dili tercihiniz</li>
 <li>Bildirim ayarlarınız (açık/kapalı, saat, doluluk eşiği)</li>
-<li>Menü, menü ücreti, tahmini doluluk değerleri ve demo oturumu (öğrenci ya da yetkili deneme girişi)</li>
 </ul>
-<p>Uygulama internete bağlanmaz ve internet izni istemez. Uygulamayı kaldırdığınızda bu veriler cihazdan silinir. Android'in cihaz yedekleme özelliği açıksa, bu veriler Google hesabınızdaki cihaz yedeğine Android tarafından dahil edilebilir; bu yedekleme Google'ın kendi gizlilik politikasına tabidir ve uygulama tarafından kontrol edilmez.</p>
+<p>İnternet yokken de çalışabilmesi için menünün ve giriş yaptıysanız numaranızın, bakiyenizin ve hareketlerinizin son hâli cihazda şifreli bir veritabanında tutulur. Çıkış yaptığınızda hesap bilgileri bu veritabanından silinir. Uygulamayı kaldırdığınızda cihazdaki bütün veriler silinir.</p>
+<p>Android'in cihaz yedekleme özelliği açıksa, yukarıdaki listede yer alan tercihler (hesap ve bakiye bilgileri hariç) Google hesabınızdaki cihaz yedeğine Android tarafından dahil edilebilir; bu yedekleme Google'ın kendi gizlilik politikasına tabidir ve uygulama tarafından kontrol edilmez.</p>
 
 <h2>İzinler</h2>
 <ul>
+<li><b>İnternet izni:</b> Güncel menüyü almak, giriş yapmak ve bakiye işlemleri için kullanılır.</li>
 <li><b>Bildirim izni:</b> Günün menüsü, yemekhane doluluğu ve favori yemek bildirimlerini göstermek için istenir. İstediğiniz zaman Ayarlar'dan kapatabilirsiniz.</li>
 <li><b>Açılışta çalışma izni:</b> Cihaz yeniden başladıktan sonra günlük menü bildirimini yeniden planlamak için kullanılır.</li>
 </ul>
@@ -40,7 +48,10 @@ h1{font-size:1.5rem}h2{font-size:1.1rem;margin-top:1.6rem}
 <p>Alerjen bilgileri yemekhane personeli tarafından girilir ve tıbbi güvenlik garantisi vermez. Ciddi bir alerjiniz varsa yemeği yemeden önce yemekhane görevlisine danışın.</p>
 
 <h2>Üçüncü taraflarla paylaşım</h2>
-<p>Hiçbir veri üçüncü taraflarla paylaşılmaz, satılmaz veya aktarılmaz.</p>
+<p>Veriler satılmaz ve reklam amacıyla kullanılmaz. Hesap bilgileri yalnızca uygulamanın sunucu hizmetini sağlayan Google Firebase'de işlenir; bkz. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a>. Yetkili personel, onaylayacağı yükleme talebinde öğrenci numarasını ve tutarı görür.</p>
+
+<h2>Hesabın ve verilerin silinmesi</h2>
+<p>Hesabınızın ve sunucudaki bakiye kayıtlarınızın silinmesini aşağıdaki iletişim adresinden, numaranızı yazarak isteyebilirsiniz. Talebiniz en geç 30 gün içinde yerine getirilir.</p>
 
 <h2>Çocukların gizliliği</h2>
 <p>Uygulama çocuklara yönelik değildir ve çocuklardan bilerek veri toplamaz.</p>
