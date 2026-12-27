@@ -87,6 +87,53 @@ Bu beta sürümünde menü örnek veridir, yoğunluk yüzdeleri tahminidir. Öğ
 Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 ```
 
+**İngilizce mağaza sayfası (en-US)**, kısa açıklama:
+
+```text
+Daily cafeteria menu, calories, prices and allergen alerts for your campus.
+```
+
+Tam açıklama:
+
+```text
+What is for lunch at the university cafeteria today, how many calories is it and what does it cost? Yemekhane shows the campus menu, weekly meal list and estimated occupancy on one screen.
+
+TODAY'S MENU
+• Today's meals with calories and the total
+• One menu price for students and staff
+• On weekends, the menu of the next service day
+• Share the menu with your friends in one tap
+
+WEEKLY MENU
+• Monday to Friday on one screen
+• Today is highlighted, and you can see on which days your favourites appear
+
+OCCUPANCY ESTIMATE
+• Estimated occupancy for each 20-minute slot between 11:00 and 14:00
+• The current slot is shown as Quiet, Moderate or Busy, with the quietest slot of the day
+• These values are estimates, not measurements, and are labelled as estimates in the app
+
+FAVOURITES AND ALLERGENS
+• Save the meals you like and get a notification when one is added to the menu
+• Rate meals from 1 to 5 stars
+• Choose from 14 allergen groups and see a warning on meals that contain them
+• If allergen information has not been entered, the app says so and does not guess
+
+HOME SCREEN WIDGET
+• See today's menu, price and estimated occupancy without opening the app
+
+ACCOUNT
+• Students can see their cafeteria balance and send a top-up request
+• Staff approve requests and publish the menu, price and occupancy estimates
+
+PRIVACY
+• The menu, favourites and widget also work offline
+• The menu needs no account; there are no ads and no analytics
+• The balance is verified on the server and the database on the phone is encrypted
+
+In this beta the menu is sample data and occupancy values are estimates. The student price is 40 TRY for 2026; the staff price is an estimate. The balance is for demonstration: a top-up is a request that staff approve, and no real payment is taken. Student and staff accounts are opened by the administrator. Meal names are shown in Turkish. Allergen information is not a medical safety guarantee; if you have a serious allergy, ask the cafeteria staff.
+```
+
 **Sürüm notları** (en fazla 500 karakter):
 
 <!-- surum-notu -->
@@ -160,7 +207,7 @@ Beklenen sonuç: **PEGI 3 / Herkes**.
 Hedef yaş grubu: **18 ve üzeri** (üniversite öğrencileri ve personel). Uygulama çocuklara yönelik değildir ve çocukların ilgisini çekecek biçimde tasarlanmamıştır.
 
 ### Veri güvenliği
-1.1 ile **değişti**: giriş ve bakiye sunucuya (Firebase) gittiği için 1.0'daki "Hayır" cevabı artık doğru değildir. Form, 1.1 yayımlanmadan önce güncellenmelidir:
+1.1 ile **değişti**: giriş ve bakiye sunucuya (Firebase) gittiği için 1.0'daki "Hayır" cevabı artık doğru değildir. Form 27.12.2026'da aşağıdaki cevaplarla güncellendi ve 1.1 ile birlikte incelemeye gönderildi:
 
 | Soru | Cevap |
 |---|---|
@@ -193,5 +240,6 @@ Uygulamanın istediği izinler ve gerekçeleri:
 | Kanal | Durum |
 |---|---|
 | Dahili test | [doldur] |
-| Kapalı test (Alpha) | ✅ 1.0 (versionCode 4), 22.12.2026 01:13'ten beri test kullanıcılarına açık, kanal etkin ([ekran görüntüsü](../h6/kanit/play-kapali-test-1.0.png)); önceki sürüm 0.4-beta (versionCode 3) (testçi listesi ve opt-in bağlantısı için bkz. [testci-geri-bildirimi.md](testci-geri-bildirimi.md)) |
+| Kapalı test (Alpha), 1.1 | ⏳ 1.1 (versionCode 5), Türkçe ve İngilizce mağaza metinleri, yeni ekran görüntüsü ve Veri güvenliği formuyla birlikte 27.12.2026'da incelemeye gönderildi; Google'ın onayı bekleniyor |
+| Kapalı test (Alpha), 1.0 | ✅ 1.0 (versionCode 4), 22.12.2026 01:13'ten beri test kullanıcılarına açık, kanal etkin ([ekran görüntüsü](../h6/kanit/play-kapali-test-1.0.png)); önceki sürüm 0.4-beta (versionCode 3) (testçi listesi ve opt-in bağlantısı için bkz. [testci-geri-bildirimi.md](testci-geri-bildirimi.md)) |
 | Üretim | Kapalı test tamamlandıktan sonra |
