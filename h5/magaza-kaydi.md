@@ -119,7 +119,7 @@ Görüş ve önerilerini mağaza sayfasındaki iletişim adresine yazabilirsin.
 |---|---|---|
 | Uygulama simgesi | 512×512 PNG, en fazla 1 MB | ✅ [`magaza-gorselleri/ikon-512.png`](../magaza-gorselleri/ikon-512.png): uygulamanın uyarlanabilir simgesinin vektör çiziminden (`ic_launcher_foreground.xml`, terrakota #B8431F, krem #FFF4E8) üretildi; köşeleri Play yuvarlar |
 | Öne çıkan grafik | 1024×500 PNG/JPG | ✅ [`magaza-gorselleri/one-cikan-1024x500.png`](../magaza-gorselleri/one-cikan-1024x500.png): simge, "Bugün yemekhanede ne var?" sloganı, "İnternetsiz çalışır" (menü ve widget için 1.1'de de doğru). Uygulamada olmayan bir özellik yazmaz; yoğunluk "tahmini" olarak geçer |
-| Telefon ekran görüntüleri | 2–8 adet, 16:9 veya 9:16, kenarları 320–3840 px | ✅ 8 adet, 1080×1920 (9:16), `ekran-goruntuleri/`, sürüm 1.0 (21.12.2026) |
+| Telefon ekran görüntüleri | 2–8 adet, 16:9 veya 9:16, kenarları 320–3840 px | ✅ 8 adet, 1080×1920 (9:16), `ekran-goruntuleri/`, sürüm 1.0 (21.12.2026); Hesabım görüntüsü 1.1 (27.12.2026) |
 
 Ekran görüntüleri ve sırası (hepsi Türkçe arayüz, emülatör saati Pazartesi 21.12.2026 12:10, örnek veri):
 
@@ -127,7 +127,7 @@ Ekran görüntüleri ve sırası (hepsi Türkçe arayüz, emülatör saati Pazar
 2. [`2-yogunluk.png`](../ekran-goruntuleri/2-yogunluk.png): Toplam kalori ve tek menü ücreti (40 / 80 ₺), tahmini yoğunluk kartı, 20 dakikalık dilim grafiği, favoriye göre en sakin dilim önerisi
 3. [`3-haftalik-menu.png`](../ekran-goruntuleri/3-haftalik-menu.png): Haftalık menü, "Bu hafta sevdiklerin"
 4. [`4-favoriler.png`](../ekran-goruntuleri/4-favoriler.png): Favoriler
-5. [`5-hesabim-ogrenci.png`](../ekran-goruntuleri/5-hesabim-ogrenci.png): Öğrenci girişiyle bakiye ve son işlemler (deneme verisi). ⚠️ 1.0'ın ekranı; 1.1 yüklenmeden yeniden çekilmeli
+5. [`5-hesabim-ogrenci.png`](../ekran-goruntuleri/5-hesabim-ogrenci.png): Öğrenci girişiyle bakiye, talep durumu ve son işlemler (deneme hesabı). 27.12.2026'da 1.1 ile yeniden çekildi
 6. [`6-ayarlar.png`](../ekran-goruntuleri/6-ayarlar.png): Dil ve bildirim ayarları
 7. [`7-ayarlar-alerjen.png`](../ekran-goruntuleri/7-ayarlar-alerjen.png): Alerjen tercihleri (Gluten, Süt seçili)
 8. [`8-widget.png`](../ekran-goruntuleri/8-widget.png): Ana ekran widget'ı, hizmet saatinde

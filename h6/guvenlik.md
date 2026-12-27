@@ -81,7 +81,7 @@ Telefondaki bakiye yalnızca internet yokken gösterilen kopyadır, "Son bilinen
 | Yerel veritabanında bakiyeyi ve rolü elle değiştirmenin sunucudaki değeri etkilememesi | [`AccountRepositoryTest`](../app/src/androidTest/java/com/example/yemekhane/data/AccountRepositoryTest.kt) |
 | Sunucu reddederse ya da ulaşılamazsa telefonda hiçbir şeyin değişmemesi | [`CafeteriaSyncTest`](../app/src/androidTest/java/com/example/yemekhane/data/CafeteriaSyncTest.kt) |
 
-Sonuç (27.12.2026): 40 birim, 58 cihaz ve 22 kural testi geçti. Sunucu, bilgisayardaki Firebase emülatörüydü; gerçek Firebase projesi kurulunca aynı kurallar yüklenir ([firebase/README.md](../firebase/README.md)).
+Sonuç (27.12.2026): 40 birim, 58 cihaz ve 22 kural testi geçti. Bu testlerde sunucu, bilgisayardaki Firebase emülatörüydü. Aynı gün gerçek Firebase projesi kuruldu (Firestore, Frankfurt) ve aynı kurallar yüklendi. Canlı sunucuda denendi: menü girişsiz okunabiliyor; girişsiz menü, ücret, bakiye ve rol yazma ile hesap ve bakiye okuma 403 ile reddediliyor; imzalı release sürümünde yanlış parola sunucudan reddediliyor; uygulama dışından hesap açma kapalı. Ardından geliştirici release sürümünde (emülatör) gerçek hesaplarla denedi: öğrencinin 200 ₺ talebi yetkili onayından sonra bakiyeyi 120 ₺'den 320 ₺'ye çıkardı, sunucudaki hareket kaydı onaylayan hesabı gösteriyor.
 
 Öğrencinin talebi (bakiye değişmedi) · yetkilinin onay ekranı · internet yokken son bilinen bakiye:
 

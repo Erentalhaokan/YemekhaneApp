@@ -35,14 +35,14 @@ Deneme hesapları yalnızca bu emülatörde vardır: öğrenci `2026001`, yetkil
 Bu adımlar Google hesabı istediği için projeyi yöneten kişi yapar. Ücretsiz Spark planı yeterlidir, kart bilgisi gerekmez.
 
 1. **Proje:** [console.firebase.google.com](https://console.firebase.google.com) → "Proje oluştur" → ad verin. Google Analytics'i **kapatın** (gizlilik politikası analiz olmadığını söylüyor).
-2. **Giriş:** Authentication → Başla → Sign-in method → **Email/Password**'ü açın ("Email link" kapalı kalsın). Sonra Settings → User actions → **"Enable create (sign-up)" işaretini kaldırın**; hesapları yalnızca yönetici açar.
-3. **Veritabanı:** Firestore Database → Veritabanı oluştur → Standard, konum `europe-west3 (Frankfurt)` → **Production mode**. Konum sonradan değiştirilemez.
+2. **Giriş:** Email/Password girişini 5. adımdaki komut açar. Komuttan sonra Authentication → Settings → User actions → **"Enable create (sign-up)" işaretini kaldırın**; hesapları yalnızca yönetici açar.
+3. **Veritabanı:** 5. adımdaki komut, `firebase.json` içindeki konumda (`europe-west3`, Frankfurt) oluşturur. Konum sonradan değiştirilemez; `firebase.json`'dan silinirse CLI veritabanını ABD'de açar.
 4. **Android uygulaması:** Proje ayarları → Uygulama ekle → Android → paket adı `com.erentalhaokan.yemekhane` → `google-services.json` dosyasını indirip `app/` klasörüne koyun. Git bu dosyayı yok sayar.
 5. **Kuralları yükleyin** (`firebase` klasöründe; proje kimliği Proje ayarları'nda yazar):
 
    ```bash
    npx firebase login
-   npx firebase deploy --only firestore --project PROJE-KIMLIGI
+   npx firebase deploy --only firestore,auth --project PROJE-KIMLIGI
    ```
 
 6. **Yönetici anahtarı:** Proje ayarları → Hizmet hesapları → "Yeni özel anahtar oluştur". İnen dosyayı **proje klasörünün dışına** koyun (ör. `C:\Users\<siz>\.yemekhane-signing\`). Bu dosya kuralları aşar: kimseye göndermeyin, GitHub'a koymayın.

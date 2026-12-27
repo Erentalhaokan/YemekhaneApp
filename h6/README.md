@@ -35,7 +35,7 @@ Tek istisna **1.1 (versionCode 5)**: ders hocasının güvenlik notları (sunucu
 |---|---|---|
 | Uygulamayı internetsiz açmak (uçak modu, emülatör) | ✅ Bugün, Haftalık, Favoriler, Hesabım açıldı; hata mesajı ya da çökme yok | [kanit/internetsiz-ucak-modu.png](kanit/internetsiz-ucak-modu.png) |
 | Release sürümü (R8 küçültme açık) çöküyor mu? | ✅ Geçici bir test anahtarıyla imzalanan `app-release.apk` (versionCode 4, 1.0) uçak modunda kuruldu: dört sekme, öğrenci girişi, bakiye yükleme penceresi, yetkili Menü Yönetimi, Ayarlar ve widget çalıştı; çökme kaydı yok. Play'e gidecek sürüm geliştiricinin kendi anahtarıyla yeniden üretilmeli | [kanit/release-widget-ucak-modu.png](kanit/release-widget-ucak-modu.png) |
-| 1.1 release sürümü (R8 açık, 27.12.2026) | ✅ Deneme anahtarıyla imzalı `app-release.apk` emülatörde eski şifresiz veritabanının dönüştürülmüş hâlini açtı, dört sekme çalıştı, çökme yok. Sunucuya giriş yalnızca debug sürümünde denendi; release'te gerçek Firebase projesi kurulunca denenmeli ⏳ | [guvenlik.md](guvenlik.md) |
+| 1.1 release sürümü (R8 açık, 27.12.2026) | ✅ Deneme anahtarıyla imzalı `app-release.apk` emülatörde eski şifresiz veritabanının dönüştürülmüş hâlini açtı, dört sekme çalıştı, çökme yok. Gerçek Firebase projesiyle giriş, yükleme talebi ve yetkili onayı da bu sürümde denendi (120 ₺ + 200 ₺ = 320 ₺) | [guvenlik.md](guvenlik.md) |
 | Gerçek cihazda imzalı APK | ⏳ [doldur] | Final günü demo gerçek cihazda yapılır |
 | "Bu kodu ben nasıl değiştiririm?" | Alıştırmalar | [savunma-hazirligi.md](savunma-hazirligi.md) "Prova alıştırmaları" |
 
@@ -52,5 +52,5 @@ Bunlar yalnızca senin yapabileceğin işler; belgelerde `[doldur]` ve `[teyit e
 5. ✅ **Rapor 6.** [rapor-6.md](rapor-6.md) tamamlandı ve PDF olarak hocaya gönderildi.
 6. **Personel ücreti.** 80 ₺ tahmindir; gerçek tutarı öğrenirsen Menü Yönetimi'nden ve `MealPrices.DEFAULT`'tan düzelt.
 7. **Rapor 1–5'in `[doldur]` alanları.** O haftalarda teslim ettiğin raporlardaki içerik: kâğıt tasarımı fotoğrafı, persona düzeltmeleri, fikir tablosu, 2. haftanın wireframe'leri, Play Console ekran görüntüleri, o haftaların AI satırları. Rakip uygulamaların mağaza sayfalarını Play'de açıp [H2](../h2/README.md#4-rakip-incelemesi-2-uygulama) tablosunu teyit et.
-8. **1.1'i yayına almak.** Firebase projesini kur ve hesapları aç ([firebase/README.md](../firebase/README.md)), `google-services.json` ile imzalı AAB üret, Play'de **önce** Veri güvenliği formunu ve uygulama erişimini güncelle ([magaza-kaydi.md](../h5/magaza-kaydi.md)), Hesabım ekran görüntüsünü yenile, sonra kapalı teste yükle.
+8. **1.1'i yayına almak.** ✅ Firebase projesi, hesaplar, imzalı AAB ve yeni Hesabım görüntüsü (27.12.2026) · ⏳ Play'de Veri güvenliği formunu ve uygulama erişimini güncelle ([magaza-kaydi.md](../h5/magaza-kaydi.md)), AAB'yi kapalı teste yükle; ikisini birlikte incelemeye gönder.
 9. **Final oturumundan sonraki 24 saat içinde** Change Request sonuç notunu yaz ([savunma-hazirligi.md](savunma-hazirligi.md) sonundaki şablon).

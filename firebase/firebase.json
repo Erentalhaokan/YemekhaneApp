@@ -1,5 +1,9 @@
 {
+  "auth": { "providers": { "emailPassword": true } },
   "firestore": {
+    "database": "(default)",
+    "location": "europe-west3",
+    "edition": "standard",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
   },
